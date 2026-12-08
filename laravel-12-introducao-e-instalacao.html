@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel 12: Introdução, Instalação e Primeiro Projeto | Livro Laravel 12</title>
+  <meta name="description" content="Conheça o Laravel 12: instalação, criação do primeiro projeto, estrutura de pastas, Artisan CLI e como executar sua aplicação web em PHP.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/laravel-12-introducao-e-instalacao.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/">
+  <link rel="next" href="https://laravel.codeexperts.com.br/hello-world-com-laravel.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Laravel 12: Introdução, Instalação e Primeiro Projeto | Livro Laravel 12">
+  <meta property="og:description" content="Conheça o Laravel 12: instalação, criação do primeiro projeto, estrutura de pastas, Artisan CLI e como executar sua aplicação web em PHP.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/laravel-12-introducao-e-instalacao.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Laravel 12: Introdução, Instalação e Primeiro Projeto | Livro Laravel 12">
+  <meta name="twitter:description" content="Conheça o Laravel 12: instalação, criação do primeiro projeto, estrutura de pastas, Artisan CLI e como executar sua aplicação web em PHP.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Laravel 12: Introdução, Instalação e Primeiro Projeto","name":"Laravel","description":"Conheça o Laravel 12: instalação, criação do primeiro projeto, estrutura de pastas, Artisan CLI e como executar sua aplicação web em PHP.","url":"https://laravel.codeexperts.com.br/laravel-12-introducao-e-instalacao.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/laravel-12-introducao-e-instalacao.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":1,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 1: Laravel","item":"https://laravel.codeexperts.com.br/laravel-12-introducao-e-instalacao.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-laravel-12'>Laravel 12</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-obtendo-o-laravel'>Obtendo o Laravel</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-iniciando-primeiro-projeto'>Iniciando Primeiro Projeto</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-conhecendo-a-estrutura-do-laravel'>Conhecendo a estrutura do Laravel</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-laravel-artisan-cli'>Laravel: Artisan CLI</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-executando-a-aplicao'>Executando a Aplicação</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 1</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-laravel" class="chapter !mt-2">Laravel</h1>
+
+<p>Laravel é um fullstack framework criado por Taylor Otwell. O Laravel foi criado em Junho de 2011 e de lá pra cá vem ganhando muita notoriedade por meio de suas features e facilidades, quando tratamos da criação de aplicações web em geral.</p>
+
+<p>O Laravel foi fortemente inspirado pelo Rails, desde sua forma de trabalho e gerações, a sua estrutura. O Laravel hoje em sua versão 12 e conta com um ecossistema em constante crescimento, envolvendo diversos projetos, componenetes e ferramentas dentro do seu proprio ecossistema.</p>
+
+<p>Conheceremos diversas funcionalidades do framework e veremos como ele traz essa simplicidade tão aclamada pela comunidade de desenvolvedores PHP.</p>
+
+<p>Para conhecimento, o Laravel hoje possui plataformas para Deploy, Criação de Projetos com Foco em Saas, Ferramentas de Suporte ao Desenvolvimento e também projetos para painéis CMS além, claro, de todo o projeto em open-source que temos.</p>
+
+<h2 id="leanpub-auto-laravel-12" class="section">Laravel 12</h2>
+
+<p>Iniciar um projeto Laravel 12, hoje é recomendado fortemente o uso do Laravel CLI ou Installer. Por meio do installer você será guiado por um utilitário que te guia por escolhas com o fim de iniciar seu projeto com os recursos que você está acostumado. O Laravel traz algumas opções de inicialização de projeto, onde você pode iniciar usando ou não um Starter Kit.</p>
+
+<p>Starter kits são opções que trazem para você um projeto para de fato iniciar app rapidamente, eles vêm com autenticação, registro, perfil e mais e têm o foco de te direcionar pro que de fato importa, sua regra criada dentro desse projeto pré-preparado. </p>
+
+<p>O Laravel possui hoje apenas um StarterKit com 3 opções de stack (tecnologia de ferramentas que vai compor esse starter kit).</p>
+
+<p>As stacks são:</p>
+
+<ul>
+  <li>Livewire</li>
+  <li>React com InertiaJS</li>
+  <li>Vue com InertiaJS</li>
+</ul>
+
+<p>Você pode optar por iniciar o projeto Laravel sem a escolha de uma stack listada acima, que a priore é que iremos fazer aqui nesta jornada!</p>
+
+<h2 id="leanpub-auto-obtendo-o-laravel" class="section">Obtendo o Laravel</h2>
+
+<p>Dado a questão das stacks faladas anteriormente, vamos iniciar nosso projeto e entender o que precisamos para usar o installer em nossa máquina. Lembrando que para usar o installer vamos precisar do composer em nossa máquina.</p>
+
+<p>Para isso instale o composer através do site <a href="https://getcomposer.org" target="_blank" rel="noopener">getcomposer.org</a>.</p>
+
+<blockquote>
+  <p>Se você chegou até aqui em busca do Laravel e entendeu nosso epílogo <code>Pra Quem é Este Livro</code>, você já deve ter o composer em sua máquina e lidar com ele não deve ser mais problema para você!</p>
+</blockquote>
+
+<h3 id="leanpub-auto-requerimentos" class="subsection">Requerimentos</h3>
+
+<p>Para termos sucesso na utilização do Laravel Installer com foco em iniciar um novo projeto, cheque se seu PHP respeita as seguintes configurações:</p>
+
+<ul>
+  <li>PHP maior ou igual ao 8.2;</li>
+  <li>Extensão BCMath;</li>
+  <li>Extensão Ctype;</li>
+  <li>Extensão JSON;</li>
+  <li>Extensão Mbstring;</li>
+  <li>Extensão OpenSSL;</li>
+  <li>Extensão PDO;</li>
+  <li>Extensão Tokenizer;</li>
+  <li>Extensão XML;</li>
+</ul>
+
+<p>Para verificar sua versão do PHP de forma rápida basta acessar seu terminal ou cmd(tenha certeza que o PHP está no PATH do seu Sistema) e execute o comando abaixo:</p>
+
+<p><code>php -v</code></p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Requerimentos (captura de tela: req 1)" src="resources/.----images----req-1.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Para visualizar suas extensões execute em seu terminal o comand abaixo:</p>
+
+<p><code>php -m</code></p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Requerimentos (captura de tela: req 2)" src="resources/.----images----req-2.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<h3 id="leanpub-auto-laravel-installer-windows" class="subsection">Laravel Installer (Windows)</h3>
+
+<p>Com o composer em sua máquina Windows, vamos instalar o nosso utilitário, o Laravel Installer. </p>
+
+<p>Primeiramente abra seu prompt de comando, para isso basta utilizar a combinação de teclas <code>CTRL + R</code> e na janelinha que aparecer digitar: <b>cmd</b>. </p>
+
+<blockquote>
+  <p>Você também pode usar o <b>Windows Terminal</b> e ele pode ser obtido na loja de aplicativos da Microsoft no Windows 10.</p>
+</blockquote>
+
+<p>Se você executou o CTRL+R e digitou o cmd, pressione ENTER para abrir o prompt.</p>
+
+<p>Com o prompt aberto, digite e execute o comando abaixo, dando um ENTER após a digitação:</p>
+
+    composer global require “laravel/installer”<br>
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 1)" src="resources/images----installer-1.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Com isso o composer vai baixar o pacote laravel/installer e jogar na pasta mencionada abaixo, dentro da pasta vendor/bin que está no caminho abaixo:</p>
+
+    C:/Users/&lt;seu_nome_de_usuario&gt;/AppData/Roaming/Composer/<br>
+<p>Veja o resultado da instalação abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 2)" src="resources/.----images----installer-2.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<blockquote>
+  <p>Na época de atualização e escrita deste livro, a versão do Installer é a 5.14, que traz consigo as novidades, no wizard de instalação, com foco nas melhorias de ecossistema do Laravel 12</p>
+</blockquote>
+
+<p>Feito isso, precisamos adicionar o caminho dos binários globais do composer no PATH do Windows. Primeiramente acesse o menu propriedades do Meu Computador, como mostrado abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 3)" src="resources/.----images----installer-3.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Após isso, acesse o menu Configurações Avançadas do Sistema, no menu lateral direito da sua tela. Veja abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 4)" src="resources/.----images----installer-4.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Na tela que aparecer, na parte inferior, acesse o menu <b>Variáveis de Ambiente</b>.</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 5)" src="resources/.----images----installer-5.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Na janela de Variáveis de Ambiente, na parte inferior, procure por Path e clique em editar, você pode editar o PATH apenas para o seu usuário, selecionando o Path da área acima ou o Path do sistema global selecionando o Path na área abaixo, eu editei somente a do meu usuário, no caso o Path da área acima.</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 6)" src="resources/.----images----installer-6.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Clicando duas vezes na variável Path ou selecionando e clicando em Editar… você verá uma janela como abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 6 1)" src="resources/.----images----installer-6-1.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Na janelinha que aparecer, clique em novo e adicione o Path do composer conforme abaixo:</p>
+
+    %USERPROFILE%/AppData/Roaming/Composer/vendor/bin<br>
+<p>Veja uma imagem para facilitar:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 6 2)" src="resources/.----images----installer-6-2.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Após isso, dê OK até sair de todas as janelas. Se seu prompt continuou aberto durante o processo, feche-o e abra novamente.</p>
+
+<p>Para verificar se o laravel installer é reconhecido, execute em seu cmd o comando: <b>laravel</b>, dê ENTER e obtenha o resultado abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (Windows) (captura de tela: installer 7)" src="resources/.----images----installer-7.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Agora estamos aptos a iniciar um projeto Laravel, por meio do Laravel Installer em nosso CMD ou Windows Terminal.</p>
+
+<h3 id="leanpub-auto-laravel-installer-macos-ou-linux--unix-like" class="subsection">Laravel Installer (MacOS ou Linux / Unix Like)</h3>
+
+<p>Tendo a certeza que o Composer está em sua máquina, execute o comando abaixo em seu terminal:</p>
+
+    composer global require “laravel/installer”<br>
+<p>Após a instalação do pacote precisamos linkar ele no PATH do nosso sistema. Se você usa o bash em seu terminal o arquivo que você pode utilizar para configurar o PATH será o <b>.bash_profile</b>, caso utilize o zsh o arquivo a ser alterado será o <b>.zshrc</b>. Ambos os arquivos encontram-se na pasta do seu usuário, em <b>$HOME</b>.</p>
+
+<p>PS.: Pelo terminal você pode digitar <code>cd ~</code> e dá um enter que cairá na pasta do seu usuário, pelo seu terminal.</p>
+
+<p>Ao abrir o arquivo correspondente, adicione a seguinte linha ao final do arquivo:</p>
+
+<p>MacOS: <code>PATH="$HOME/.composer/vendor/bin:$PATH"</code></p>
+
+<p>No Linux você terá duas possibilidades e pasta: <code>$HOME/.config/composer/vendor/bin</code> ou <code>$HOME/.composer/vendor/bin</code></p>
+
+<p>Após isso, reinicie seu terminal e execute o comando laravel.</p>
+
+<p>Veja o resultado abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Laravel Installer (MacOS ou Linux / Unix Like) (captura de tela: installer 8)" src="resources/.----images----installer-8.jpg" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<blockquote>
+  <p>Lembrando que sua versão será 5.14 ou superior dado o momento em que estou atualizando/escrevendo este livro.</p>
+</blockquote>
+
+<h2 id="leanpub-auto-iniciando-primeiro-projeto" class="section">Iniciando Primeiro Projeto</h2>
+
+<p>Vamo enfim iniciar nosso novo projeto e que seguiremos na prática, através dele, aqui nesta jornada!</p>
+
+<h3 id="leanpub-auto-iniciando-projeto-com-laravel-installer" class="subsection">Iniciando projeto com Laravel Installer</h3>
+
+<p>Por meio do Laravel Installer vamos iniciar nosso projeto com o seguinte comando abaixo:</p>
+
+<p><code>laravel new store_app</code></p>
+
+<blockquote>
+  <p>Lembre de entrar pelo seu terminal e escolhar sua pasta de escolha, nesta pasta será criada a pasta do projeto conforme o nome que você escolher.</p>
+</blockquote>
+
+<p>Nesta versão do installer precisaremos escolher a stack conforme mencionei anteriormente mas pra fins de momento vamos optar pela opção none:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Iniciando projeto com Laravel Installer (captura de tela: project 1)" src="resources/.----images----project-1.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<blockquote>
+  <p>Perceba que a opção padrão é none, você pode deixar em branco e simplesmente dá ENTER ou digitar none e ENTER.</p>
+</blockquote>
+
+<p>Com isso o instaldor baixará todo o projeto Laravel, instalará as dependências deste projeto automaticamente e jogará tudo dentro da pasta <code>store_app</code>.</p>
+
+<p>A opção de escolhe <code>none</code> iniciará para nós um projeto sem um starter kit, estamos fazendo isso pelo nosso momento didático aqui no livro. Escolher um starter kit agora tornaria nossa jornada mais dificil pois requer conhecimentos extras que não abordaremos neste livro.</p>
+
+<p>Durante o passo de instalação o Laravel Installer abrirá um opção para selecionarmos o banco de escolha, por padrão o drive do banco é SQlite mas vamos optar pelo MySQL, basta digitar como na imagem e dá ENTER. Veja abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Iniciando projeto com Laravel Installer (captura de tela: project 1 2)" src="resources/.----images----project-1-2.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Após a escolha acima ele pedirá pra você executar as migrações, então opte por <code>SIM</code> e certifique-se de seu banco está levantado, mais a frente falaremos sobre migrations(migrações).</p>
+
+<p>Confirme também a opção de instalar os assets via NPM para o frontend.</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Iniciando projeto com Laravel Installer (captura de tela: project 1 3)" src="resources/.----images----project-1-3.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Feito todo esse caminho seu projeto será criado e basta acessar a pasta criada para verificar seu primeiro projeto com Laravel, recém iniciado claro!</p>
+
+<h2 id="leanpub-auto-conhecendo-a-estrutura-do-laravel" class="section">Conhecendo a estrutura do Laravel</h2>
+
+<p>Vamos conhecer as pastas e os arquivos que fazem parte da estrutura base do nosso projeto:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Conhecendo a estrutura do Laravel (captura de tela: project 2)" src="resources/.----images----project-2.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>O Laravel possui algumas pastas base, como a pasta <code>app</code>, <code>bootstrap</code>, <code>database</code>, <code>config</code>, <code>public</code>, <code>resources</code>, <code>storage</code>, <code>routes</code>, <code>tests</code> e a <code>vendor</code>. Vamos ver o que cada pasta destas representa ou armazena em sua estrutura.</p>
+
+<h4 id="leanpub-auto-app" class="subsubsection">app</h4>
+
+<p>A pasta app conterá todo o conteúdo do nosso projeto como os models, controllers, serviços, providers, middlewares e outros. Concentraremos muito dos nossos esforços nesta pasta durante a criação e desenvolvimento de nosso projeto.</p>
+
+<h4 id="leanpub-auto-config" class="subsubsection">config</h4>
+
+<p>Os arquivos de configuração, do projeto laravel, encontram-se nesta pasta. Configurações de conexões com banco de dados, configurações para armazenamento de arquivos, configurações de autenticação, mailers, serviços, sessão e outros. Esta pasta contêm arquivos que armazenam os arrays de configuração para cada uma das áreas mencionadas.</p>
+
+<h4 id="leanpub-auto-resources" class="subsubsection">resources</h4>
+
+<p>Nesta pasta temos algumas subpastas que são: <code>views</code>, <code>js</code>, &amp; <code>css</code>. A priore esta pasta salva os assets frontend que podemos cosumir no projeto e também nossas views da camada de templates do projeto.</p>
+
+<h4 id="leanpub-auto-storage" class="subsubsection">storage</h4>
+
+<p>Nesta pasta o Laravel salva arquivos de sessions, caches, logs e nós também podemos utilizar para armazenar arquivos mediante uploads em nosso projeto.</p>
+
+<h4 id="leanpub-auto-routes" class="subsubsection">routes</h4>
+
+<p>Nesta pasta vamos encontrar os arquivos para o mapeamento das rotas de nosso projeto. Rotas estas que permitirão o nosso usuário acessar determinada url e ter o conteúdo processado e esperado. </p>
+
+<p>Mais a frente vamos conhecer melhor essas rotas, no Laravel 12 por padrão teremos apenas os arquivos de rota para Web e Console, as rotas de API e Broadcast Channels são adicionadas mediante necessidade, isso vêm desde a versão 11.</p>
+
+<h4 id="leanpub-auto-tests" class="subsubsection">tests</h4>
+
+<p>Nesta pasta teremos as classes para teste de nossa aplicação. Testes Unitários, Funcionais e outros.</p>
+
+<h4 id="leanpub-auto-database" class="subsubsection">database</h4>
+
+<p>Aqui teremos os arquivos de migração, na pasta <code>migrations</code> para nossas tabelas, vamos conhecer mais sobre migrações a frente. Temos, também, os arquivos para os seeds, na pasta <code>seeders</code> e também as factories, na pasta <code>factories</code> que também conheceremos mais a frente aqui.</p>
+
+<h4 id="leanpub-auto-bootstrap" class="subsubsection">bootstrap</h4>
+
+<p>Na pasta bootstrap teremos os arquivos responsáveis por inicializar os participantes do framework Laravel, encaminhando as requisições e indicando como as coisas devem ser executadas.</p>
+
+<p>Nesta pasta, no arquivo app.php é onde configuraremos, conforma necessidade, quesões sobre Middlewares, Erro Handler e mais.</p>
+
+<h4 id="leanpub-auto-public" class="subsubsection">public</h4>
+
+<p>Esta é nossa pasta principal, a que fica exposta para a web e que contêm nosso front controller. </p>
+
+<p>Por meio desta pasta é que recebemos nossas requisições, especificamente no index.php, e a partir daí que o laravel direciona as requisições e começa a executar o que é necessário para aquela demanda recebida pelo browser.</p>
+
+<h4 id="leanpub-auto-vendor" class="subsubsection">vendor</h4>
+
+<p>A vendor, como conhecemos, é onde ficam os pacotes de terceiros dentro de nossa aplicação. Pacotes estes, mapeados e instalados pelo composer.</p>
+
+<h3 id="leanpub-auto-outros-arquivos-da-raiz-do-projeto" class="subsection">Outros arquivos da raiz do projeto</h3>
+
+<p>Temos ainda alguns arquivos na raiz do nosso projeto, como o <code>composer.json</code> e o <code>composer.lock</code> onde estão definidas as nossas dependêncas e as versões baixadas respectivamente.</p>
+
+<p>Temos também o <code>package.json</code> que contêm algumas definições de dependências do frontend.</p>
+
+<p>Temos ainda também o <code>server.php</code> que nos permite emular o mod_rewrite do apache.</p>
+
+<p>Temos também o <code>phpunit.xml</code> que contêm as configurações para a execução dos testes unitários, funcionais e etc em nossa aplicação.</p>
+
+<p>A parte de asset bundler, para as builds do frontend, é gerenciada pelo ViteJS e seu arquivo de configurações é o <code>vite.config.js</code>.</p>
+
+<p>Deixei por último o arquivo <code>.env</code> que contêm as variavéis de ambiente para cada configuração de nossa aplicação.</p>
+
+<p>Neste arquivo encontramos os parâmetros para conexão com o banco, o aplication key: que é o hash único para nossa aplicação. Encontramos outras variáveis neste arquivo que são consumidas pelo app, vale dá uma conferida.</p>
+
+<p>Este arquivo e essas configurações são providas pelo pacote DotEnv do Vance Lucas.</p>
+
+<p>Basicamente esta é a estrutura do nosso projeto Laravel, e nela estaremos enquanto realizamos nossa jornada!</p>
+
+<h2 id="leanpub-auto-laravel-artisan-cli" class="section">Laravel: Artisan CLI</h2>
+
+<p>O Laravel possui uma interface de comandos ou command line interface (CLI) chamada de <code>artisan</code>. Por meio dela podemos melhorar bastante nossa produtividade enquanto desenvolvemos, como por exemplo: Gerar models, controllers, gerenciar nossas filas e muito mais!</p>
+
+<p>Para conhecer todos os comando disponíveis no Artisan, basta executar na raiz do seu projeto o seguinte comando:</p>
+
+<p><code>php artisan</code></p>
+
+<p>O resultado deste comando será a lista de comandos e subcomandos disponiveis neste executável de terminal, que é o Artisan.</p>
+
+<blockquote>
+  <p>Sempre que precisar lembrar dos parâmetros de um comando/subcomando específico, lembre sempre da opção <code>--help</code>, exemplo: <code>php artisan make:model --help</code></p>
+</blockquote>
+
+<h2 id="leanpub-auto-executando-a-aplicao" class="section">Executando a Aplicação</h2>
+
+<p>Para concluirmos nosso primeiro capítulo, vamos iniciar nossa aplicação e testá-la em nosso browser. Para isso acesse o seu projeto via terminal ou cmd no Windows e na raiz, deste projeto, execute o comando abaixo:</p>
+
+<p><code>php artisan serve</code></p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Executando a Aplicação (captura de tela: project 4)" src="resources/.----images----project-4.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>O comando acima disponibilizará sua aplicação, via browser, no seguinte link: <code>http://127.0.0.1:8000</code>. Veja o resultado ao acessarmos o projeto inicialmente:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Executando a Aplicação (captura de tela: project 5)" src="resources/.----images----project-5.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Se tudo estiver corretamente configurado, teremos o resultado acima, a tela inicial do nosso projeto Laravel, e sua página inicial padrão.</p>
+
+<blockquote>
+  <p>A título de informação, ao iniciar seu server, você pode escolher uma porta e host diferentes com as opções <code>--host</code> e <code>--port</code> informando os valores que quer mudar, lembre sempre da opção <code>--help</code> para uma doc do comando em questão. Exemplo: <code>php artisan serve --help</code></p>
+</blockquote>
+
+<h2 id="leanpub-auto-concluses" class="section">Conclusões</h2>
+
+<p>Neste capítulo concluimos as configurações iniciais para criarmos projetos com o Laravel , o que permitiu inclusive criarmos nosso projeto que será incrementado a cada capítulo deste livro.</p>
+
+<p>Agora, continuando para o próximo capítulo vamos começar a entender a estrutura geral do framework por meio da criação do nosso Hello World no Laravel.</p>
+
+<p>Vamos lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="./" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">Apresentação</span>
+  </a>
+  <a href="hello-world-com-laravel.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">2. Hello World com Laravel</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

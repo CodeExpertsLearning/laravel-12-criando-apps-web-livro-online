@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /source/
+Disallow: /scripts/
+
+Sitemap: https://laravel.codeexperts.com.br/sitemap.xml

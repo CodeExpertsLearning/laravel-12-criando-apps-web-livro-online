@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migrations, Seeds e Factories no Laravel 12 | Livro Laravel 12</title>
+  <meta name="description" content="Banco de dados no Laravel 12 na prática: crie migrations, popule tabelas com seeds e gere dados de teste com model factories.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/migrations-seeds-e-factories.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/formularios-request-e-response.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/eloquent-models.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Migrations, Seeds e Factories no Laravel 12 | Livro Laravel 12">
+  <meta property="og:description" content="Banco de dados no Laravel 12 na prática: crie migrations, popule tabelas com seeds e gere dados de teste com model factories.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/migrations-seeds-e-factories.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Migrations, Seeds e Factories no Laravel 12 | Livro Laravel 12">
+  <meta name="twitter:description" content="Banco de dados no Laravel 12 na prática: crie migrations, popule tabelas com seeds e gere dados de teste com model factories.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Migrations, Seeds e Factories no Laravel 12","name":"Database: Migrations, Seeds & Factories","description":"Banco de dados no Laravel 12 na prática: crie migrations, popule tabelas com seeds e gere dados de teste com model factories.","url":"https://laravel.codeexperts.com.br/migrations-seeds-e-factories.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/migrations-seeds-e-factories.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":5,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 5: Database: Migrations, Seeds & Factories","item":"https://laravel.codeexperts.com.br/migrations-seeds-e-factories.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-migrations'>Migrations</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-executando-primeira-migrao'>Executando primeira migração</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-criando-nossas-migraes'>Criando Nossas Migrações</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-seeds'>Seeds</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-factories'>Factories</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-model-factories-com-seeds'>Model Factories com Seeds</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-migrations-revertendo-coisas'>Migrations! Revertendo coisas!</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-4'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 5</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-database-migrations-seeds--factories" class="chapter !mt-2">Database: Migrations, Seeds &amp; Factories</h1>
+
+<p>Neste capítulo vamos entrar na área, provavelmente a mais esperada, do banco de dados. Conhecendo como o Laravel nos permite realizar a persistência dos dados em nossas aplicações web.</p>
+
+<p>Preciso ressaltar que temos algumas camadas dentro do framework quando tratamos de banco de dados, uma delas é a que vamos abordar neste capítulo, a camada mais baixa, a camada mais estrutural composta por: <code>migrations</code>, <code>seeds</code> &amp; <code>model factories</code>.</p>
+
+<p>Vamos entender o que cada ponto têm de importante aqui.</p>
+
+<p>Comecemos pelas migrations.</p>
+
+<h2 id="leanpub-auto-migrations" class="section">Migrations</h2>
+
+<p>As migrations ou migrações são ferramentas que nos auxiliam no versionamento da estrutura de nossas bases de dados. Funciona basicamente como uma documentação da linha histórica com respeito ao crescrimento estrutural do banco, criação das tabelas, ligações e etc.</p>
+
+<p>Vale ressaltar que o conceito migrações não é algo do Laravel mas que ele se utiliza para trazer mais essa opção e facilidade para quem está desenvolvendo. Criar tabelas e seus aparatos se torna mais fácil quando realizamos isso do ponto de vista de código, que após um comando via artisan é traduzido para o banco em questão.</p>
+
+<p>As migrations dentro do nosso projeto podem ser encontradas dentro da pasta <code>database/migrations</code>. Nesta pasta você já vai encontrar alguns arquivos de migração iniciais, como a migração para a tabela de usuários dentre outras migrações referentes a tabela de jobs(usada para a parte de filas) e algumas a mais.</p>
+
+<p>Vamos da uma olhada na migration da tabela de usuários e entender como é formado um arquivo de migração. </p>
+
+<p>Veja abaixo o arquivo <code>0001_01_01_000000_create_users_table.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Migrations</code>\<code class="n">Migration</code><code class="p">;</code>
+<code class="linenos"> 4 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Schema</code>\<code class="n">Blueprint</code><code class="p">;</code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">Facades</code>\<code class="n">Schema</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">return</code> <code class="n">new</code> <code class="k">class</code> <code class="k">extends</code> <code class="n">Migration</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Run</code> <code class="n">the</code> <code class="n">migrations</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">up</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">create</code><code class="p">(</code><code class="s1">'users'</code><code class="p">,</code> <code class="n">function</code> <code class="p">(</code><code class="n">Blueprint</code> <code class="o">$</code><code class="n">table</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">15 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">();</code>
+<code class="linenos">16 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'name'</code><code class="p">);</code>
+<code class="linenos">17 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'email'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">unique</code><code class="p">();</code>
+<code class="linenos">18 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">timestamp</code><code class="p">(</code><code class="s1">'email_verified_at'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">nullable</code><code class="p">();</code>
+<code class="linenos">19 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'password'</code><code class="p">);</code>
+<code class="linenos">20 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">rememberToken</code><code class="p">();</code>
+<code class="linenos">21 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">timestamps</code><code class="p">();</code>
+<code class="linenos">22 </code>        <code class="p">});</code>
+<code class="linenos">23 </code>
+<code class="linenos">24 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">create</code><code class="p">(</code><code class="s1">'password_reset_tokens'</code><code class="p">,</code> <code class="n">function</code> <code class="p">(</code><code class="n">Blueprint</code> <code class="o">$</code><code class="n">table</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">25 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'email'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">primary</code><code class="p">();</code>
+<code class="linenos">26 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'token'</code><code class="p">);</code>
+<code class="linenos">27 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">timestamp</code><code class="p">(</code><code class="s1">'created_at'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">nullable</code><code class="p">();</code>
+<code class="linenos">28 </code>        <code class="p">});</code>
+<code class="linenos">29 </code>
+<code class="linenos">30 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">create</code><code class="p">(</code><code class="s1">'sessions'</code><code class="p">,</code> <code class="n">function</code> <code class="p">(</code><code class="n">Blueprint</code> <code class="o">$</code><code class="n">table</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">31 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'id'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">primary</code><code class="p">();</code>
+<code class="linenos">32 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">foreignId</code><code class="p">(</code><code class="s1">'user_id'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">nullable</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">index</code><code class="p">();</code>
+<code class="linenos">33 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'ip_address'</code><code class="p">,</code> <code class="mi">45</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">nullable</code><code class="p">();</code>
+<code class="linenos">34 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">text</code><code class="p">(</code><code class="s1">'user_agent'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">nullable</code><code class="p">();</code>
+<code class="linenos">35 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">longText</code><code class="p">(</code><code class="s1">'payload'</code><code class="p">);</code>
+<code class="linenos">36 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">integer</code><code class="p">(</code><code class="s1">'last_activity'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">index</code><code class="p">();</code>
+<code class="linenos">37 </code>        <code class="p">});</code>
+<code class="linenos">38 </code>    <code class="p">}</code>
+<code class="linenos">39 </code>
+<code class="linenos">40 </code>    <code class="o">/**</code>
+<code class="linenos">41 </code>     <code class="o">*</code> <code class="n">Reverse</code> <code class="n">the</code> <code class="n">migrations</code><code class="o">.</code>
+<code class="linenos">42 </code>     <code class="o">*/</code>
+<code class="linenos">43 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">down</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">44 </code>    <code class="p">{</code>
+<code class="linenos">45 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">dropIfExists</code><code class="p">(</code><code class="s1">'users'</code><code class="p">);</code>
+<code class="linenos">46 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">dropIfExists</code><code class="p">(</code><code class="s1">'password_reset_tokens'</code><code class="p">);</code>
+<code class="linenos">47 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">dropIfExists</code><code class="p">(</code><code class="s1">'sessions'</code><code class="p">);</code>
+<code class="linenos">48 </code>    <code class="p">}</code>
+<code class="linenos">49 </code><code class="p">};</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba acima que a classe de migração, inicialmente extende de uma classe base chamada <b>Migration</b> e traz a definição de dois métodos, o método <code>up</code> e o método <code>down</code>.</p>
+
+<p>O método <code>up</code> será chamado quando essa migração for executada em nosso banco de dados. E o método <code>down</code> contêm a definição do inverso do método <code>up</code>, no método <code>down</code> nós definimos a remoção do que foi aplicado no método <code>up</code>, isso nos permite voltarmos para estados anteriores pré-execução do último lote de migrações.</p>
+
+<p>Vamos da uma atenção ao método <code>up</code>, focando no trecho da criação da tabela <code>users</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">up</code><code class="o">()</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>	<code class="n">Schema</code><code class="p">:</code><code class="o">:</code><code class="nf">create</code><code class="p">(</code><code class="s1">'users'</code><code class="p">,</code> <code class="n">function</code> <code class="err">(</code><code class="n">Blueprint</code> <code class="err">$</code><code class="kc">table</code><code class="p">)</code> <code class="err">{</code>
+<code class="linenos"> 4 </code>        <code class="err">$</code><code class="kc">table</code><code class="o">-&gt;</code><code class="nf">id</code><code class="p">();</code>
+<code class="linenos"> 5 </code>        <code class="err">$table-&gt;string('name')</code><code class="p">;</code>
+<code class="linenos"> 6 </code>        <code class="err">$table-&gt;string('email')-&gt;unique()</code><code class="p">;</code>
+<code class="linenos"> 7 </code>        <code class="err">$table-&gt;timestamp('email_verified_at')-&gt;nullable()</code><code class="p">;</code>
+<code class="linenos"> 8 </code>        <code class="err">$table-&gt;string('password')</code><code class="p">;</code>
+<code class="linenos"> 9 </code>        <code class="err">$table-&gt;rememberToken()</code><code class="p">;</code>
+<code class="linenos">10 </code>        <code class="err">$table-&gt;timestamps()</code><code class="p">;</code>
+<code class="linenos">11 </code>    <code class="p">}</code><code class="o">);</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="o">//...</code>
+<code class="linenos">14 </code><code class="err">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Temos uma classe base responsável pela definição dos schemas (<b>Schema</b>) da base de dados e é com ela que criamos nossa tabela por meio do método <code>create</code>, informando como primeiro parâmetro o nome da tabela e o segundo parâmetro será um callback (ou função anônima) onde definiremos os campos e estrutura da tabela em questão, no trecho acima a tabela <code>users</code>.</p>
+
+<p>Para definir os campos de nossa tabela precisamos do objeto <code>Blueprint</code>, que nos permite criar os campos e tipos por meio de seus métodos, por isso tipamos o parâmetro <code>$table</code>, do callback, como <code>Blueprint</code>.</p>
+
+<p>O <code>Blueprint</code> contêm métodos para tudo o que é necessário de manipulação de nossa tabela como: geração e remoção de colunas, os mais variados tipos de dados para as colunas em questão, definição de chaves estrangeiras, criação de índices e muito mais.</p>
+
+<p>Podemos criar nossas chaves primárias e auto-incrementáveis utilizando o método <code>id</code> (método este que já vêm na migration, quando fazemos a criação do arquivo pelo artisan), como temos na linha abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Podemos definir campos do tipo string (Varchar), como ocorre abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'name'</code><code class="p">);</code>
+<code class="linenos">2 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'email'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">unique</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima temos a definição de dois campos Varchar e por default recebe 255 caracteres, caso queira especificar um tamanho para o campo, basta preencher o segundo parâmetro com o valor inteiro, correspondente ao tamanho do campo desejado.</p>
+
+<p>Perceba também, que para o e-mail atribuimos uma definição na coluna, assinalando este campo como <code>unique</code> ou seja evitando a duplicação de linhas com o mesmo email, tornando assim, a partir da base, o usuário único por email.</p>
+
+<p>Podemos definir campos de data e hora por meio do método timestamp, veja abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">timestamp</code><code class="p">(</code><code class="s">'email_verified_at'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">nullable</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">O campo <code>email_verified_at</code> tabém permitirá nulo, isso definido pelo método nullable.</p>
+
+<p>Temos também a definição de mais um campo tipo VARCHAR para a coluna <code>password</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'password'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">E por fim temos a chamada do método <code>rememberToken()</code> e também do <code>timestamps()</code>, o que são esses métodos ou que eles fazem?</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">rememberToken</code><code class="p">();</code>
+<code class="linenos">2 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">timestamps</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>O método <code>rememberToken</code> irá criar uma coluna chamada de <b>remember_token</b>, varchar com tamanho 100 e aceitando o valor nulo. Já o método <code>timestamps</code> irá criar dois campos do tipo timestamp, um chamado de <code>created_at</code> e outro chamada de <code>updated_at</code>, ambos para representarem a data de criação e atualização do dado.</p>
+
+<p>Um ponto interessante é que o Laravel controla os valores destes dois campos(created_at, updated_at), para data de criação e atualização de registros, automaticamente via Models.</p>
+
+<p>Se o método <code>up</code> define a criacão da tabela de <code>users</code>(usuários) o <code>down</code> define a remoção desta tabela. Veja como está a definição do método <code>down</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">down</code><code class="o">()</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>        <code class="n">Schema</code><code class="p">:</code><code class="o">:</code><code class="nf">dropIfExists</code><code class="p">(</code><code class="s1">'users'</code><code class="p">);</code>
+<code class="linenos">4 </code>        <code class="n">Schema</code><code class="p">:</code><code class="o">:</code><code class="nf">dropIfExists</code><code class="p">(</code><code class="s1">'password_reset_tokens'</code><code class="p">);</code>
+<code class="linenos">5 </code>        <code class="n">Schema</code><code class="p">:</code><code class="o">:</code><code class="nf">dropIfExists</code><code class="p">(</code><code class="s1">'sessions'</code><code class="p">);</code>
+<code class="linenos">6 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O método <code>dropIfExists</code>, do objeto <code>Schema</code>, permite a remoção da tabela da base se ela existir, conretizando o inverso do método <code>up</code>. Isso facilita pois podemos voltar um passo anterior, na linha de execução das migrations, desfazendo alterações propostas pela migração em questão.</p>
+
+<blockquote>
+  <p>Desde o Laravel 11 a migração para a tabela de users vêm com as definições para mais duas tabelas, como é muito tranquilo entender a estrutura dessas migrations, e claro, aqui espero que você entenda bem do banco de dados, deixo pra você olhar as outras definições existentes neste arquivo de migração atual.</p>
+</blockquote>
+
+<p>Agora como pegamos esse código Orientado a Objetos e jogamos para uma base relacional? É o que vamo ver a seguir.</p>
+
+<h2 id="leanpub-auto-executando-primeira-migrao" class="section">Executando primeira migração</h2>
+
+<p>Para executarmos as migrações existentes no projeto podemos utilizar o comando: <code>php artisan migrate</code>.</p>
+
+<p>Este comando sempre vai executar as migrações mais novas na base de dados, as migrações que já foram executadas são registradas na tabela migrations. A tabela migrations é criada pelo Laravel justamente para controlar quais arquivos de migração foram executados. </p>
+
+<p>Aqui te lembro que quando iniciamos o projeto as migrações já foram executadas, ou seja, essas migrações padrões vindas no framework já estão executadas na nossa base de dados (dê uma olhada na tua base depois). O nome da tua base é o nome que você deu pro seu projeto e o Laravel também cria essa base automaticamente baseada nesse nome, lembrando também, que as variáveis de acesso ao banco estão no arquivo <b><i>.env</i></b>.</p>
+
+<p>Veja abaixo como está no projeto atualmente:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>#<code class="nv">Par</code>â<code class="nv">metros</code> <code class="nv">dentro</code> <code class="k">do</code> <code class="nv">arquivo</code> .<code class="nv">env</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="nv">DB_CONNECTION</code><code class="o">=</code><code class="nv">mysql</code>
+<code class="linenos">4 </code><code class="nv">DB_HOST</code><code class="o">=</code><code class="mi">127</code>.<code class="mi">0</code>.<code class="mi">0</code>.<code class="mi">1</code>
+<code class="linenos">5 </code><code class="nv">DB_PORT</code><code class="o">=</code><code class="mi">3306</code>
+<code class="linenos">6 </code><code class="nv">DB_DATABASE</code><code class="o">=</code><code class="nv">store_app</code>
+<code class="linenos">7 </code><code class="nv">DB_USERNAME</code><code class="o">=</code><code class="nv">root</code>
+<code class="linenos">8 </code><code class="nv">DB_PASSWORD</code><code class="o">=</code>
+</pre></div>
+
+</figure>
+
+
+<p>Caso você queira utilizar outro banco de dados, que não mysql, será necessário alterar o drive na variável <code>DB_CONNECTION</code>.  </p>
+
+<p>Por exemplo, temos os seguintes drives disponiveis por padrão:</p>
+
+<ul>
+  <li>Mysql: <b>mysql</b>;</li>
+  <li>Sqlite: <b>sqlite</b> (Se for usar sqlite, comente com #  as linhas HOST, DATABASE, USERNAME E PASSWORD e crie um arquivo database.sqlite na pasta database);</li>
+  <li>PostgresSql: <b>pgsql</b>;</li>
+  <li>SQL Server: <b>sqlsrv</b>;</li>
+  <li>MariaDB: <b>mariadb</b>.</li>
+</ul>
+
+<p>Ao alterar seu drive você pode rodar o <code>php artisan migrate</code> novamente e caso teu banco não exista o Laravel perguntará se você deseja que ele crie e assim as migration serão executadas.</p>
+
+<p>Sempre que formos rodar as migrações em nosso projeto, e repetindo, o comando será:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate
+</pre></div>
+
+</figure>
+
+
+<p>Veja a imagem abaixo, ele é da versõa anterior do livro mas representa bem o resultado de migratons executadas na base. O log de sucesso será sempre neste caminho:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Executando primeira migração (captura de tela: migrate)" src="resources/.----images----migrate.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Se você for na sua base de dados, encontrará a tabela migrations como comentei anteriormente. Nesta tabela está registrada as migrations já executadas em nosso projeto:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Executando primeira migração (captura de tela: table)" src="resources/.----images----table.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>E é claro as tabelas também foram criadas e estão em nosso banco agora e o número de tabelas é maior pois o Laravel resumiu várias execuções por arquivo e não mais um arquivo por criação de tabela, como é visto na própria migration de users.</p>
+
+<p>Mas, você me pergunta, como posso criar minhas migrações para tabelas do meu projeto? Certo, vamos fazer isso agora!</p>
+
+<h2 id="leanpub-auto-criando-nossas-migraes" class="section">Criando Nossas Migrações</h2>
+
+<p>Primeiro passo é irmos ao nosso terminal e executarmos o comando para geração de nosso primeiro arquivo de migração:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:migration create_products_table
+</pre></div>
+
+</figure>
+
+
+<p>O comando acima criará nosso primeiro arquivo de migração dentro da pasta de migrações, chamado de <code>2025_03_25_150613_create_products_table.php</code>, o nome do arquivo de migração respeita a data de criação e o nome escolhido, em nosso caso: <code>create_products_table</code>. </p>
+
+<p>Essa definição da data e timestamp, do momento de geração desta migration, permite o Laravel organizar a ordem  das migrações e a linha em que elas devem ser executadas, no caso, sempre da mais antiga para a mais nova/recém criada. </p>
+
+<p>Um ponto interessante é que, como colocamos o nome da migração como <b>create_products_table</b>, o Laravel automaticamente preenche o conteúdo dos métodos <b>up</b> e <b>down</b>, da migration, e adiciona algumas colunas base para a tabela, como <b>id</b> e a definição para as colunas <b>created_at</b> e <b>updated_at</b>. </p>
+
+<p>Isso facilita muito nossa vida durante o desenvolvimento. Veja abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Migrations</code>\<code class="n">Migration</code><code class="p">;</code>
+<code class="linenos"> 4 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Schema</code>\<code class="n">Blueprint</code><code class="p">;</code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">Facades</code>\<code class="n">Schema</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">return</code> <code class="n">new</code> <code class="k">class</code> <code class="k">extends</code> <code class="n">Migration</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Run</code> <code class="n">the</code> <code class="n">migrations</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">up</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">create</code><code class="p">(</code><code class="s1">'products'</code><code class="p">,</code> <code class="n">function</code> <code class="p">(</code><code class="n">Blueprint</code> <code class="o">$</code><code class="n">table</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">15 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">();</code>
+<code class="linenos">16 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">timestamps</code><code class="p">();</code>
+<code class="linenos">17 </code>        <code class="p">});</code>
+<code class="linenos">18 </code>    <code class="p">}</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>    <code class="o">/**</code>
+<code class="linenos">21 </code>     <code class="o">*</code> <code class="n">Reverse</code> <code class="n">the</code> <code class="n">migrations</code><code class="o">.</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">down</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">dropIfExists</code><code class="p">(</code><code class="s1">'products'</code><code class="p">);</code>
+<code class="linenos">26 </code>    <code class="p">}</code>
+<code class="linenos">27 </code><code class="p">};</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora vamos as nossas adições, a adição dos nossos campos para nossa tabela de produtos. Criaremos os seguintes campos:</p>
+
+<ul>
+  <li>name: string 255;</li>
+  <li>description: string 255;</li>
+  <li>body: text;</li>
+  <li>price: integer; //irei explicar em breve como vamos manipular</li>
+  <li>in_stock: interger;</li>
+  <li>slug: string 255;</li>
+  <li>is_active: boolean.</li>
+</ul>
+
+<p>Veja abaixo o código a ser adicionado após o método id, na migração:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>    <code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'name'</code><code class="p">);</code>
+<code class="linenos">2 </code>    <code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'description'</code><code class="p">);</code>
+<code class="linenos">3 </code>    <code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">text</code><code class="p">(</code><code class="s">'body'</code><code class="p">);</code>
+<code class="linenos">4 </code>    <code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">integer</code><code class="p">(</code><code class="s">'price'</code><code class="p">);</code>
+<code class="linenos">5 </code>    <code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">integer</code><code class="p">(</code><code class="s">'in_stock'</code><code class="p">);</code>
+<code class="linenos">6 </code>    <code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'slug'</code><code class="p">);</code>
+<code class="linenos">7 </code>    <code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">boolean</code><code class="p">(</code><code class="s">'is_active'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Simples, acima realizamos as definições dos nossos campos. Agora estamos aptos a executar esta migração em nosso banco de dados, para isso vamos ao nosso terminal executar o comando que já conhecemos.</p>
+
+<p>Veja abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate
+</pre></div>
+
+</figure>
+
+
+<p>Ao executarmos o comando acima novamente, o Laravel só executará as migrações que ainda não foram executadas, por isso que temos o registro na tabela migrations feita automaticamente pelo framework. Veremos que apenas a migração para a tabela de produtos é que será executada desta vez.</p>
+
+<p>Veja o resultado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Criando Nossas Migrações (captura de tela: migration retorno products table)" src="resources/.----images----migration-retorno-products-table.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Este processo de trabalho com migrations será parte do seu desenvolvimento e mais a frente dedicaremos um capítulo aos relacionamentos na base e dentro dos models (que ainda veremos também).</p>
+
+<p>É importante salientar que aqui na camada de banco é importante que você entenda bem desta parte para lhe dá melhor no que se trata a tua base de dados e as facilidades que o framework traz para você.</p>
+
+<p>O Laravel possui definições, a partir do Blueprint, de tudo que é necessário para o mapeamento dos tipos das tuas colunas, configuração de CONSTRAINTS e muito mais. Lembrando que pro processo reverso também temos métodos especificos para remover chaves estrangeiras, remover colunas etc, ou seja, nas migrações temos o aparato necessário para a tratativa estutural do nosso banco de dados.</p>
+
+<p>Por hora vamos aos <b>seeds</b> e as <b>factories</b>.</p>
+
+<h2 id="leanpub-auto-seeds" class="section">Seeds</h2>
+
+<p>Quando estamos em nosso ambiente de desenvolvimento sempre precisamos de dados no banco para testes e como sabemos, isso é um saco durante o processo de desenvolvimento. Os seeds nos permitem automatizar este processo simplificando nosso trabalho. Podemos, por meio das seeds, alimentar nosso banco de dados com informações para que possamos testar nossos CRUDs por exemplo.</p>
+
+<p>Você pode encontrar os seeds do sistema dentro da pasta <code>database/seeders</code>, dentro desta pasta você vai encontrar o arquivo <code>DatabaseSeeder.php</code> que é o arquivo principal que executa todas as outras seeds que tivermos nesta pasta ou pode concentrar nele as execuções diretamente. </p>
+
+<p>Veja seu conteúdo atual do arquivo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">Database</code>\<code class="n">Seeders</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">User</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="o">//</code> <code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Console</code>\<code class="n">Seeds</code>\<code class="n">WithoutModelEvents</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Seeder</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="n">DatabaseSeeder</code> <code class="k">extends</code> <code class="n">Seeder</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="o">/**</code>
+<code class="linenos">12 </code>     <code class="o">*</code> <code class="n">Seed</code> <code class="n">the</code> <code class="n">application</code><code class="s1">'s database.</code>
+<code class="linenos">13 </code>     <code class="o">*/</code>
+<code class="linenos">14 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">run</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>        <code class="o">//</code> <code class="n">User</code><code class="p">::</code><code class="n">factory</code><code class="p">(</code><code class="mi">10</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">();</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>        <code class="n">User</code><code class="p">::</code><code class="n">factory</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">([</code>
+<code class="linenos">19 </code>            <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="s1">'Test User'</code><code class="p">,</code>
+<code class="linenos">20 </code>            <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="s1">'test@example.com'</code><code class="p">,</code>
+<code class="linenos">21 </code>        <code class="p">]);</code>
+<code class="linenos">22 </code>    <code class="p">}</code>
+<code class="linenos">23 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba a linha comentada <code>//User::factory(10)-&gt;create();</code>: esta linha é um exemplo para a chamada de uma factory, que nos permite gerar dados fakes em massa.</p>
+
+<p>Já o trecho abaixo, que também é uma chamada de factory:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="k">User</code><code class="o">::</code><code class="n">factory</code><code class="p">()</code><code class="o">-&gt;</code><code class="k">create</code><code class="p">(</code><code class="o">[</code><code class="n"></code>
+<code class="linenos">2 </code><code class="n">    'name' =&gt; 'Test User',</code>
+<code class="linenos">3 </code><code class="n">    'email' =&gt; 'test@example.com',</code>
+<code class="linenos">4 </code><code class="o">]</code><code class="p">);</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Cria apenas um usuário, baseado na classe factory <code>UserFactory</code> da pasta <code>database/factories</code>, diretamente na base de dados, claro preciso executar o comando para rodar a seed e veremos em breve.</p>
+
+<p>Vamos criar dois arquivos de seed para este momento, primeiro o arquivo que já temos referenciado acima, o <code>UsersTableSeeder</code> e também vamos criar o <code>ProductsTableSeeder</code>. </p>
+
+<p>Tá! Mas como podemos criar isso? Eu te mostro, é bem simples!</p>
+
+<p>Execute os comandos abaixo, primeiro executando a geração de um, depois do outro:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:seeder UsersTableSeeder
+</pre></div>
+
+</figure>
+
+
+<p>Após a execução acima, execute a criação do outro arquivo seeder:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:seeder ProductsTableSeeder
+</pre></div>
+
+</figure>
+
+
+<p>Veja o resultado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Seeds (captura de tela: criando seeds)" src="resources/.----images----criando-seeds.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Após a criação, veja que temos dois arquivos, a mais, criados dentro da pasta de seeders, o <code>UsersTableSeeder.php</code> e também o <code>ProductsTableSeeder.php</code>. </p>
+
+<p>Agora o que faremos com eles?</p>
+
+<p>Podemos utilizar ambos os arquivos de seed para gerarmos 1 usuário e 1 produto para nossa base. Como fazer isso?</p>
+
+<p>Abra o arquivo <code>UsersTableSeeder.php</code> e adicione o código abaixo no método <code>run</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nl">DB</code><code class="p">:</code><code class="err">:</code><code class="nc">table</code><code class="p">(</code><code class="s1">'users'</code><code class="p">)</code><code class="o">-&gt;</code><code class="k">insert</code><code class="p">(</code><code class="o">[</code><code class="n"></code>
+<code class="linenos">2 </code><code class="n">    'name'     =&gt; 'Primeiro Usuário',</code>
+<code class="linenos">3 </code><code class="n">    'email'    =&gt; 'email@email.com',</code>
+<code class="linenos">4 </code><code class="n">    'password' =&gt; bcrypt('secret')</code>
+<code class="linenos">5 </code><code class="o">]</code><code class="p">);</code><code class="w">   </code>
+</pre></div>
+
+</figure>
+
+<blockquote>
+  <p>PS.: Não esqueça de add o namespace pro DB: <code>use Illuminate\Support\Facades\DB;</code></p>
+</blockquote>
+
+<p>Acima temos o primeiro contato com o objeto <code>DB</code>, que nos permite a execução de queries SQL no mais baixo nível, em relação a parte do ORM que veremos mais a frente. Nele informo a tabela que quero realizar a inserção do dado, por meio do método <code>table</code> e logo após, aninhando, chamo o método <code>insert</code> informando um array associativo, respeitando as colunas como chave e seus valores a serem salvos.</p>
+
+<p>Perceba que no campo de senha do usuário utilizo o helper <b>bcrypt</b> para encryptar a senha do nosso usuário.</p>
+
+<p>Após isso adicione o conteúdo do método <code>run</code> do <code>ProductsTableSeeder</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">DB</code><code class="p">::</code><code class="nd">table</code><code class="o">(</code><code class="s1">'products'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">insert</code><code class="o">(</code><code class="cp">[</code>
+<code class="linenos">2 </code>    <code class="s1">'name'</code>       <code class="o">=&gt;</code> <code class="s1">'Primeiro Produto'</code><code class="p">,</code>
+<code class="linenos">3 </code>    <code class="s1">'description'</code> <code class="o">=&gt;</code> <code class="s1">'Produto teste com seeds'</code><code class="p">,</code>
+<code class="linenos">4 </code>    <code class="s1">'body'</code>     <code class="o">=&gt;</code> <code class="s1">'Conteúdo do Produto'</code><code class="p">,</code>
+<code class="linenos">5 </code>    <code class="s1">'in_stock'</code>    <code class="o">=&gt;</code> <code class="mi">34</code><code class="p">,</code>
+<code class="linenos">6 </code>    <code class="s1">'price'</code>       <code class="o">=&gt;</code> <code class="p">(</code><code class="mf">14.99</code> <code class="o">*</code> <code class="mi">100</code><code class="p">),</code>
+<code class="linenos">7 </code>    <code class="s1">'is_active'</code>   <code class="o">=&gt;</code> <code class="mi">1</code><code class="p">,</code>
+<code class="linenos">8 </code>    <code class="s1">'slug'</code>        <code class="o">=&gt;</code> <code class="s1">'primeira-produto'</code>
+<code class="linenos">9 </code><code class="cp">]</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora vamos voltar lá no <code>DatabaseSeeder</code> e adicionar a chamada para estas duas classes Seed, que acabamos de criar e definir: <code>UsersTableSeeder</code> &amp; <code>ProductsTableSeeder</code>. </p>
+
+<p>O conteúdo do arquivo <code>DatabaseSeeder</code> ficará assim, veja ele todo na íntegra abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">Database</code>\<code class="n">Seeders</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">User</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="o">//</code> <code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Console</code>\<code class="n">Seeds</code>\<code class="n">WithoutModelEvents</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Seeder</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="n">DatabaseSeeder</code> <code class="k">extends</code> <code class="n">Seeder</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="o">/**</code>
+<code class="linenos">12 </code>     <code class="o">*</code> <code class="n">Seed</code> <code class="n">the</code> <code class="n">application</code><code class="s1">'s database.</code>
+<code class="linenos">13 </code>     <code class="o">*/</code>
+<code class="linenos">14 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">run</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>        <code class="o">//</code> <code class="n">User</code><code class="p">::</code><code class="n">factory</code><code class="p">(</code><code class="mi">10</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">();</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>        <code class="o">//</code> <code class="n">User</code><code class="p">::</code><code class="n">factory</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">([</code>
+<code class="linenos">19 </code>        <code class="o">//</code>     <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="s1">'Test User'</code><code class="p">,</code>
+<code class="linenos">20 </code>        <code class="o">//</code>     <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="s1">'test@example.com'</code><code class="p">,</code>
+<code class="linenos">21 </code>        <code class="o">//</code> <code class="p">]);</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>        <code class="o">//</code><code class="n">Chamada</code> <code class="n">dos</code> <code class="n">nosso</code> <code class="n">seeders</code>
+<code class="linenos">24 </code>        <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">call</code><code class="p">(</code><code class="n">UsersTableSeeder</code><code class="p">::</code><code class="k">class</code><code class="p">);</code>
+<code class="linenos">25 </code>        <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">call</code><code class="p">(</code><code class="n">ProductsTableSeeder</code><code class="p">::</code><code class="k">class</code><code class="p">);</code>
+<code class="linenos">26 </code>    <code class="p">}</code>
+<code class="linenos">27 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Este passo feito, vamos ao terminal e conhecer mais um comando. Desta vez para execução dos nossos seeds, alimentando dados em nossa base.</p>
+
+<p>Em seu terminal e na raiz do projeto execute o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan db:seed
+</pre></div>
+
+</figure>
+
+
+<p>Veja o resultado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Seeds (captura de tela: excutando seeds)" src="resources/.----images----excutando-seeds.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Se você for ao seu banco e consultar as tabelas verá que os dados foram criados corretamente como definimos nas classes de seed. </p>
+
+<p>Se precisarmos de mais dados, como por exemplo, inserir 30 produtos e fazer isso só com seeds teríamos um trabalho colossal mas este trabalho se simplifica por meio do que chamamos de <b>Model Factories</b>. </p>
+
+<p>Então vamos crescer mais dentro do Laravel conhecendo mais esta funcionalidade que nos auxilia neste camada/etapa do desenvolvimento.</p>
+
+<p>Vamos continuando…</p>
+
+<h2 id="leanpub-auto-factories" class="section">Factories</h2>
+
+<p>Quando precisamos realizar a geração de muitos dados de forma mais automatizada podemos utilizar as <b>Factories</b> ou <b>Model Factories</b> para realizar este trabalho.</p>
+
+<p>Aqui, de certa forma, teremos algum contato sobre models mas não vou me ater a eles (Models) no momento, pois o próximo capítulo será sobre esta camada e o tratamento com banco de dados. Como precisamos de models, para uso das Factories, na geração automatizada de dados para nossa aplicação, vou começar primeiramente com o model que já vem no projeto recém criado, o model Users.</p>
+
+<p>As factories definem as regras para criação de dados fictícios em nossas tabelas, com base no model escolhido e conforme a quantidade especificada. No fim das contas, são chamados de factories ou fábricas por serem um esboço para criação de dados e junto com os seeds realizamos a inserção dos dados na base. </p>
+
+<p>Você pode encontrar os arquivos de factories na pasta <code>database/factories</code>.</p>
+
+<p>Nesta pasta já temos um arquivo de factory, o <code>UserFactory.php</code>. Veja o conteúdo dele abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">Database</code>\<code class="n">Factories</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Factories</code>\<code class="n">Factory</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">Facades</code>\<code class="n">Hash</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">Str</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="o">/**</code>
+<code class="linenos">10 </code> <code class="o">*</code> <code class="err">@</code><code class="k">extends</code> \<code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Factories</code>\<code class="n">Factory</code><code class="o">&lt;</code>\<code class="n">App</code>\<code class="n">Models</code>\<code class="n">User</code><code class="o">&gt;</code>
+<code class="linenos">11 </code> <code class="o">*/</code>
+<code class="linenos">12 </code><code class="k">class</code> <code class="n">UserFactory</code> <code class="k">extends</code> <code class="n">Factory</code>
+<code class="linenos">13 </code><code class="p">{</code>
+<code class="linenos">14 </code>    <code class="o">/**</code>
+<code class="linenos">15 </code>     <code class="o">*</code> <code class="n">The</code> <code class="n">current</code> <code class="n">password</code> <code class="n">being</code> <code class="n">used</code> <code class="n">by</code> <code class="n">the</code> <code class="n">factory</code><code class="o">.</code>
+<code class="linenos">16 </code>     <code class="o">*/</code>
+<code class="linenos">17 </code>    <code class="n">protected</code> <code class="k">static</code> <code class="err">?</code><code class="n">string</code> <code class="o">$</code><code class="n">password</code><code class="p">;</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="o">/**</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="n">Define</code> <code class="n">the</code> <code class="n">model</code><code class="s1">'s default state.</code>
+<code class="linenos">21 </code>     <code class="o">*</code>
+<code class="linenos">22 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> <code class="n">mixed</code><code class="o">&gt;</code>
+<code class="linenos">23 </code>     <code class="o">*/</code>
+<code class="linenos">24 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">definition</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">25 </code>    <code class="p">{</code>
+<code class="linenos">26 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">27 </code>            <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="n">fake</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">name</code><code class="p">(),</code>
+<code class="linenos">28 </code>            <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="n">fake</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">unique</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">safeEmail</code><code class="p">(),</code>
+<code class="linenos">29 </code>            <code class="s1">'email_verified_at'</code> <code class="o">=&gt;</code> <code class="n">now</code><code class="p">(),</code>
+<code class="linenos">30 </code>            <code class="s1">'password'</code> <code class="o">=&gt;</code> <code class="k">static</code><code class="p">::</code><code class="o">$</code><code class="n">password</code> <code class="err">??</code><code class="o">=</code> <code class="n">Hash</code><code class="p">::</code><code class="n">make</code><code class="p">(</code><code class="s1">'password'</code><code class="p">),</code>
+<code class="linenos">31 </code>            <code class="s1">'remember_token'</code> <code class="o">=&gt;</code> <code class="n">Str</code><code class="p">::</code><code class="n">random</code><code class="p">(</code><code class="mi">10</code><code class="p">),</code>
+<code class="linenos">32 </code>        <code class="p">];</code>
+<code class="linenos">33 </code>    <code class="p">}</code>
+<code class="linenos">34 </code>
+<code class="linenos">35 </code>    <code class="o">/**</code>
+<code class="linenos">36 </code>     <code class="o">*</code> <code class="n">Indicate</code> <code class="n">that</code> <code class="n">the</code> <code class="n">model</code><code class="s1">'s email address should be unverified.</code>
+<code class="linenos">37 </code>     <code class="o">*/</code>
+<code class="linenos">38 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">unverified</code><code class="p">():</code> <code class="k">static</code>
+<code class="linenos">39 </code>    <code class="p">{</code>
+<code class="linenos">40 </code>        <code class="k">return</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">state</code><code class="p">(</code><code class="n">fn</code> <code class="p">(</code><code class="n">array</code> <code class="o">$</code><code class="n">attributes</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos">41 </code>            <code class="s1">'email_verified_at'</code> <code class="o">=&gt;</code> <code class="nb nb-Type">null</code><code class="p">,</code>
+<code class="linenos">42 </code>        <code class="p">]);</code>
+<code class="linenos">43 </code>    <code class="p">}</code>
+<code class="linenos">44 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>As Factories, no Laravel desde a v8, receberam diversos incrementos e o primeiro deles é a estrutura de classe que foi adicionada em sua escrita. Antes as factories eram arquivos php com o código definido de forma imperativa.</p>
+
+<p>Esta classe factory, do UserFactory, e outras classes que iremos gerar no futuro, são bem tranquilas de entender. Primeiramente o Laravel faz o autodiscover da classe de factory por meio do padrão &lt;Model&gt;Factory e sempre que precisarmos executar a criação destes dados fazemos por meio do model, que recebe uma trait pra lhe dá corretamente com a sua classe factory.</p>
+
+<p>No método <b>definition</b>, podemos definir o esboço para geração dos nossos dados fakes, perceba que o array retornado neste método respeita exatamente a estrutura da tabela users. É importante ressaltar que os dados fakes são gerados pelo pacote <i>Faker</i> que já está associado na classe base a qual nossa classe factory extende e este pacote faker nos permite gerar todo tipo de dado falso(pra testes), como números de telefone, nomes, frases, textos e muitos mais.</p>
+
+<p>Esta classe UserFactory, possui ainda mais um método que se utiliza do pensamento de estado durante a execução desta factory, que foi adicionado as factories no Laravel 8. Basicamente podemos criar métodos que podem ser chamados durante a execução desta factory de forma a gerar x dados com status específicos, como você pode ver exatamamente na ideia do método unverified. Posso criar x usuários com o status de email não verificado.</p>
+
+<p>PS.: Sempre que precisar de dados fake para sua coluna em questão, dê uma olhada nas possibilidades disponiveis no link https://github.com/fzaninotto/Faker#formatters.</p>
+
+<p>Como podemos executar esta factory existente?</p>
+
+<p>Vamos ver a seguir.</p>
+
+<h2 id="leanpub-auto-model-factories-com-seeds" class="section">Model Factories com Seeds</h2>
+
+<p>Como comentado, vamos executar nossa inserção de dados utilizando o dado esboçado pela factory. Como o título do trecho diz, precisamos combinar a geração dos dados, utilizando a factory, junto com a execução via seeds. Agora, vamos alterar nosso UsersTableSeeder para utilizar as factories.</p>
+
+<p>Comente o conteúdo do método <code>run</code> do UsersTableSeeder e adicione a chamada abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">User</code><code class="p">::</code><code class="nd">factory</code><code class="o">(</code><code class="nt">10</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">create</code><code class="o">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ao invés de usarmos o objeto <code>DB</code>, como fizemos anteriormente, chamaremos a partir do model User o método factory, que recebe como parâmetro a quantidade de dados que queremos criar, neste caso 10 e logo após podemos chamar o método create que é quem irá de fato alimentar a tabela com estes dados. </p>
+
+<p>Depois desta definição na classe <code>UsersTableSeeder</code> vamos ao terminal e vamos rodar somente o seed para a classe de seed de usuário. </p>
+
+<p>Para isto execute o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan db:seed --class=UsersTableSeeder
+</pre></div>
+
+</figure>
+
+
+<p>Resultado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Model Factories com Seeds (captura de tela: users seeder)" src="resources/.----images----users-seeder.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Acima conhecemos mais uma possibilidade dos seeds, podemos executar seeds especificando a classe que queremos executar, em nosso caso apenas o conteúdo do UsersTableSeeder informando o parâmetro <code>--class</code> e o nome da classe. </p>
+
+<p>Se você for ao seu banco, além do dado que já haviamos inserido no momento anterior com o seed, você verá mais 10 registros que foram gerados neste último comando, por meio da execução da factory via execução dos seeds. Perceba que isso simplifica bastante nossas vidas, pois se quisermos mais dados fakes, basta definirmos a quantidade desejada no parâmetro do método factory.</p>
+
+<p>Por hora sobre factories e seeds é o que queria mostrar dado o escopo do nosso capítulo, em breve, nos próximos capítulos trabalharemos mais com estas camadas quando começarmos a focar nos conhecimentos dos Models e darmos largada de vez ao nosso app exemplo aqui do livro.</p>
+
+<h2 id="leanpub-auto-migrations-revertendo-coisas" class="section">Migrations! Revertendo coisas!</h2>
+
+<p>Agora que já conhecemos como criar tabelas e como alimentá-las com dados falsos para nosso desenvolvimento, vamos entender como podemos reverter as coisas quando tratamos das migrações e suas criações e alterações.</p>
+
+<p>Primeramente caso precisemos voltar o último lote de migrações executados, podemos usar o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate:rollback
+</pre></div>
+
+</figure>
+
+
+<p>O comando <b>migrate:rollback</b>, como comentado, desfará tudo que as migrações do último lote de execução fizeram. Em nosso caso, foi a criação da tabela de produtos. Você pode voltar também as execução por meio de passos, informando o parâmetro <code>--step</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate:rollback --step=2
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Neste caso acima, ele desfará as duas migrações mais recentes, nesse desfazer de coisas que o método down da migration faz em suas definições.</p>
+
+<blockquote>
+  <p>Lembrando que nos processos de reverter coisas em migrations os métodos <code>down</code> é que serão chamadas e executados das migrações mais novas para as mais antigas.</p>
+</blockquote>
+
+<p>Podemos ainda realizar operações em cima de todas as migrações, desfazendo-as, de uma vez só com o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate:reset
+</pre></div>
+
+</figure>
+
+
+<p>O comando desfará todas as migrações executadas em sua base, deixando apenas a tabela migrations mas vazia. Caso queiramos resetar e re-executar as migrações novamente de uma vez só, podemos executar o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate:refresh
+</pre></div>
+
+</figure>
+
+
+<p>Ou ainda executar tudo do zero novamente com o comando fresh, que apaga todas as tabelas e executa as migrations novamente:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate:fresh
+</pre></div>
+
+</figure>
+
+
+<p>Este comando acima, o <code>migrate:fresh</code>, executa um drop table na base antes de re-executar as migrations então tome cuidado caso tenha tabelas que não estão mapeadas por migrations, pois com o drop elas podem ser removidas e este ponto é o que diferencia o fresh do refresh.</p>
+
+<p>O refresh faz um rollback e re-executa as migrações sem mexer na base no que diz respeito a coisas fora das migrações e o fresh faz um drop (ALL) table para poder executar as migrações novamente.</p>
+
+<h3 id="leanpub-auto-refresh-com-execuo-de-seeds" class="subsection">Refresh com execução de seeds</h3>
+
+<p>Caso queira voltar todos os passos executados nas migrations e na re-execução, executar as seeds junto, podemos informar o parâmetro <code>--seed</code> como opção ao comando <code>refresh</code>. </p>
+
+<p>Veja abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate:refresh --seed
+</pre></div>
+
+</figure>
+
+
+<p>Com isso teremos a execução reversa das migrações, sua re-execução e ainda a execução das seeds no banco de dados. Veja o resultado do comando abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Refresh com execução de seeds (captura de tela: migracoes seeds)" src="resources/.----images----migracoes-seeds.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Isso facilita muito nossas vidas!</p>
+
+<p>Podemos usar o parâmetro <code>--seed</code> tanto no <b>migrate:refresh</b>, como no <b>migrate:fresh</b> e também na execução do comando <b>migrate</b>.</p>
+
+<h2 id="leanpub-auto-concluses-4" class="section">Conclusões</h2>
+
+<p>Bom, este capítulo foi bem denso e trabalhoso mas com muitas vantagens demonstradas pelo framework Laravel. Recomendo fortemente que você execute bastante os comandos aprendidos aqui e teste cada nuance dos comandos para reverter coisas no banco via migrations.</p>
+
+<p>No próximo capítulo vamos subir o nível de utilização da camada de banco, tratando diretamente com os Models e suas representações. </p>
+
+<p>Então até lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="formularios-request-e-response.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">4. Formulários, Request &amp; Response</span>
+  </a>
+  <a href="eloquent-models.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">6. Eloquent, trabalhando com Models</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

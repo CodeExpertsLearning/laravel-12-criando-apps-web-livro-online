@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Front-end da Loja: Blade Components, Vite e Carrinho | Livro Laravel 12</title>
+  <meta name="description" content="Construa o front-end da loja com Laravel 12: Blade components, slots, Vite, mutators e accessors, página de produto e carrinho de compras.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/front-end-loja-blade-components.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/upload-de-arquivos.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/service-container-e-checkout.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Front-end da Loja: Blade Components, Vite e Carrinho | Livro Laravel 12">
+  <meta property="og:description" content="Construa o front-end da loja com Laravel 12: Blade components, slots, Vite, mutators e accessors, página de produto e carrinho de compras.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/front-end-loja-blade-components.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Front-end da Loja: Blade Components, Vite e Carrinho | Livro Laravel 12">
+  <meta name="twitter:description" content="Construa o front-end da loja com Laravel 12: Blade components, slots, Vite, mutators e accessors, página de produto e carrinho de compras.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Front-end da Loja: Blade Components, Vite e Carrinho","name":"Criando Front da Experts Store","description":"Construa o front-end da loja com Laravel 12: Blade components, slots, Vite, mutators e accessors, página de produto e carrinho de compras.","url":"https://laravel.codeexperts.com.br/front-end-loja-blade-components.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/front-end-loja-blade-components.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":12,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 12: Criando Front da Experts Store","item":"https://laravel.codeexperts.com.br/front-end-loja-blade-components.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-antes-falemos-de-blade-tag-componentes-ou-componentes'>Antes, falemos de Blade Tag Componentes ou Componentes</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-componentes-slots'>Componentes: Slots</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-componente-para-layout-front-loja'>Componente para Layout Front Loja</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-laravel--vite'>Laravel &amp; Vite</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-nosso-front-home--single-produto'>Nosso Front: Home &amp; Single Produto</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-mutators--accessors'>Mutators &amp; Accessors</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-nossas-views-home--single-produto'>Nossas Views: Home &amp; Single Produto</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-nosso-carrinho'>Nosso Carrinho</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-produtos-por-categorias'>Produtos por Categorias</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-11'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 12</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-criando-front-da-experts-store" class="chapter !mt-2">Criando Front da Experts Store</h1>
+
+<p>Olá, tudo bem? Espero que sim!</p>
+
+<p>Chegamos ao capítulo onde iremos criar o front da nossa loja. Como a navegação de produtos e a parte do nosso carrinho de compras.</p>
+
+<p>Então vamos lá!</p>
+
+<h2 id="leanpub-auto-antes-falemos-de-blade-tag-componentes-ou-componentes" class="section">Antes, falemos de Blade Tag Componentes ou Componentes</h2>
+
+<p>Antes de iniciarmos, quero falar um pouco sobre a parte de Tag Componentes do blade, minha intenção aqui é te ambientar deste ponto de forma a te preparar quando começar a desbravar os starter kits baseados em blade na camada de template. As tag componentes ou <code>x tag componentes</code> não são algo novo ou exclusivo 12+ mas foi uma novidade lá no Laravel 7 e é bastante utilizado nas estruturas de starter kit do Laravel como forma de reutilização na camada de template com Blade.</p>
+
+<p>Os blade tag componentes têm algumas particularidades e podem ser associados a camada PHP + Blade, em nosso caso focarei apenas na parte Blade ou o nome correto: componentes de forma anônima. Estes componentes residem em uma pasta chamada de <code>components</code> que fica ou pode ser criada na pasta de views do framework.</p>
+
+<p>Você pode criar seu(s) componentes de forma manual ou via comando. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:component exemplo --view
+</pre></div>
+
+</figure>
+
+
+<p>O parâmetro <code>--view</code> indica que quero apenas criar meu componente anônimo sem está atrelado a uma classe PHP (recomendo criar um componente sem o –view para você olhar a estrutura, ao final do capítulo deixarei uma referência de um vídeo onde mostrei essa novidade pro caso de você se aprofundar mais). O componente será criado na pasta <code>resources/views/components</code> e o arquivo será o <code>exemplo.blade.php</code>.</p>
+
+<p>Nesse componente podemos interagir de N formas, desde isolando pontos reutilizáveis a passar para este dados a serem trabalhados de forma individual. Por exemplo, podemos isolar uma lista e sua iteração em cima destes componentes. A passagem de valores para este componente se assemelha tal qual componentes nos frameworks JS, inclusive são sua inspiração e recebem os mesmo nome <code>props</code> ou passagem via <code>props</code>.</p>
+
+<p>Por exemplo, vamos fazer deste componente gerado um pequeno <code>Hello World</code>. Veja abaixo seu conteúdo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>@props([
+<code class="linenos">2 </code>    'name'=&gt; null
+<code class="linenos">3 </code>])
+<code class="linenos">4 </code>
+<code class="linenos">5 </code><code class="nt">&lt;div&gt;</code>
+<code class="linenos">6 </code>    <code class="nt">&lt;h1&gt;</code>Olá, <code class="cp">{{</code><code class="err">$</code><code class="nv">name</code><code class="cp">}}</code> - Hello World!<code class="nt">&lt;/h1&gt;</code>
+<code class="linenos">7 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Olhando o trecho acima perceba que inicialmente definimos em nosso componente a diretiva <code>@props</code> onde listamos os parâmetros que podem ser passados para nosso componente. Perceba que o nome da props ou das props, deve ser utilizada no template como variáveis, se você estivesse utilizando o componente com a camada PHP, você receberia estas props via construtor sem a necessidade de informar na camada de template mas como estamos com um componente anônimo é importante você listar props que receberão os valores para serem utilizadas na finalidade que seu componente espera e foi idealizado.</p>
+
+<p>Nosso exemplo, simplemente printo a mensagem junto do nome dinâmico recebido por quem chamar e passar o valor pro nosso componente. Em qualquer template do blade você pode chamar este componente ou outros(respeitando o nome do componente) da seguinte forma:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>&lt;x-exemplo :name="$name" /&gt;
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que nosso tag componente recebe o prefixo <code>x-</code> indicando que este é um componente do Blade, logo após informamos o nome do componente sem a extensão do arquivo e ignorando o caminho de pastas até ele (o blade se vira para carregar desde que esteja na pasta correta e com a extensão <code>.blade.php</code>). </p>
+
+<p>Nossa prop é informada tendo o nome prefixado por <code>:</code> indicando que é uma prop dinâmica, imagine também que <code>$name</code> é uma variável que veio do meu controller para a view que chamou o componente. Com isso teremos nossa mensagem exibida junto do valor que vier na variável <code>$name</code> que está sendo passada pro nosso componente.</p>
+
+<blockquote>
+  <p>PS.: Lembrando que o parâmetro <code>:name</code> deve ser o mesmo nome listado na diretiva @props, o nome da variável dinâmica pode mudar pois contêm o valor externo sendo passando para o componente consumir internamente.</p>
+</blockquote>
+
+<h2 id="leanpub-auto-componentes-slots" class="section">Componentes: Slots</h2>
+
+<p>Um outro conceito importante nos componentes é a parte de slots e se você já conhece componentes JS vai entender bem tranquilamente esta ideia no Blade, toda a ideia de componentes na verdade.</p>
+
+<p>Slots nos permitem utilizarmos os componentes com uma tag de abertura e fechamento, envolvendo um conteúdo e este conteúdo ser parte integrante do conteúdo do componente. Podemos utilizar o slot padrão ou podemos utilizar slots nomeados para organizar melhor o conteúdo e sua localização dentro do componete.</p>
+
+<p>Por exemplo, na utilização:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;x-exemplo</code> <code class="err">:name"="$name"</code><code class="nt">&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;strong&gt;</code>Conteúdo vai para o slot padrão...<code class="nt">&lt;/strong&gt;</code>
+<code class="linenos">3 </code><code class="nt">&lt;/x-exemplo&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Internamete no componente basta que eu use o <code>{{ $slot }}</code> e o conteúdo será jogado exatamente onde ele está definido dentro do componente:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code>@props([
+<code class="linenos"> 2 </code>    'name'=&gt; null
+<code class="linenos"> 3 </code>])
+<code class="linenos"> 4 </code><code class="nt">&lt;div&gt;</code>
+<code class="linenos"> 5 </code>    <code class="nt">&lt;h1&gt;</code>Olá, <code class="cp">{{</code><code class="err">$</code><code class="nv">name</code><code class="cp">}}</code> - Hello World!<code class="nt">&lt;/h1&gt;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="nt">&lt;hr&gt;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>    <code class="cp">{{</code> <code class="err">$</code><code class="nv">slot</code> <code class="cp">}}</code>
+<code class="linenos">10 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Se precisarmos organizar os slots via nome, podemos trabalhar da seguinte maneira. Na utilização:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;x-exemplo</code> <code class="err">:name"="$name"</code><code class="nt">&gt;</code>
+<code class="linenos">2 </code>    
+<code class="linenos">3 </code>    <code class="nt">&lt;x-slot:header&gt;</code>Conteúdo pro slot nomeado...<code class="nt">&lt;/x-slot&gt;</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code>    <code class="nt">&lt;strong&gt;</code>Conteúdo vai para o slot padrão...<code class="nt">&lt;/strong&gt;</code>
+<code class="linenos">6 </code>
+<code class="linenos">7 </code><code class="nt">&lt;/x-exemplo&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que na utilização do componente chamei o componente <code>x-slot</code> que me pemite depois dos <code>:</code> informar o nome do slot nomeado que está definido no componente <code>exemplo</code>. Para definir o local dele, podemos simplementes printar a variável <code>$header</code> dentro do componente que o blade entregará o conteúdo do slot a ser exibido. Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code>@props([
+<code class="linenos"> 2 </code>    'name'=&gt; null
+<code class="linenos"> 3 </code>])
+<code class="linenos"> 4 </code><code class="nt">&lt;div&gt;</code>
+<code class="linenos"> 5 </code>
+<code class="linenos"> 6 </code>    <code class="cp">{{</code><code class="err">$</code><code class="nv">header</code><code class="cp">}}</code> <code class="c">&lt;!-- slot nomeado, chamado de header --&gt;</code>
+<code class="linenos"> 7 </code>    <code class="nt">&lt;hr&gt;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>    <code class="nt">&lt;h1&gt;</code>Olá, <code class="cp">{{</code><code class="err">$</code><code class="nv">name</code><code class="cp">}}</code> - Hello World!<code class="nt">&lt;/h1&gt;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="nt">&lt;hr&gt;</code>
+<code class="linenos">12 </code>    <code class="cp">{{</code> <code class="err">$</code><code class="nv">slot</code> <code class="cp">}}</code> <code class="c">&lt;!-- slot padrão --&gt;</code>
+<code class="linenos">13 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Os slots nomeados facilitam muito quando precisamos organizar os conteúdos dentro do componente. Em componentes dentro do blade podemos realizar diversas outras operações como fazer bind de atributos usados no componente, fazer bind de atributos nos slots.Recomendo fortemente que você busque mais conteúdo sobre esta parte que não é muito mas já vai te ajudar bem quando precisar reutilizar partes das suas views com blade.</p>
+
+<p>Este conteúdo mostrado aqui já é o suficiente para que possamos usar a técnica de layout base mas agora via componente. Um jeito diferente do que te mostrei no inicio e dentro do admin mas que vai te abrir muito a mente para os seus estudos futuros com starter kits oficiais do Laravel 12.</p>
+
+<h2 id="leanpub-auto-componente-para-layout-front-loja" class="section">Componente para Layout Front Loja</h2>
+
+<p>Vamos criar o componente para o layout da nossa loja na parte do front ou parte pública pros nossos clientes. Veja o conteúdo na integra e logo após foco nos principais pontos.</p>
+
+<p>Veja o conteúdo do nosso layout como componente criado em <code>resources/views/components/</code> e o componente é <code>site.blade.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;!</code><code class="n">doctype</code> <code class="n">html</code><code class="o">&gt;</code>
+<code class="linenos"> 2 </code><code class="o">&lt;</code><code class="n">html</code> <code class="n">lang</code><code class="o">=</code><code class="s">"en"</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code><code class="o">&lt;</code><code class="n">head</code><code class="o">&gt;</code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">meta</code> <code class="n">charset</code><code class="o">=</code><code class="s">"UTF-8"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>    <code class="o">&lt;</code><code class="n">meta</code> <code class="n">name</code><code class="o">=</code><code class="s">"viewport"</code>
+<code class="linenos"> 6 </code>          <code class="n">content</code><code class="o">=</code><code class="s">"width=device-width, user-scalable=no, initial-scale=1.0, maximum-\</code>
+<code class="linenos"> 7 </code><code class="s">scale=1.0, minimum-scale=1.0"</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>    <code class="o">&lt;</code><code class="n">meta</code> <code class="n">http</code><code class="o">-</code><code class="n">equiv</code><code class="o">=</code><code class="s">"X-UA-Compatible"</code> <code class="n">content</code><code class="o">=</code><code class="s">"ie=edge"</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code>    <code class="o">&lt;</code><code class="n">title</code><code class="o">&gt;</code><code class="n">Experts</code> <code class="n">Store</code><code class="o">&lt;/</code><code class="n">title</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>    <code class="p">@</code><code class="n">vite</code><code class="p">([</code><code class="err">'</code><code class="n">resources</code><code class="o">/</code><code class="n">css</code><code class="o">/</code><code class="n">app</code><code class="p">.</code><code class="n">css</code><code class="err">'</code><code class="p">,</code> <code class="err">'</code><code class="n">resources</code><code class="o">/</code><code class="n">js</code><code class="o">/</code><code class="n">app</code><code class="p">.</code><code class="n">js</code><code class="err">'</code><code class="p">])</code>
+<code class="linenos">11 </code><code class="o">&lt;/</code><code class="n">head</code><code class="o">&gt;</code>
+<code class="linenos">12 </code><code class="o">&lt;</code><code class="n">body</code> <code class="k">class</code><code class="o">=</code><code class="s">"bg-fixed bg-gradient-to-b from-10% to-80% from-purple-800 to-black"</code><code class="o">&gt;</code>
+<code class="linenos">13 </code>    <code class="o">&lt;</code><code class="n">header</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-10"</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"max-w-7xl mx-auto flex justify-between items-center py-4"</code><code class="o">&gt;</code>
+<code class="linenos">15 </code>            <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{route('site.home')}}"</code> <code class="k">class</code><code class="o">=</code><code class="s">"font-extrabold text-white text-x\</code>
+<code class="linenos">16 </code><code class="s">l"</code><code class="o">&gt;</code><code class="n">Experts</code> <code class="n">Store</code><code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>            <code class="o">&lt;</code><code class="n">nav</code> <code class="k">class</code><code class="o">=</code><code class="s">"mr-4"</code><code class="o">&gt;</code>
+<code class="linenos">19 </code>                <code class="o">&lt;</code><code class="n">ul</code> <code class="k">class</code><code class="o">=</code><code class="s">"flex items-center gap-x-4"</code><code class="o">&gt;</code>
+<code class="linenos">20 </code>                    <code class="o">&lt;</code><code class="n">li</code><code class="o">&gt;&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{route('site.home')}}"</code>
+<code class="linenos">21 </code>                        <code class="k">class</code><code class="o">=</code><code class="s">"text-white  hover:underline hover:font-bold transitio\</code>
+<code class="linenos">22 </code><code class="s">n duration-300 ease-in-out @if(request()-&gt;routeIs('site.home')) font-bold @else font\</code>
+<code class="linenos">23 </code><code class="s">-thin @endif"</code><code class="o">&gt;</code><code class="n">Home</code><code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;&lt;/</code><code class="n">li</code><code class="o">&gt;</code>
+<code class="linenos">24 </code>                        <code class="o">&lt;</code><code class="n">li</code> <code class="k">class</code><code class="o">=</code><code class="s">"relative"</code><code class="o">&gt;</code>
+<code class="linenos">25 </code>                            <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"#sera_link_pro_cart"</code>
+<code class="linenos">26 </code>                            <code class="k">class</code><code class="o">=</code><code class="s">"flex gap-x-2 items-center text-white  hover:under\</code>
+<code class="linenos">27 </code><code class="s">line hover:font-bold transition duration-300 ease-in-out @if(request()-&gt;routeIs('sit\</code>
+<code class="linenos">28 </code><code class="s">e.home')) font-bold @else font-thin @endif"</code><code class="o">&gt;</code>
+<code class="linenos">29 </code>                            <code class="o">&lt;</code><code class="n">svg</code> <code class="n">xmlns</code><code class="o">=</code><code class="s">"http://www.w3.org/2000/svg"</code> <code class="n">fill</code><code class="o">=</code><code class="s">"none"</code> <code class="n">view</code>\
+<code class="linenos">30 </code><code class="n">Box</code><code class="o">=</code><code class="s">"0 0 24 24"</code> <code class="n">stroke</code><code class="o">-</code><code class="n">width</code><code class="o">=</code><code class="s">"1.5"</code> <code class="n">stroke</code><code class="o">=</code><code class="s">"currentColor"</code> <code class="k">class</code><code class="o">=</code><code class="s">"size-6"</code><code class="o">&gt;</code>
+<code class="linenos">31 </code>                                <code class="o">&lt;</code><code class="n">path</code> <code class="n">stroke</code><code class="o">-</code><code class="n">linecap</code><code class="o">=</code><code class="s">"round"</code> <code class="n">stroke</code><code class="o">-</code><code class="n">linejoin</code><code class="o">=</code><code class="s">"round"</code>\
+<code class="linenos">32 </code> <code class="n">d</code><code class="o">=</code><code class="s">"M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m\</code>
+<code class="linenos">33 </code><code class="s">-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 \</code>
+<code class="linenos">34 </code><code class="s">14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 \</code>
+<code class="linenos">35 </code><code class="s">1-1.5 0 .75.75 0 0 1 1.5 0Z"</code> <code class="o">/&gt;</code>
+<code class="linenos">36 </code>                              <code class="o">&lt;/</code><code class="n">svg</code><code class="o">&gt;</code>
+<code class="linenos">37 </code>                              <code class="p">@</code><code class="k">if</code><code class="p">(</code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">has</code><code class="p">(</code><code class="err">'</code><code class="n">cart</code><code class="err">'</code><code class="p">)</code> <code class="o">&amp;&amp;</code> <code class="n">count</code><code class="p">(</code><code class="n">session</code><code class="p">(</code><code class="err">'</code><code class="n">cart</code><code class="err">'</code><code class="p">)))</code>
+<code class="linenos">38 </code>                                <code class="o">&lt;</code><code class="n">span</code> <code class="k">class</code><code class="o">=</code><code class="s">"rounded-xl p-1 text-white bg-red-700"</code><code class="o">&gt;</code>
+<code class="linenos">39 </code>                                    <code class="p">{{</code><code class="n">count</code><code class="p">(</code><code class="n">session</code><code class="p">(</code><code class="err">'</code><code class="n">cart</code><code class="err">'</code><code class="p">))}}</code>
+<code class="linenos">40 </code>                                <code class="o">&lt;/</code><code class="n">span</code><code class="o">&gt;</code>
+<code class="linenos">41 </code>                              <code class="p">@</code><code class="n">endif</code>
+<code class="linenos">42 </code>                        <code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos">43 </code>                    <code class="o">&lt;/</code><code class="n">li</code><code class="o">&gt;</code>
+<code class="linenos">44 </code>                <code class="o">&lt;/</code><code class="n">ul</code><code class="o">&gt;</code>
+<code class="linenos">45 </code>            <code class="o">&lt;/</code><code class="n">nav</code><code class="o">&gt;</code>
+<code class="linenos">46 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">47 </code>    <code class="o">&lt;/</code><code class="n">header</code><code class="o">&gt;</code>
+<code class="linenos">48 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"max-w-7xl mx-auto"</code><code class="o">&gt;</code>
+<code class="linenos">49 </code>        <code class="p">@</code><code class="n">include</code><code class="p">(</code><code class="err">'</code><code class="n">includes</code><code class="p">.</code><code class="n">messages</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">50 </code>
+<code class="linenos">51 </code>        <code class="p">{{</code><code class="n">$slot</code><code class="p">}}</code>
+<code class="linenos">52 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">53 </code>    <code class="o">&lt;</code><code class="n">footer</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-10"</code><code class="o">&gt;</code>
+<code class="linenos">54 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"max-w-7xl mx-auto py-4 text-center border-t border-purple-500"</code><code class="o">&gt;</code>
+<code class="linenos">55 </code>            <code class="o">&lt;</code><code class="n">small</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white "</code><code class="o">&gt;</code><code class="n">Experts</code> <code class="n">Store</code> <code class="o">&amp;</code><code class="k">copy</code><code class="p">;</code> <code class="n">Todos</code> <code class="n">os</code> <code class="n">Direitos</code> <code class="n">Reserv</code>\
+<code class="linenos">56 </code><code class="n">ados</code><code class="o">&lt;/</code><code class="n">small</code><code class="o">&gt;</code>
+<code class="linenos">57 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">58 </code>    <code class="o">&lt;/</code><code class="n">footer</code><code class="o">&gt;</code>
+<code class="linenos">59 </code>    <code class="p">@</code><code class="n">stack</code><code class="p">(</code><code class="err">'</code><code class="n">scripts</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">60 </code><code class="o">&lt;/</code><code class="n">body</code><code class="o">&gt;</code>
+<code class="linenos">61 </code><code class="o">&lt;/</code><code class="n">html</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Nesse layout já deixei no ponto o ícone do nosso carrinho e como já conhecemos session no Laravel, já tomei a liberdade de deixar o contador de itens no carrinho, pegos da sessão, prontos neste código acima. Em breve vamos linkar a index do carrinho mas por hora o link que envolve o ícone do carrinho segue com o <code>#sera_link_pro_cart</code>.</p>
+
+<p>Perceba no layout o ponto em que uso o <code>$slot</code>. O conteúdo que nosso componente envolver será colocado neste local do componente, local onde está a variável <code>$slot</code>. Um ponto importante e diferente aqui é que chamei nossos assets via diretiva <code>@vite</code> lá na parte <code>head</code> do HTML.</p>
+
+<h2 id="leanpub-auto-laravel--vite" class="section">Laravel &amp; Vite</h2>
+
+<p>O vite é um asset bundler, criado inicialmente pelo Evan You (criador do VueJS), que permite realizar diversas operações como gerar bundlers otimizados baseados nos assets frontends da aplicação, gerenciar scripts, organizar e compilar css, automatizar testes e muito mais. O Laravel até este ponto já traz uma integração pro Vite na aplicação e inclusive nosso app, desde o ínicio, já conta com o TailwindCSS configurado.</p>
+
+<p>Desta forma, para usarmos esses assets gerenciados pelo ViteJS chamamos os arquivos de entrada via diretiva <code>@vite</code> como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nv">@vite</code><code class="p">(</code><code class="o">[</code><code class="n">'resources/css/app.css', 'resources/js/app.js'</code><code class="o">]</code><code class="p">)</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>Temos listado acima os entrypoint(arquivos de entrada) para geração do bundler pros assets na parte javascript e também na parte CSS que aqui já está configurado com TailwindCSS. Desta forma vamos precisar realizar os builds dos assets e isso pode ser feito automaticamente em DEV, usando o comando em seu terminal: <code>npm run dev</code>.</p>
+
+<blockquote>
+  <p>É claro que a esta altura esse comando pode ser um problema pra você, como assim? O npm normalmente vêm junto da instalação do NodeJS, então, se você já tiver o node o comando npm é algo usual pra você. Caso não tenha, é necessário instalar o Node e junto você terá acesso ao NPM (Node Package Manager) que permite, além de instalar dependências de front, executar scripts que estão no arquivo package.json do projeto.<br>Instalar o Node é bem tranquilo e imagino que você não terá problemas quanto a isso, aqui vale salientar que em repositórios Linux o NodeJs e Npm são pacotes distintos, neste caso você precisará instalar ambos para que tudo funcione corretamente.</p>
+</blockquote>
+
+<p>O comando <code>npm run dev</code> ficará escutando alterações nas suas views e arquivos entrypoint, e a medida que você for alterando e salvando o comando atualiza suas telas como forma de mostrar/refletir suas alterações. Como o proprio comando sugere, ele deve ser usado apenas em desenvolvimento, pois ao executar o comando um mini server para o frontend será levantado pelo Vite.</p>
+
+<p>No futuro quando você encerrar sua primeira release, o comando para gerar os assets para produção será o <code>npm run build</code>, que você pode executar em DEV mas se torna um trabalho cansativo quando você pensar que têm N alterações e para cada alteração ter de executar o build rsrsrs. Por isso ele é usado para gerar o build de Produção.</p>
+
+<h2 id="leanpub-auto-nosso-front-home--single-produto" class="section">Nosso Front: Home &amp; Single Produto</h2>
+
+<p>Aqui na parte do front da loja serei o mais dinâmico possível uma vez que teremos muito repeteco de conhecimento. Vamos dá uma olhada nas rotas que criei para estas áreas:</p>
+
+<p>web.php:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'/'</code><code class="o">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">HomeController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'index'</code><code class="cp">]</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'\</code>
+<code class="linenos">2 </code><code class="s1">site.home'</code><code class="o">);</code>
+<code class="linenos">3 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'/product/{product:slug}'</code><code class="o">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">HomeController</code><code class="nl">::cl</code><code class="o">\</code>
+<code class="linenos">4 </code><code class="nx">ass</code><code class="p">,</code> <code class="s1">'single'</code><code class="cp">]</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'site.single'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Baseado nas rotas acima, vamos precisar criar nosso HomeController que conterá os métodos para nossa home e nossa single do produto. Perceba, em específico na rota da single, que usamos o parâmetro dinâmico com o escopo de slug. Isso nos ajudará a, ao recebermos a instância do Model no método single esta instância vir populada com o Produto baseado no Slug informado na URL. Lembrando que o <code>:slug</code> se refere a coluna slug onde o resolvedor do parâmetro buscará o dado a ser populado na instância do Model injetado no método Single.</p>
+
+<p>Veja na íntegra nosso controller e vamos a mais alguns conhecimentos:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Site</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">Product</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="n">HomeController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">(</code><code class="n">Product</code> <code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">12 </code>    <code class="p">{</code>
+<code class="linenos">13 </code>        <code class="o">$</code><code class="n">products</code> <code class="o">=</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">whereIsActive</code><code class="p">(</code><code class="bp">true</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">orderBy</code><code class="p">(</code><code class="s1">'id'</code><code class="p">,</code> <code class="s1">'DESC'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">take</code><code class="p">(</code><code class="mi">10</code><code class="p">)</code><code class="o">-&gt;</code>\
+<code class="linenos">14 </code><code class="n">get</code><code class="p">();</code>
+<code class="linenos">15 </code>
+<code class="linenos">16 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'site.home'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'products'</code><code class="p">));</code>
+<code class="linenos">17 </code>    <code class="p">}</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">single</code><code class="p">(</code><code class="n">Product</code> <code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">20 </code>    <code class="p">{</code>
+<code class="linenos">21 </code>        <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="nb">load</code><code class="p">(</code><code class="s1">'photos'</code><code class="p">);</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'site.single'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'product'</code><code class="p">));</code>
+<code class="linenos">24 </code>    <code class="p">}</code>
+<code class="linenos">25 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Veja o método single e index, ambos recebem via injeção nosso model Product. Existe uma pequena diferença em ambos com respeito a esta injeção, no index como não tenho parâmetro dinâmico receberei apenas uma instância do Model para ser utilizada, já na single receberemos uma instância do Model populado com o Produto encontrado para o slug dinâmico informado e caso ele não exista receberemos um 404 lançado pelo framework antes mesmo de tentar executar o método do nosso controller.</p>
+
+<p>No index perceba também que usei o método <code>whereIsActive</code> que será traduzido pelo framework para <code>where('is_active', true)</code>(onde is_active seja igual a true), usando métodos mágicos desta forma você poupa muita escrita. Por exemplo, você quer buscar o produto baseado no slug, você faria algo assim:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">-&gt;</code><code class="n">where</code><code class="p">(</code><code class="s">'slug'</code><code class="p">,</code> <code class="err">$</code><code class="n">slug</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Com a escrita via método mágico, você pode fazer assim:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">-&gt;</code><code class="n">whereSlug</code><code class="p">(</code><code class="err">$</code><code class="n">slug</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Desta forma trago mais um exemplo para você fixar esta escrita, lembrando que a coluna deve existir na sua tabela caso contrário receberá um erro. Continuando no index perceba que peguei apenas 10 produtos, com o método <code>taken</code> e ordenei pelo id mais recente. O query builder do Laravel permite que criemos queries das mais variadas formas, então considere aqui um ínicio para esta jornada na parte de queries no Laravel, quanto mais você for buscando prosseguir na jornada mais facilitadores encontrará para criar suas queries e realizar suas execuções no banco de dados.</p>
+
+<p>No método single, usei o método <code>load</code> para enviar junto do produto recebido as fotos deste produto. Desta forma podemos utilizá-las na view para exibir as fotos do produto.</p>
+
+<h3 id="leanpub-auto-lazy--eager-loading" class="subsection">Lazy &amp; Eager Loading</h3>
+
+<p>Aqui faço uma pausa para falar de mais um conceito beeem importante no Eloquent, que é Lazy e Eager Loading. Quando falamos de lazy loading ou carregamento (lento,preguiçoso) tratamos dos dados relacionados apenas quando acessamos a ligação, ou seja, imagina que eu busco um produto:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Product</code><code class="p">::</code><code class="nd">find</code><code class="o">(</code><code class="nt">10</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Este produto por padrão trará apenas os dados dele próprio, mesmo tendo dados relacionados. Quando chamamos posterior algo como <code>$product-&gt;photos</code> é somente neste momento que teremos a query e a busca das fotos do produto buscado. Então somente quando precisamos do dado é que ele será buscado e entregue dando a característica do Lazy Loading.</p>
+
+<p>Já no Eager Loading, você terá seu dado junto dos dados relacionados ao buscar por eles. Usando eager loading para trazer o produto e suas fotos, por exemplo, teríamos algos como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Product</code><code class="p">::</code><code class="nd">with</code><code class="o">(</code><code class="s1">'photos'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">find</code><code class="o">(</code><code class="nt">10</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que via método <code>with</code> já faço o loading da relação e logo em seguida tenho a busca do produto de id 10, desta forma nosso resultado será o model Product com os dados do produto 10 junto dos dados relacionados, neste caso as fotos. Se você tiver mais relações e quer trazer todas juntas, basta informa com a adição de mais parâmetros ou passar um array informando o nome das relações baseados no(s) método(s) de ligação em seu Model.</p>
+
+<p>Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Product</code><code class="p">::</code><code class="nd">with</code><code class="o">(</code><code class="s1">'relacao1'</code><code class="o">,</code> <code class="s1">'relacao2'</code><code class="o">);</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="o">//</code><code class="nt">ou</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code><code class="nt">Product</code><code class="p">::</code><code class="nd">with</code><code class="o">(</code><code class="cp">[</code><code class="s1">'relacao1'</code><code class="p">,</code> <code class="s1">'relacao2'</code><code class="cp">]</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Lembrando que podemos também executar queries, por exemplo condicionais, para trazer apenas dados específicos na chamada do método with. Por exemplo imagina que eu quisesse apenas as fotos ativas, poderia fazer desta forma:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Product</code><code class="p">::</code><code class="nd">with</code><code class="o">(</code><code class="cp">[</code><code class="s1">'photos'</code> <code class="o">=&gt;</code> <code class="nx">fn</code><code class="p">(</code><code class="nv">$query</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="nv">$query</code><code class="o">-&gt;</code><code class="nb">where</code><code class="p">(</code><code class="s1">'status'</code><code class="p">,</code> <code class="kc">true</code><code class="p">)</code><code class="cp">]</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">find</code><code class="o">(</code><code class="nt">10</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Desta forma podemos realizar condicionais nas querys dos dados relacionados e trazidos via Eager Loading. As possibilidades são inúmeras e recomendo já anotar aí mais um ponto a explorar após a leitura deste material!</p>
+
+<p>Mas Nanderson, você usou o método <code>load</code> e não <code>with</code>. Nesse caso estou usando o <b>Lazy Eager Loading</b>, pois como o Laravel já me entregou o model populado com o Produto baseado no slug do parâmetro dinâmico, usei este mecanismo para atachar as fotos do produto em tempo de execução antes de ir para a view.</p>
+
+<h3 id="leanpub-auto-eager--lazy-loading-qual-usar" class="subsection">Eager &amp; Lazy Loading, Qual Usar?</h3>
+
+<p>Neste ponto temos a vantagem no Eager Loading quando pensamos no problema N+1 em queries no banco. Por exemplo, imagina que você tenha um endereço para o cliente e ao buscar 10 clientes você quer o endereço de cada um deles. Ao todo teremos 10 queries para os endereços + a query da busca dos clientes. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">$</code><code class="nt">customers</code> <code class="o">=</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">Customer</code><code class="p">::</code><code class="nd">take</code><code class="o">(</code><code class="nt">10</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">get</code><code class="o">();</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="nt">foreach</code><code class="o">($</code><code class="nt">customers</code> <code class="nt">as</code> <code class="o">$</code><code class="nt">customer</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">4 </code>    <code class="err">echo</code> <code class="err">$customer-&gt;address-&gt;address</code><code class="p">;</code>
+<code class="linenos">5 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Com o padrão lazy loading teríamos a query dos clientes + 1 query para cada chamada de endereço. Com eager loading essas buscas seriam reduzidas, pois seriam trazidas em lote. Por exemplo com a adição do with, baseado no mesmo trecho acima:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">$</code><code class="nt">customers</code> <code class="o">=</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">Customer</code><code class="p">::</code><code class="nd">with</code><code class="o">(</code><code class="s1">'address'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">take</code><code class="o">(</code><code class="nt">10</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">get</code><code class="o">();</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="nt">foreach</code><code class="o">($</code><code class="nt">customers</code> <code class="nt">as</code> <code class="o">$</code><code class="nt">customer</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">4 </code>    <code class="err">echo</code> <code class="err">$customer-&gt;address-&gt;address</code><code class="p">;</code>
+<code class="linenos">5 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Desta forma teríamos uma query tal qual vemos abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>-- query pros customers
+<code class="linenos">2 </code>SELECT * FROM customers LIMIT 10;
+<code class="linenos">3 </code>
+<code class="linenos">4 </code>-- query pros endereços
+<code class="linenos">5 </code>
+<code class="linenos">6 </code>SELECT * FROM address WHERE customer_id in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que ao invés de 11 queries, temos apenas duas queries quando usamos eager loading, ou seja, o ponto aqui não é termos duas queries mas sim a redução destas queries na chamada para aquela busca no banco de dados. Vão existir cenários pequenos que o Lazy Loading será o suficiente para você mas sempre que você identificar telas que demandam de muita chamada a relacionamentos tenha o cuidado de buscar seus dados com eager loading e claro sempre que possível pagine seus resultados.</p>
+
+<h2 id="leanpub-auto-mutators--accessors" class="section">Mutators &amp; Accessors</h2>
+
+<p>Existe mais um conhecimento que existe no Eloquent e é aplicado em seus Models, a possibilidade de modificar os dados da sua tabela em tempo de execução tanto na chamada do dado quanto na criação deste dado. Por exemplo, criarei um accessor e mutator para nossa coluna do preço (lembra que estamos usando ela como inteiro mas precisamos formatar para exibir e também quando vamos salvar e/ou atualizar). Um accessor e um mutator no model deixará este ponto mais organizado.</p>
+
+<p>Veja o método abaixo que coloquei no <code>Product.php</code> model:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">price</code><code class="o">():</code> <code class="nt">Attribute</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">return</code> <code class="err">new</code> <code class="err">Attribute(</code>
+<code class="linenos">4 </code>        <code class="n">get</code><code class="p">:</code> <code class="nf">fn</code><code class="p">(</code><code class="err">$</code><code class="n">value</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="n">value</code> <code class="o">/</code> <code class="mi">100</code><code class="p">,</code> 
+<code class="linenos">5 </code>        <code class="n">set</code><code class="o">:</code>  <code class="nf">fn</code><code class="p">(</code><code class="err">$</code><code class="n">value</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="n">value</code> <code class="o">*</code> <code class="mi">100</code>
+<code class="linenos">6 </code>    <code class="p">);</code>
+<code class="linenos">7 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima temos um método chamado de <code>price</code> que será lido pelo Laravel em prioridade quanto eu tentar acessar a propriedade <code>price</code> do nosso produto. O callback para o parâmetro* <code>get</code>, pega nosso valor inteiro e colocar a vírgula duas casas pra esquerda trazendo nosso ponto decimal pro lugar correto, já o parâmetro <code>set</code> recebe o callback que pegerá o valor informado para propriedade <code>price</code> e colocar o ponto decimal duas casas para a direita deixando nosso inteiro no ponto a ser salvo. O accessor seria o <code>get</code> e o mutator seria o<code>set</code>, o accessor age quando pego o valor do preço do produto e o mutator quando vou salvar ou atualizar este preço.</p>
+
+<blockquote>
+  <p>*usei acima os parâmetros nomeados do PHP 8 no construtor do Attribute</p>
+</blockquote>
+
+<p>Desta forma podemos organizar melhor também nossos controllers, no momento dos saves do produto. Ainda no model Product, criei um accessor para colocar uma thumb na home baseado na ligação de Produto e Fotos. </p>
+
+<p>Veja abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">thumb</code><code class="o">():</code> <code class="nt">Attribute</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">return</code> <code class="err">new</code> <code class="err">Attribute(</code><code class="n">get</code><code class="p">:</code> <code class="nf">fn</code><code class="p">(</code><code class="err">$</code><code class="n">value</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="n">this-</code><code class="o">&gt;</code><code class="n">photos</code><code class="o">?-&gt;</code><code class="nf">first</code><code class="p">()</code><code class="o">?-&gt;</code><code class="n">photo</code><code class="p">);</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>PS.: Não esqueça de importar no model Product o cast Attribute usado na definição dos accessors e mutators: <code>use Illuminate\Database\Eloquent\Casts\Attribute;</code></p>
+</blockquote>
+
+<p>Neste caso, thumb não existe na tabela então ele vira uma propriedade virtual do objeto/model Produto. Quando acessado trará, se existir, a foto thumb relacionada ao produto, que acima pego a primeira foto da ligação. Você verá esta chamada quando codarmos a view front da loja.</p>
+
+<p>Abaixo segue o model completo para consulta:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Models</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Casts</code>\<code class="n">Attribute</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Model</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Factories</code>\<code class="n">HasFactory</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Relations</code>\<code class="n">HasMany</code><code class="p">;</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code><code class="k">class</code> <code class="n">Product</code> <code class="k">extends</code> <code class="n">Model</code>
+<code class="linenos">11 </code><code class="p">{</code>
+<code class="linenos">12 </code>    <code class="n">use</code> <code class="n">HasFactory</code><code class="p">;</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code>    <code class="n">protected</code> <code class="o">$</code><code class="n">fillable</code> <code class="o">=</code> <code class="p">[</code>
+<code class="linenos">15 </code>        <code class="s1">'name'</code><code class="p">,</code>
+<code class="linenos">16 </code>        <code class="s1">'description'</code><code class="p">,</code>
+<code class="linenos">17 </code>        <code class="s1">'body'</code><code class="p">,</code>
+<code class="linenos">18 </code>        <code class="s1">'slug'</code><code class="p">,</code>
+<code class="linenos">19 </code>        <code class="s1">'is_active'</code><code class="p">,</code>
+<code class="linenos">20 </code>        <code class="s1">'in_stock'</code><code class="p">,</code>
+<code class="linenos">21 </code>        <code class="s1">'price'</code>
+<code class="linenos">22 </code>    <code class="p">];</code>
+<code class="linenos">23 </code>
+<code class="linenos">24 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">photos</code><code class="p">():</code> <code class="n">HasMany</code>
+<code class="linenos">25 </code>    <code class="p">{</code>
+<code class="linenos">26 </code>        <code class="k">return</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">hasMany</code><code class="p">(</code><code class="n">ProductPhoto</code><code class="p">::</code><code class="k">class</code><code class="p">);</code>
+<code class="linenos">27 </code>    <code class="p">}</code>
+<code class="linenos">28 </code>
+<code class="linenos">29 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">categories</code><code class="p">()</code>
+<code class="linenos">30 </code>    <code class="p">{</code>
+<code class="linenos">31 </code>        <code class="k">return</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">belongsToMany</code><code class="p">(</code><code class="n">Category</code><code class="p">::</code><code class="k">class</code><code class="p">);</code>
+<code class="linenos">32 </code>    <code class="p">}</code>
+<code class="linenos">33 </code>
+<code class="linenos">34 </code>    <code class="o">/**</code>
+<code class="linenos">35 </code>     <code class="o">*</code> <code class="n">Accessors</code>
+<code class="linenos">36 </code>     <code class="o">*/</code>
+<code class="linenos">37 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">thumb</code><code class="p">():</code> <code class="n">Attribute</code>
+<code class="linenos">38 </code>    <code class="p">{</code>
+<code class="linenos">39 </code>        <code class="k">return</code> <code class="n">new</code> <code class="n">Attribute</code><code class="p">(</code><code class="n">get</code><code class="p">:</code> <code class="n">fn</code><code class="p">(</code><code class="o">$</code><code class="n">value</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">photos</code><code class="err">?</code><code class="o">-&gt;</code><code class="n">first</code><code class="p">()</code><code class="err">?</code><code class="o">-&gt;</code><code class="n">photo</code><code class="p">);</code>
+<code class="linenos">40 </code>    <code class="p">}</code>
+<code class="linenos">41 </code>
+<code class="linenos">42 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">price</code><code class="p">():</code> <code class="n">Attribute</code>
+<code class="linenos">43 </code>    <code class="p">{</code>
+<code class="linenos">44 </code>        <code class="k">return</code> <code class="n">new</code> <code class="n">Attribute</code><code class="p">(</code>
+<code class="linenos">45 </code>            <code class="n">get</code><code class="p">:</code> <code class="n">fn</code><code class="p">(</code><code class="o">$</code><code class="n">value</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">value</code> <code class="o">/</code> <code class="mi">100</code><code class="p">,</code>
+<code class="linenos">46 </code>            <code class="n">set</code><code class="p">:</code>  <code class="n">fn</code><code class="p">(</code><code class="o">$</code><code class="n">value</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">value</code> <code class="o">*</code> <code class="mi">100</code>
+<code class="linenos">47 </code>        <code class="p">);</code>
+<code class="linenos">48 </code>    <code class="p">}</code>
+<code class="linenos">49 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Baseado no accessor/mutator de price, veja o método store e update alterados lá no <code>ProductController</code> da pasta <code>Admin</code>:</p>
+
+<p><b>store</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="kr">function</code> <code class="kr">store</code><code class="p">(</code><code class="n">ProductRequest</code> <code class="err">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">$</code><code class="kt">data</code> <code class="o">=</code> <code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="kr">all</code><code class="p">();</code>
+<code class="linenos"> 4 </code>    <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'price'</code><code class="p">]</code> <code class="o">=</code> <code class="p">(</code><code class="n">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="s">'.'</code><code class="p">,</code> <code class="s">','</code><code class="p">],</code> <code class="p">[</code><code class="s">''</code><code class="p">,</code> <code class="s">'.'</code><code class="p">],</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'price'</code><code class="p">]);</code>
+<code class="linenos"> 5 </code>
+<code class="linenos"> 6 </code>    <code class="err">$</code><code class="n">product</code> <code class="o">=</code> <code class="err">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">sync</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'categories'</code><code class="p">]);</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code>    <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'products.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s">'product'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">11 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>update</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="k">function</code> <code class="n">update</code><code class="p">(</code><code class="n">$product</code><code class="p">,</code> <code class="n">ProductRequest</code> <code class="n">$request</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="c1">//Atualizando com mass assignment</code>
+<code class="linenos"> 4 </code>    <code class="n">$data</code> <code class="o">=</code> <code class="n">$request</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">();</code>
+<code class="linenos"> 5 </code>    <code class="n">$data</code><code class="p">['</code><code class="n">price</code><code class="p">']</code> <code class="o">=</code> <code class="p">(</code><code class="n">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="sc">'.'</code><code class="p">,</code> <code class="sc">','</code><code class="p">],</code> <code class="p">['',</code> <code class="sc">'.'</code><code class="p">],</code> <code class="n">$data</code><code class="p">['</code><code class="n">price</code><code class="p">']);</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="n">$product</code> <code class="o">=</code> <code class="n">$this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">findOrFail</code><code class="p">(</code><code class="n">$product</code><code class="p">);</code>
+<code class="linenos"> 8 </code>    <code class="n">$product</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">(</code><code class="n">$data</code><code class="p">);</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code>    <code class="n">$product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">sync</code><code class="p">(</code><code class="n">$data</code><code class="p">['</code><code class="n">categories</code><code class="p">']);</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code>    <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">('</code><code class="n">products</code><code class="p">.</code><code class="n">edit</code><code class="p">',</code> <code class="p">['</code><code class="n">product</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">$product</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">13 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Também remova esta linha do método <code>edit</code> no <code>Admin/ProductController</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code> <code class="o">=</code> <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code> <code class="o">/</code> <code class="mi">100</code><code class="p">;</code>
+</pre></div>
+
+</figure>
+
+
+<h2 id="leanpub-auto-nossas-views-home--single-produto" class="section">Nossas Views: Home &amp; Single Produto</h2>
+
+<p>A nossa view da home está bem tranquila, segue ela abaixo:</p>
+
+<p>View <code>resources/views/site/home.blade.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-20"</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"border-b border-purple-500 mb-10 pb-4 flex justify-between items\</code>
+<code class="linenos"> 5 </code><code class="s">-center"</code><code class="o">&gt;</code>
+<code class="linenos"> 6 </code>            <code class="o">&lt;</code><code class="n">h1</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-4xl font-bold text-white"</code><code class="o">&gt;</code><code class="n">Produtos</code><code class="o">&lt;/</code><code class="n">h1</code><code class="o">&gt;</code>
+<code class="linenos"> 7 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"max-w-7xl grid grid-cols-3 gap-14"</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code>            <code class="p">@</code><code class="n">foreach</code><code class="p">(</code><code class="n">$products</code> <code class="n">as</code> <code class="n">$product</code><code class="p">)</code>
+<code class="linenos">10 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-96 min-h-[460px] relative bg-white border border-purpl\</code>
+<code class="linenos">11 </code><code class="s">e-500 rounded mb-10 shadow shadow-purple-500"</code><code class="o">&gt;</code>
+<code class="linenos">12 </code>                    <code class="o">&lt;</code><code class="n">img</code> <code class="n">src</code><code class="o">=</code><code class="s">"{{$product-&gt;thumb ? asset('storage/' . $product-&gt;thumb\</code>
+<code class="linenos">13 </code><code class="s">) : asset('storage/no-photo.jpg') }}"</code>
+<code class="linenos">14 </code>                        <code class="n">alt</code><code class="o">=</code><code class="s">"Foto Produto: {{$product-&gt;name}}"</code>
+<code class="linenos">15 </code>                        <code class="k">class</code><code class="o">=</code><code class="s">"w-full h-52 rounded-t"</code><code class="o">&gt;</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"p-4"</code><code class="o">&gt;</code>
+<code class="linenos">18 </code>                        <code class="o">&lt;</code><code class="n">h4</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-xl font-bold capitalize"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">name</code><code class="p">}}</code><code class="o">&lt;</code>\
+<code class="linenos">19 </code><code class="o">/</code><code class="n">h4</code><code class="o">&gt;</code>
+<code class="linenos">20 </code>
+<code class="linenos">21 </code>                        <code class="o">&lt;</code><code class="n">p</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-xl font-thin py-2"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">description</code><code class="p">}}</code><code class="o">&lt;</code>\
+<code class="linenos">22 </code><code class="o">/</code><code class="n">p</code><code class="o">&gt;</code>
+<code class="linenos">23 </code>
+<code class="linenos">24 </code>                        <code class="o">&lt;</code><code class="n">h2</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-3xl mt-4 mb-10 font-bold text-red-800"</code><code class="o">&gt;</code><code class="n">R$</code> <code class="p">{{</code>\
+<code class="linenos">25 </code><code class="n">number_format</code><code class="p">(</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">price</code><code class="p">,</code> <code class="mi">2</code><code class="p">,</code> <code class="sc">','</code><code class="p">,</code> <code class="sc">'.'</code><code class="p">)}}</code><code class="o">&lt;/</code><code class="n">h2</code><code class="o">&gt;</code>
+<code class="linenos">26 </code>
+<code class="linenos">27 </code>                        <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{route('site.single', ['product' =&gt; $product-&gt;slug\</code>
+<code class="linenos">28 </code><code class="s">])}}"</code>
+<code class="linenos">29 </code>                                <code class="k">class</code><code class="o">=</code><code class="s">"absolute bottom-2 px-8 py-4 mt-5 bg-gradient-\</code>
+<code class="linenos">30 </code><code class="s">to-b from-purple-500 to-purple-800</code>
+<code class="linenos">31 </code>                                    <code class="n">font</code><code class="o">-</code><code class="n">bold</code> <code class="n">text</code><code class="o">-</code><code class="n">white</code> <code class="n">transition</code><code class="o">-</code><code class="n">all</code> <code class="n">duration</code><code class="mi">-300</code>\
+<code class="linenos">32 </code> <code class="n">ease</code><code class="o">-</code><code class="k">in</code><code class="o">-</code><code class="k">out</code> <code class="n">rounded</code>
+<code class="linenos">33 </code>                                    <code class="nl">hover</code><code class="p">:</code><code class="n">to</code><code class="o">-</code><code class="n">purple</code><code class="mi">-800</code> <code class="nl">hover</code><code class="p">:</code><code class="n">from</code><code class="o">-</code><code class="n">purple</code><code class="mi">-900</code><code class="s">"&gt;</code>
+<code class="linenos">34 </code>                            <code class="n">Ver</code> <code class="n">produto</code>
+<code class="linenos">35 </code>                        <code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos">36 </code>                    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">37 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">38 </code>            <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">39 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">40 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">41 </code><code class="o">&lt;/</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que envolvo nosso componente de layout no conteúdo da view acima, e todo o conteúdo envolvido será jogado na variável <code>$slot</code> do componente. Um ponto aqui, só pra constar, é que como nosso componente site.blade.php está na pasta <code>layouts</code> dentro de components da pasta de views, precisamos referenciar o caminho na chamada do tag componente, como você ver acima: `&lt;x-layouts.site&gt;&lt;/x-layouts.site&gt;.</p>
+
+<p>Nossa Home ficou assim:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Nossas Views: Home &amp; Single Produto (captura de tela: home site)" src="resources/.----images----home-site.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Nossa view para a single do produto segue abaixo, em seguida pontuo os pontos importantes e novos:</p>
+
+<p><code>resources/views/site/single.blade.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-20"</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>        <code class="p">@</code><code class="n">php</code> <code class="n">$photos</code> <code class="o">=</code> <code class="n">$product</code><code class="o">-&gt;</code><code class="n">photos</code><code class="p">;</code> <code class="p">@</code><code class="n">endphp</code>
+<code class="linenos"> 5 </code>
+<code class="linenos"> 6 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"max-w-7xl @if($photos-&gt;count()) flex gap-x-4 @endif"</code><code class="o">&gt;</code>
+<code class="linenos"> 7 </code>            <code class="p">@</code><code class="n">php</code> <code class="n">$photos</code> <code class="o">=</code> <code class="n">$product</code><code class="o">-&gt;</code><code class="n">photos</code><code class="p">;</code> <code class="p">@</code><code class="n">endphp</code>
+<code class="linenos"> 8 </code>            <code class="p">@</code><code class="k">if</code><code class="p">(</code><code class="n">$photos</code><code class="o">-&gt;</code><code class="n">count</code><code class="p">())</code>
+<code class="linenos"> 9 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[40%] p-2"</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>                <code class="o">&lt;</code><code class="n">img</code> <code class="n">src</code><code class="o">=</code><code class="s">"{{ asset('storage/' . $photos-&gt;first()-&gt;photo) }}"</code>
+<code class="linenos">11 </code>                <code class="n">alt</code><code class="o">=</code><code class="s">"Foto Produto: {{$product-&gt;name}}"</code>
+<code class="linenos">12 </code>                <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-1 rounded bg-purple-500 shadow shadow-black rounded-\</code>
+<code class="linenos">13 </code><code class="s">t"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"mainPhoto"</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-4 flex gap-x-2"</code><code class="o">&gt;</code>
+<code class="linenos">16 </code>                    <code class="p">@</code><code class="n">foreach</code><code class="p">(</code><code class="n">$photos</code> <code class="n">as</code> <code class="n">$photo</code><code class="p">)</code>
+<code class="linenos">17 </code>                    <code class="o">&lt;</code><code class="n">img</code> <code class="n">src</code><code class="o">=</code><code class="s">"{{ asset('storage/' . $photo-&gt;photo) }}"</code>
+<code class="linenos">18 </code>                        <code class="n">alt</code><code class="o">=</code><code class="s">"Foto Produto: {{$product-&gt;name}}"</code>
+<code class="linenos">19 </code>                        <code class="k">class</code><code class="o">=</code><code class="s">"w-[25%] p-1 rounded bg-purple-500 shadow shadow-black\</code>
+<code class="linenos">20 </code><code class="s"> rounded-t photoList"</code><code class="o">&gt;</code>
+<code class="linenos">21 </code>                    <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">22 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">23 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">24 </code>            <code class="p">@</code><code class="n">endif</code>
+<code class="linenos">25 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"@if($photos-&gt;count()) w-[60%] @else w-full @endif pl-12"</code><code class="o">&gt;</code>
+<code class="linenos">26 </code>                <code class="o">&lt;</code><code class="n">h1</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-4xl font-bold text-white mb-4"</code><code class="o">&gt;</code><code class="nl">Produto</code><code class="p">:</code> <code class="p">{{</code><code class="n">$product</code><code class="o">-&gt;</code>\
+<code class="linenos">27 </code><code class="n">name</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">h1</code><code class="o">&gt;</code>
+<code class="linenos">28 </code>                <code class="o">&lt;</code><code class="n">p</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">description</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">p</code><code class="o">&gt;</code>
+<code class="linenos">29 </code>                <code class="o">&lt;</code><code class="n">h2</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-3xl mt-4 mb-10 font-bold text-white"</code><code class="o">&gt;</code><code class="n">R$</code> <code class="p">{{</code><code class="n">number_for</code>\
+<code class="linenos">30 </code><code class="n">mat</code><code class="p">(</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">price</code><code class="p">,</code> <code class="mi">2</code><code class="p">,</code> <code class="sc">','</code><code class="p">,</code> <code class="sc">'.'</code><code class="p">)}}</code><code class="o">&lt;/</code><code class="n">h2</code><code class="o">&gt;</code>
+<code class="linenos">31 </code>
+<code class="linenos">32 </code>                <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{route('site.cart.add')}}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos">33 </code>                    <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">34 </code>
+<code class="linenos">35 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"flex items-center gap-x-2"</code><code class="o">&gt;</code>
+<code class="linenos">36 </code>                        <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white"</code><code class="o">&gt;</code><code class="n">Quantidade</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">37 </code>                        <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"hidden"</code> <code class="n">name</code><code class="o">=</code><code class="s">"cart[product]"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{$product-\</code>
+<code class="linenos">38 </code><code class="s">&gt;slug}}"</code><code class="o">&gt;</code>
+<code class="linenos">39 </code>                        <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"number"</code> <code class="n">min</code><code class="o">=</code><code class="s">"1"</code> <code class="n">name</code><code class="o">=</code><code class="s">"cart[quantity]"</code> <code class="n">required</code> \
+<code class="linenos">40 </code><code class="k">class</code><code class="o">=</code><code class="s">"w-[80px] p-4 rounded border-purple-900 text-white bg-black text-2xl"</code> <code class="n">value</code><code class="o">=</code><code class="s">"1\</code>
+<code class="linenos">41 </code><code class="s">"</code><code class="o">&gt;</code>
+<code class="linenos">42 </code>                        <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">cart</code><code class="p">.</code><code class="n">product</code><code class="err">'</code><code class="p">)</code> <code class="o">&lt;</code><code class="n">span</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-xl font-bold text-w\</code>
+<code class="linenos">43 </code><code class="s">hite bg-red-800 rounded p-1"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">span</code><code class="o">&gt;</code> <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">44 </code>                        <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">cart</code><code class="p">.</code><code class="n">quantity</code><code class="err">'</code><code class="p">)</code> <code class="o">&lt;</code><code class="n">span</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-xl font-bold text-\</code>
+<code class="linenos">45 </code><code class="s">white bg-red-800 rounded p-1"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">span</code><code class="o">&gt;</code> <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">46 </code>                    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">47 </code>                    <code class="o">&lt;</code><code class="n">button</code>
+<code class="linenos">48 </code>                        <code class="k">class</code><code class="o">=</code><code class="s">"px-8 py-4 mt-5 bg-gradient-to-b from-purple-500 to-pu\</code>
+<code class="linenos">49 </code><code class="s">rple-800</code>
+<code class="linenos">50 </code>                            <code class="n">font</code><code class="o">-</code><code class="n">bold</code> <code class="n">text</code><code class="o">-</code><code class="n">white</code> <code class="n">transition</code><code class="o">-</code><code class="n">all</code> <code class="n">duration</code><code class="mi">-300</code> <code class="n">ease</code><code class="o">-</code><code class="k">in</code>\
+<code class="linenos">51 </code><code class="o">-</code><code class="k">out</code> <code class="n">rounded</code>
+<code class="linenos">52 </code>                            <code class="nl">hover</code><code class="p">:</code><code class="n">to</code><code class="o">-</code><code class="n">purple</code><code class="mi">-800</code> <code class="nl">hover</code><code class="p">:</code><code class="n">from</code><code class="o">-</code><code class="n">purple</code><code class="mi">-900</code><code class="s">"&gt;</code>
+<code class="linenos">53 </code>                    <code class="n">COMPRAR</code>
+<code class="linenos">54 </code>                <code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">55 </code>                <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">56 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">57 </code>
+<code class="linenos">58 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">59 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-10 py-10 border-t border-purple-500"</code><code class="o">&gt;</code>
+<code class="linenos">60 </code>            <code class="o">&lt;</code><code class="n">p</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white text-xl"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">body</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">p</code><code class="o">&gt;</code>
+<code class="linenos">61 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">62 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">63 </code>
+<code class="linenos">64 </code>    <code class="p">@</code><code class="n">push</code><code class="p">(</code><code class="err">'</code><code class="n">scripts</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">65 </code>        <code class="o">&lt;</code><code class="n">script</code><code class="o">&gt;</code>
+<code class="linenos">66 </code>            <code class="k">const</code> <code class="n">mainPhoto</code> <code class="o">=</code> <code class="n">document</code><code class="p">.</code><code class="n">querySelector</code><code class="p">(</code><code class="err">'</code><code class="n">img</code><code class="err">#</code><code class="n">mainPhoto</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">67 </code>            <code class="k">const</code> <code class="n">listPhotos</code> <code class="o">=</code> <code class="n">document</code><code class="p">.</code><code class="n">querySelectorAll</code><code class="p">(</code><code class="err">'</code><code class="n">img</code><code class="p">.</code><code class="n">photoList</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">68 </code>
+<code class="linenos">69 </code>            <code class="n">listPhotos</code><code class="p">.</code><code class="n">forEach</code><code class="p">(</code><code class="n">photoEl</code> <code class="o">=&gt;</code> <code class="p">{</code>
+<code class="linenos">70 </code>                <code class="n">photoEl</code><code class="p">.</code><code class="n">addEventListener</code><code class="p">(</code><code class="err">'</code><code class="n">mouseover</code><code class="err">'</code><code class="p">,</code> <code class="n">e</code> <code class="o">=&gt;</code> <code class="p">{</code>
+<code class="linenos">71 </code>                    <code class="n">mainPhoto</code><code class="p">.</code><code class="n">src</code> <code class="o">=</code> <code class="n">e</code><code class="p">.</code><code class="n">target</code><code class="p">.</code><code class="n">src</code><code class="p">;</code>
+<code class="linenos">72 </code>                <code class="p">})</code>
+<code class="linenos">73 </code>            <code class="p">})</code>
+<code class="linenos">74 </code>        <code class="o">&lt;/</code><code class="n">script</code><code class="o">&gt;</code>
+<code class="linenos">75 </code>    <code class="p">@</code><code class="n">endpush</code>
+<code class="linenos">76 </code><code class="o">&lt;/</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>De ínicio chamo a atenção para a diretiva <code>@php @endphp</code>, que nos permite na view blade criar código vanilla PHP. Aqui uso apenas para definir uma variável que utilizarei na view, guardando as fotos do produto em questão.</p>
+
+<p>Nesta view criei algumas condicionais baseadas na existência das fotos onde altero o layout caso o produto não tenha foto e adequo o layout pro caso de termos foto pro produto como forma de exibi-las organizadamente.</p>
+
+<p>Essa view também traz um pequeno script onde aplico um efeito ao passar o mouse na lista de imagens, fazendo com que a imagem que você estiver passando o mouse seja destacada na imagem principal. Trecho do script destacado abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="n">push</code><code class="p">(</code><code class="err">'</code><code class="n">scripts</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">script</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>        <code class="k">const</code> <code class="n">mainPhoto</code> <code class="o">=</code> <code class="n">document</code><code class="p">.</code><code class="n">querySelector</code><code class="p">(</code><code class="err">'</code><code class="n">img</code><code class="err">#</code><code class="n">mainPhoto</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 4 </code>        <code class="k">const</code> <code class="n">listPhotos</code> <code class="o">=</code> <code class="n">document</code><code class="p">.</code><code class="n">querySelectorAll</code><code class="p">(</code><code class="err">'</code><code class="n">img</code><code class="p">.</code><code class="n">photoList</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 5 </code>
+<code class="linenos"> 6 </code>        <code class="n">listPhotos</code><code class="p">.</code><code class="n">forEach</code><code class="p">(</code><code class="n">photoEl</code> <code class="o">=&gt;</code> <code class="p">{</code>
+<code class="linenos"> 7 </code>            <code class="n">photoEl</code><code class="p">.</code><code class="n">addEventListener</code><code class="p">(</code><code class="err">'</code><code class="n">mouseover</code><code class="err">'</code><code class="p">,</code> <code class="n">e</code> <code class="o">=&gt;</code> <code class="p">{</code>
+<code class="linenos"> 8 </code>                <code class="n">mainPhoto</code><code class="p">.</code><code class="n">src</code> <code class="o">=</code> <code class="n">e</code><code class="p">.</code><code class="n">target</code><code class="p">.</code><code class="n">src</code><code class="p">;</code>
+<code class="linenos"> 9 </code>            <code class="p">})</code>
+<code class="linenos">10 </code>        <code class="p">})</code>
+<code class="linenos">11 </code>    <code class="o">&lt;/</code><code class="n">script</code><code class="o">&gt;</code>
+<code class="linenos">12 </code><code class="p">@</code><code class="n">endpush</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que pra cada foto da lista de fotos adicionao um listener pro evento de mouseover (passar do mouse sobre o elemento). Com isso pego o source da imagem que está ativa no hover e substituo na tag img principal dando o efeito comentado anteriormente. É um script bem simples de entender numa lida tranquila.</p>
+
+<p>Nesta view ainda coloquei um form para que possamos enviar os dados do produto pro carrinho que criaremos em breve, além das info do produto mando também a quantidade desejada.</p>
+
+<p>Como vamos aplicar algumas validações nestes dados do produto-&gt;carrinho, já coloquei também a diretivar @error para exibir as mensagens de validação.</p>
+
+<blockquote>
+  <p>Depois veja nosso repositório, como comentei no ínicio do livro, para pegar este códigos de forma mais livre e legível.</p>
+</blockquote>
+
+<p>A single do produto que têm fotos:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Nossas Views: Home &amp; Single Produto (captura de tela: single product with photo)" src="resources/.----images----single-product-with-photo.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Single do produto sem foto:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Nossas Views: Home &amp; Single Produto (captura de tela: single product with no photo)" src="resources/.----images----single-product-with-no-photo.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<h2 id="leanpub-auto-nosso-carrinho" class="section">Nosso Carrinho</h2>
+
+<p>Nosso carrinho de produtos será gerenciado via sessão, então aqui teremos muito conhecimento que já mencionei na jornada junto do conhecimento prévio que você já têm de PHP.</p>
+
+<p>Vamos gerar nosso CartController:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:controller Site/CartController
+</pre></div>
+
+</figure>
+
+
+<p>Gere também o FormRequest, CartRequest:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:request CartRequest
+</pre></div>
+
+</figure>
+
+
+<p>Veja o conteúdo do CartRequest abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">CartRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">26 </code>            <code class="s1">'cart.quantity'</code> <code class="o">=&gt;</code> <code class="s1">'integer|min:1'</code><code class="p">,</code>
+<code class="linenos">27 </code>            <code class="s1">'cart.product'</code> <code class="o">=&gt;</code> <code class="s1">'required|string'</code>
+<code class="linenos">28 </code>        <code class="p">];</code>
+<code class="linenos">29 </code>    <code class="p">}</code>
+<code class="linenos">30 </code>
+<code class="linenos">31 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">messages</code><code class="p">()</code>
+<code class="linenos">32 </code>    <code class="p">{</code>
+<code class="linenos">33 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">34 </code>            <code class="s1">'cart.quantity.min'</code> <code class="o">=&gt;</code> <code class="s1">'Quantidade Inválida!'</code><code class="p">,</code>
+<code class="linenos">35 </code>            <code class="s1">'cart.product.required'</code> <code class="o">=&gt;</code> <code class="s1">'Escolha o produto para adicionar no carrinho</code><code class="se">\</code>
+<code class="linenos">36 </code><code class="s1">!'</code>
+<code class="linenos">37 </code>        <code class="p">];</code>
+<code class="linenos">38 </code>    <code class="p">}</code>
+<code class="linenos">39 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Validei tanto o envio do campo <code>product</code> quanto do <code>quantity</code>, onde o usuário deve selecionar pelo menos a quantidade <code>1</code> para o produto escolhido. Também traduzi as mensagens dentro do form request como já vimos anteriormente.</p>
+
+<p>Segue o conteúdo na íntegra do nosso CartController:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Site</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code>\<code class="n">CartRequest</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">Product</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Services</code>\<code class="n">CartService</code><code class="p">;</code>
+<code class="linenos"> 9 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code><code class="k">class</code> <code class="n">CartController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">12 </code><code class="p">{</code>
+<code class="linenos">13 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">__construct</code><code class="p">(</code><code class="n">private</code> <code class="n">CartService</code> <code class="o">$</code><code class="n">cartService</code><code class="p">)</code>
+<code class="linenos">14 </code>    <code class="p">{</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">18 </code>    <code class="p">{</code>
+<code class="linenos">19 </code>        <code class="o">$</code><code class="n">cartItems</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">cartService</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">();</code>
+<code class="linenos">20 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'site.cart'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'cartItems'</code><code class="p">));</code>
+<code class="linenos">21 </code>    <code class="p">}</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">add</code><code class="p">(</code><code class="n">CartRequest</code> <code class="o">$</code><code class="n">request</code><code class="p">,</code> <code class="n">Product</code> <code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="o">$</code><code class="n">item</code> <code class="o">=</code> <code class="o">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">validated</code><code class="p">(</code><code class="s1">'cart'</code><code class="p">);</code>
+<code class="linenos">26 </code>
+<code class="linenos">27 </code>        <code class="o">$</code><code class="n">product</code> <code class="o">=</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">whereSlug</code><code class="p">(</code><code class="o">$</code><code class="n">item</code><code class="p">[</code><code class="s1">'product'</code><code class="p">])</code><code class="o">-&gt;</code><code class="n">firstOrFail</code><code class="p">();</code>
+<code class="linenos">28 </code>
+<code class="linenos">29 </code>        <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">cartService</code><code class="o">-&gt;</code><code class="n">add</code><code class="p">([</code>
+<code class="linenos">30 </code>            <code class="s1">'id'</code>       <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">,</code>
+<code class="linenos">31 </code>            <code class="s1">'quantity'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">item</code><code class="p">[</code><code class="s1">'quantity'</code><code class="p">],</code>
+<code class="linenos">32 </code>            <code class="s1">'slug'</code>     <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">slug</code><code class="p">,</code>
+<code class="linenos">33 </code>            <code class="s1">'name'</code>     <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">name</code><code class="p">,</code>
+<code class="linenos">34 </code>            <code class="s1">'photo'</code>    <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">thumb</code><code class="p">,</code>
+<code class="linenos">35 </code>            <code class="s1">'price'</code>    <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code>
+<code class="linenos">36 </code>        <code class="p">]);</code>
+<code class="linenos">37 </code>
+<code class="linenos">38 </code>        <code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">flash</code><code class="p">(</code><code class="s1">'success'</code><code class="p">,</code> <code class="s1">'Produto Adicionado com Sucesso!'</code><code class="p">);</code>
+<code class="linenos">39 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">back</code><code class="p">();</code>
+<code class="linenos">40 </code>    <code class="p">}</code>
+<code class="linenos">41 </code>
+<code class="linenos">42 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">remove</code><code class="p">(</code><code class="n">string</code> <code class="o">$</code><code class="n">item</code><code class="p">)</code>
+<code class="linenos">43 </code>    <code class="p">{</code>
+<code class="linenos">44 </code>        <code class="k">if</code><code class="p">(</code><code class="o">!$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">cartService</code><code class="o">-&gt;</code><code class="n">has</code><code class="p">(</code><code class="o">$</code><code class="n">item</code><code class="p">,</code> <code class="n">column</code><code class="p">:</code> <code class="s1">'slug'</code><code class="p">))</code> <code class="p">{</code>
+<code class="linenos">45 </code>            <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'site.index'</code><code class="p">);</code>
+<code class="linenos">46 </code>        <code class="p">}</code>
+<code class="linenos">47 </code>
+<code class="linenos">48 </code>        <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">cartService</code><code class="o">-&gt;</code><code class="n">remove</code><code class="p">(</code><code class="o">$</code><code class="n">item</code><code class="p">);</code>
+<code class="linenos">49 </code>
+<code class="linenos">50 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'site.cart.index'</code><code class="p">);</code>
+<code class="linenos">51 </code>    <code class="p">}</code>
+<code class="linenos">52 </code>
+<code class="linenos">53 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">cancel</code><code class="p">()</code>
+<code class="linenos">54 </code>    <code class="p">{</code>
+<code class="linenos">55 </code>        <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">cartService</code><code class="o">-&gt;</code><code class="n">clear</code><code class="p">();</code>
+<code class="linenos">56 </code>
+<code class="linenos">57 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'site.home'</code><code class="p">);</code>
+<code class="linenos">58 </code>    <code class="p">}</code>
+<code class="linenos">59 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Um ponto bem importante aqui neste controller é que delegamos todo o processo de gerenciamento do carrinho pra um service, que vamos criar ainda. Este service gerencia tanto as adições como remoções, limpeza do carrinho e recuperação dos itens do carrinho.</p>
+
+<p>O método index do CartController carregará a tela principal do carrinho, exibindo os itens existente ali mas antes vamos ao CartService abaixo:</p>
+
+<blockquote>
+  <p>Crie manualmente o arquivo no caminho abaixo:</p>
+</blockquote>
+
+<p><code>app/Services/CartService.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Services</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="k">use</code> <code class="nx">Illuminate\Session\SessionManager</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="nc">CartService</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="k">private</code> <code class="k">const</code> <code class="no">SESSION_KEY</code> <code class="o">=</code> <code class="s1">'cart'</code><code class="p">;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="k">public</code> <code class="k">function</code> <code class="fm">__construct</code><code class="p">(</code><code class="k">private</code> <code class="nx">SessionManager</code> <code class="nv">$session</code><code class="p">)</code>
+<code class="linenos">12 </code>    <code class="p">{</code>
+<code class="linenos">13 </code>        <code class="k">if</code><code class="p">(</code><code class="o">!</code><code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">has</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSION_KEY</code><code class="p">))</code> <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">put</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSIO\</code>
+<code class="linenos">14 </code><code class="nx">N_KEY</code><code class="p">,</code> <code class="p">[]);</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">all</code><code class="p">()</code>
+<code class="linenos">18 </code>    <code class="p">{</code>
+<code class="linenos">19 </code>        <code class="k">return</code> <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">get</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSION_KEY</code><code class="p">);</code>
+<code class="linenos">20 </code>    <code class="p">}</code>
+<code class="linenos">21 </code>
+<code class="linenos">22 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">count</code><code class="p">()</code>
+<code class="linenos">23 </code>    <code class="p">{</code>
+<code class="linenos">24 </code>        <code class="k">return</code> <code class="nb">count</code><code class="p">(</code><code class="nv">$this</code><code class="o">-&gt;</code><code class="na">all</code><code class="p">());</code>
+<code class="linenos">25 </code>    <code class="p">}</code>
+<code class="linenos">26 </code>
+<code class="linenos">27 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">has</code><code class="p">(</code><code class="nx">string</code> <code class="nv">$item</code><code class="p">,</code> <code class="nx">string</code> <code class="nv">$column</code> <code class="o">=</code> <code class="s1">'id'</code><code class="p">)</code>
+<code class="linenos">28 </code>    <code class="p">{</code>
+<code class="linenos">29 </code>        <code class="nv">$itemsList</code> <code class="o">=</code> <code class="nb">array_column</code><code class="p">(</code><code class="nv">$this</code><code class="o">-&gt;</code><code class="na">all</code><code class="p">(),</code> <code class="nv">$column</code><code class="p">);</code>
+<code class="linenos">30 </code>
+<code class="linenos">31 </code>        <code class="k">return</code> <code class="nb">in_array</code><code class="p">(</code><code class="nv">$item</code><code class="p">,</code> <code class="nv">$itemsList</code><code class="p">);</code>
+<code class="linenos">32 </code>    <code class="p">}</code>
+<code class="linenos">33 </code>
+<code class="linenos">34 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">add</code><code class="p">(</code><code class="k">array</code> <code class="nv">$item</code><code class="p">)</code>
+<code class="linenos">35 </code>    <code class="p">{</code>
+<code class="linenos">36 </code>        <code class="k">if</code><code class="p">(</code><code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">has</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSION_KEY</code><code class="p">))</code> <code class="p">{</code>
+<code class="linenos">37 </code>
+<code class="linenos">38 </code>            <code class="k">if</code><code class="p">(</code><code class="nv">$this</code><code class="o">-&gt;</code><code class="na">has</code><code class="p">(</code><code class="nv">$item</code><code class="p">[</code><code class="s1">'slug'</code><code class="p">],</code> <code class="s1">'slug'</code><code class="p">))</code> <code class="p">{</code>
+<code class="linenos">39 </code>                <code class="nv">$items</code> <code class="o">=</code> <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">increaseExistentProduct</code><code class="p">(</code><code class="nv">$this</code><code class="o">-&gt;</code><code class="na">all</code><code class="p">(),</code> <code class="nv">$item</code><code class="p">);</code>
+<code class="linenos">40 </code>
+<code class="linenos">41 </code>                <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">put</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSION_KEY</code><code class="p">,</code> <code class="nv">$items</code><code class="p">);</code>
+<code class="linenos">42 </code>
+<code class="linenos">43 </code>                <code class="k">return</code><code class="p">;</code>
+<code class="linenos">44 </code>            <code class="p">}</code>
+<code class="linenos">45 </code>
+<code class="linenos">46 </code>            <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">push</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSION_KEY</code><code class="p">,</code> <code class="nv">$item</code><code class="p">);</code>
+<code class="linenos">47 </code>
+<code class="linenos">48 </code>        <code class="p">}</code> <code class="k">else</code> <code class="p">{</code>
+<code class="linenos">49 </code>            <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">put</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSION_KEY</code><code class="p">,</code> <code class="p">[</code><code class="nv">$item</code><code class="p">]);</code>
+<code class="linenos">50 </code>        <code class="p">}</code>
+<code class="linenos">51 </code>    <code class="p">}</code>
+<code class="linenos">52 </code>
+<code class="linenos">53 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">remove</code><code class="p">(</code><code class="nx">string</code> <code class="nv">$item</code><code class="p">)</code>
+<code class="linenos">54 </code>    <code class="p">{</code>
+<code class="linenos">55 </code>        <code class="nv">$cart</code> <code class="o">=</code> <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">all</code><code class="p">();</code>
+<code class="linenos">56 </code>
+<code class="linenos">57 </code>        <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">put</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSION_KEY</code><code class="p">,</code> <code class="nb">array_filter</code><code class="p">(</code><code class="nv">$cart</code><code class="p">,</code> <code class="k">function</code><code class="p">(</code><code class="nv">$line</code><code class="p">)</code> <code class="nx">u\</code>
+<code class="linenos">58 </code><code class="nx">se</code><code class="p">(</code><code class="nv">$item</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">59 </code>            <code class="k">return</code> <code class="nv">$line</code><code class="p">[</code><code class="s1">'slug'</code><code class="p">]</code> <code class="o">!==</code> <code class="nv">$item</code><code class="p">;</code>
+<code class="linenos">60 </code>        <code class="p">}));</code>
+<code class="linenos">61 </code>    <code class="p">}</code>
+<code class="linenos">62 </code>
+<code class="linenos">63 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">clear</code><code class="p">()</code>
+<code class="linenos">64 </code>    <code class="p">{</code>
+<code class="linenos">65 </code>        <code class="nv">$this</code><code class="o">-&gt;</code><code class="na">session</code><code class="o">-&gt;</code><code class="na">put</code><code class="p">(</code><code class="nx">self</code><code class="o">::</code><code class="na">SESSION_KEY</code><code class="p">,</code> <code class="p">[]);</code>
+<code class="linenos">66 </code>    <code class="p">}</code>
+<code class="linenos">67 </code>
+<code class="linenos">68 </code>    <code class="k">private</code> <code class="k">function</code> <code class="nf">increaseExistentProduct</code><code class="p">(</code><code class="nv">$items</code><code class="p">,</code> <code class="nv">$item</code><code class="p">)</code>
+<code class="linenos">69 </code>    <code class="p">{</code>
+<code class="linenos">70 </code>        <code class="k">return</code> <code class="nb">array_map</code><code class="p">(</code><code class="k">function</code><code class="p">(</code><code class="nv">$itemLine</code><code class="p">)</code> <code class="k">use</code><code class="p">(</code><code class="nv">$item</code><code class="p">){</code>
+<code class="linenos">71 </code>            <code class="k">if</code><code class="p">(</code><code class="nv">$item</code><code class="p">[</code><code class="s1">'slug'</code><code class="p">]</code> <code class="o">==</code> <code class="nv">$itemLine</code><code class="p">[</code><code class="s1">'slug'</code><code class="p">])</code> <code class="p">{</code>
+<code class="linenos">72 </code>                <code class="nv">$itemLine</code><code class="p">[</code><code class="s1">'quantity'</code><code class="p">]</code> <code class="o">+=</code> <code class="nv">$item</code><code class="p">[</code><code class="s1">'quantity'</code><code class="p">];</code>
+<code class="linenos">73 </code>            <code class="p">}</code>
+<code class="linenos">74 </code>            <code class="k">return</code> <code class="nv">$itemLine</code><code class="p">;</code>
+<code class="linenos">75 </code>        <code class="p">},</code> <code class="nv">$items</code><code class="p">);</code>
+<code class="linenos">76 </code>    <code class="p">}</code>
+<code class="linenos">77 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Este CartService reune diversos conhecimentos que já passamos aqui e que imagino que você tenha na bagagem com PHP. Deixo aqui um exercício para que você leia e entenda este service que gerencia nosso carrinho na sessão via Manager Session do Laravel, este gerenciador de sessão é entregue também pelo helper <code>session()</code> que já conhecemos.</p>
+
+<p>Antes de criarmos a view index do carrinho, listo abaixo as rotas para a área do carrinho:</p>
+
+<p><code>web.php</code>:</p>
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">prefix</code><code class="o">(</code><code class="s1">'cart'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'site.cart.'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">function</code><code class="o">()</code><code class="p">{</code>
+<code class="linenos"> 2 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">CartController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'index'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">na</code><code class="err">\</code>
+<code class="linenos"> 3 </code><code class="nf">me</code><code class="p">(</code><code class="s1">'index'</code><code class="p">);</code>
+<code class="linenos"> 4 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">post</code><code class="p">(</code><code class="s1">'/add'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">CartController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'add'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="err">\</code>
+<code class="linenos"> 5 </code><code class="nf">name</code><code class="p">(</code><code class="s1">'add'</code><code class="p">);</code>
+<code class="linenos"> 6 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">delete</code><code class="p">(</code><code class="s1">'/remove/{item}'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">CartController</code><code class="nl">::clas</code><code class="o">\</code>
+<code class="linenos"> 7 </code><code class="nx">s</code><code class="p">,</code> <code class="s1">'remove'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'remove'</code><code class="p">);</code>
+<code class="linenos"> 8 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/cancel'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">CartController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'cancel</code><code class="se">\</code><code class="s1"></code>
+<code class="linenos"> 9 </code><code class="s1">'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'cancel'</code><code class="p">);</code>
+<code class="linenos">10 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Temos rota pro index, pra adição e remoção do item e também pro cancelar do carrinho. </p>
+
+<p>Veja abaixo a view <code>cart.blade.php</code>: </p>
+
+<p><code>resources/views/site/cart.blade.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full"</code><code class="o">&gt;</code>
+<code class="linenos"> 4 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"border-b border-gray-300 pb-4 flex justify-between items-center"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>            <code class="o">&lt;</code><code class="n">h1</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-4xl font-thin text-white"</code><code class="o">&gt;</code>
+<code class="linenos"> 6 </code>                <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{route('site.home')}}"</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-xl hover:underline hove\</code>
+<code class="linenos"> 7 </code><code class="s">r:text-black transition duration-300 ease-in-out"</code><code class="o">&gt;</code><code class="n">Home</code><code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code> <code class="o">&lt;</code><code class="n">span</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-xl"</code><code class="o">&gt;&amp;</code><code class="n">ra</code>\
+<code class="linenos"> 8 </code><code class="n">quo</code><code class="p">;</code><code class="o">&lt;/</code><code class="n">span</code><code class="o">&gt;</code> <code class="n">Carrinho</code>
+<code class="linenos"> 9 </code>            <code class="o">&lt;/</code><code class="n">h1</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full"</code><code class="o">&gt;</code>
+<code class="linenos">13 </code>            <code class="p">@</code><code class="n">cartcount</code><code class="p">(</code><code class="n">$cartItems</code><code class="p">)</code>
+<code class="linenos">14 </code>                <code class="p">@</code><code class="n">php</code> <code class="n">$totalCart</code> <code class="o">=</code> <code class="mi">0</code><code class="p">;</code> <code class="p">@</code><code class="n">endphp</code>
+<code class="linenos">15 </code>                <code class="p">@</code><code class="n">foreach</code><code class="p">(</code><code class="n">$cartItems</code> <code class="n">as</code> <code class="n">$item</code><code class="p">)</code>
+<code class="linenos">16 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full py-8 border-b border-gray-300 flex justify-ar\</code>
+<code class="linenos">17 </code><code class="s">ound items-center gap-x-5"</code><code class="o">&gt;</code>
+<code class="linenos">18 </code>                        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[10%]"</code><code class="o">&gt;</code>
+<code class="linenos">19 </code>                            <code class="o">&lt;</code><code class="n">img</code> <code class="n">src</code><code class="o">=</code><code class="s">"{{$item['photo'] ? asset('storage/' . $item['p\</code>
+<code class="linenos">20 </code><code class="s">hoto']) : asset('storage/no-photo.jpg') }}"</code>
+<code class="linenos">21 </code>                                <code class="n">alt</code><code class="o">=</code><code class="s">"Foto Produto: {{$item['name']}}"</code>
+<code class="linenos">22 </code>                                <code class="k">class</code><code class="o">=</code><code class="s">"w-full rounded-t"</code><code class="o">&gt;</code>
+<code class="linenos">23 </code>                        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">24 </code>                        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-2/3 flex flex-col"</code><code class="o">&gt;</code>
+<code class="linenos">25 </code>                            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-left"</code><code class="o">&gt;</code>
+<code class="linenos">26 </code>                                <code class="o">&lt;</code><code class="n">h4</code> <code class="k">class</code><code class="o">=</code><code class="s">"font-bold capitalize  text-white"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$item</code>\
+<code class="linenos">27 </code><code class="p">[</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">]}}</code> <code class="o">-</code> <code class="n">R$</code> <code class="p">{{</code><code class="n">number_format</code><code class="p">(</code><code class="n">$item</code><code class="p">[</code><code class="err">'</code><code class="n">price</code><code class="err">'</code><code class="p">],</code> <code class="mi">2</code><code class="p">,</code> <code class="sc">','</code><code class="p">,</code> <code class="sc">'.'</code><code class="p">)}}</code> <code class="p">({{</code><code class="n">$item</code><code class="p">[</code><code class="err">'</code><code class="n">quantity</code><code class="err">'</code><code class="p">]}</code>\
+<code class="linenos">28 </code><code class="p">}</code><code class="n">x</code><code class="p">)</code><code class="o">&lt;/</code><code class="n">h4</code><code class="o">&gt;</code>
+<code class="linenos">29 </code>                                <code class="p">@</code><code class="n">php</code> <code class="n">$subtotal</code> <code class="o">=</code> <code class="n">$item</code><code class="p">[</code><code class="err">'</code><code class="n">price</code><code class="err">'</code><code class="p">]</code> <code class="o">*</code> <code class="n">$item</code><code class="p">[</code><code class="err">'</code><code class="n">quantity</code><code class="err">'</code><code class="p">];</code>\
+<code class="linenos">30 </code> <code class="p">@</code><code class="n">endphp</code>
+<code class="linenos">31 </code>                                <code class="o">&lt;</code><code class="n">h2</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-xl font-thin  text-white"</code><code class="o">&gt;</code><code class="nl">Subtotal</code><code class="p">:</code> \
+<code class="linenos">32 </code><code class="n">R$</code> <code class="p">{{</code><code class="n">number_format</code><code class="p">(</code><code class="n">$subtotal</code><code class="p">,</code> <code class="mi">2</code><code class="p">,</code> <code class="sc">','</code><code class="p">,</code> <code class="sc">'.'</code><code class="p">)}}</code><code class="o">&lt;/</code><code class="n">h2</code><code class="o">&gt;</code>
+<code class="linenos">33 </code>                            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">34 </code>                        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">35 </code>                        <code class="o">&lt;</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">36 </code>                            <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{route('site.cart.remove', ['item' =&gt; $it\</code>
+<code class="linenos">37 </code><code class="s">em['slug']])}}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"POST"</code><code class="o">&gt;</code>
+<code class="linenos">38 </code>                                <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">39 </code>                                <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">DELETE</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">40 </code>                                <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white cursor-pointer"</code><code class="o">&gt;</code>
+<code class="linenos">41 </code>                                    <code class="o">&lt;</code><code class="n">svg</code> <code class="n">xmlns</code><code class="o">=</code><code class="s">"http://www.w3.org/2000/svg"</code> <code class="n">fill</code><code class="o">=</code><code class="s">"no\</code>
+<code class="linenos">42 </code><code class="s">ne"</code> <code class="n">viewBox</code><code class="o">=</code><code class="s">"0 0 24 24"</code> <code class="n">stroke</code><code class="o">-</code><code class="n">width</code><code class="o">=</code><code class="s">"1.5"</code> <code class="n">stroke</code><code class="o">=</code><code class="s">"currentColor"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-6 h-6 hove\</code>
+<code class="linenos">43 </code><code class="s">r:text-red-800"</code><code class="o">&gt;</code>
+<code class="linenos">44 </code>                                        <code class="o">&lt;</code><code class="n">path</code> <code class="n">stroke</code><code class="o">-</code><code class="n">linecap</code><code class="o">=</code><code class="s">"round"</code> <code class="n">stroke</code><code class="o">-</code><code class="n">linejoin</code>\
+<code class="linenos">45 </code><code class="o">=</code><code class="s">"round"</code> <code class="n">d</code><code class="o">=</code><code class="s">"M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-\</code>
+<code class="linenos">46 </code><code class="s">1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L\</code>
+<code class="linenos">47 </code><code class="s">4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.1\</code>
+<code class="linenos">48 </code><code class="s">65m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.\</code>
+<code class="linenos">49 </code><code class="s">964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"</code>\
+<code class="linenos">50 </code> <code class="o">/&gt;</code>
+<code class="linenos">51 </code>                                    <code class="o">&lt;/</code><code class="n">svg</code><code class="o">&gt;</code>
+<code class="linenos">52 </code>
+<code class="linenos">53 </code>                                <code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">54 </code>                            <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">55 </code>                        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">56 </code>                    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">57 </code>                    <code class="p">@</code><code class="n">php</code> <code class="n">$totalCart</code> <code class="o">+=</code> <code class="n">$subtotal</code><code class="p">;</code> <code class="p">@</code><code class="n">endphp</code>
+<code class="linenos">58 </code>                <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">59 </code>
+<code class="linenos">60 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full py-8 border-b border-gray-300 flex justify-start \</code>
+<code class="linenos">61 </code><code class="s">text-white"</code><code class="o">&gt;</code>
+<code class="linenos">62 </code>                    <code class="o">&lt;</code><code class="n">h2</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[20%] text-2xl font-extrabold"</code><code class="o">&gt;</code><code class="nl">Total</code><code class="p">:</code><code class="o">&lt;/</code><code class="n">h2</code><code class="o">&gt;</code>
+<code class="linenos">63 </code>                    <code class="o">&lt;</code><code class="k">strong</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-2/3 text-left text-2xl font-extrabold"</code><code class="o">&gt;</code><code class="n">R$</code> <code class="p">{{</code> <code class="n">nu</code>\
+<code class="linenos">64 </code><code class="n">mber_format</code><code class="p">(</code><code class="n">$totalCart</code><code class="p">,</code> <code class="mi">2</code><code class="p">,</code> <code class="sc">','</code><code class="p">,</code> <code class="sc">'.'</code><code class="p">)}}</code><code class="o">&lt;/</code><code class="k">strong</code><code class="o">&gt;</code>
+<code class="linenos">65 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">66 </code>
+<code class="linenos">67 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full py-8 mt-10 flex justify-around gap-5 text-white"</code><code class="o">&gt;</code>
+<code class="linenos">68 </code>                    <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{route('site.cart.cancel')}}"</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-5 py-2 rounded\</code>
+<code class="linenos">69 </code><code class="s"> text-white text-2xl font-bold bg-red-600"</code><code class="o">&gt;</code><code class="n">Cancelar</code><code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos">70 </code>                    <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"#"</code> <code class="nl">wire</code><code class="p">:</code><code class="n">navigate</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-5 py-2 rounded text-white te\</code>
+<code class="linenos">71 </code><code class="s">xt-2xl font-bold bg-green-600"</code><code class="o">&gt;</code><code class="n">Continuar</code><code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos">72 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">73 </code>            <code class="p">@</code><code class="k">else</code>
+<code class="linenos">74 </code>                <code class="o">&lt;</code><code class="n">h3</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full text-center text-white text-4xl font-thin py-4"</code><code class="o">&gt;</code><code class="n">Ne</code>\
+<code class="linenos">75 </code><code class="n">nhum</code> <code class="n">item</code> <code class="n">no</code> <code class="n">seu</code> <code class="n">carrinho</code> <code class="n">de</code> <code class="n">compras</code><code class="o">!&lt;/</code><code class="n">h3</code><code class="o">&gt;</code>
+<code class="linenos">76 </code>            <code class="p">@</code><code class="n">endcartcount</code>
+<code class="linenos">77 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">78 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">79 </code><code class="o">&lt;/</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Nossa view é bem tranquila também, iteramos nos produtos da sessão e realizamos as exibições do total e subtotal baseados no preço do produto e na sua quantidade existente no carrinho. Inclusive lá no service, temos o incremento da quantidade se o usuário tentar adicionar um produto que já exista na sessão do carrinho.</p>
+
+<p>Existe um detalhe que trouxe nessa view mais como exploração e demonstração. O blade possui diversas diretivas como vimos diversas vezes durante nossa jornada, diretivas que começam com <code>@</code> e seguido pelo nome da diretiva. Assim como existem diretivas padrão no Blade, podemos criar diretivas customizadas e em nossa tela você percebe que criei uma chamada <code>@cartcount</code> e também criei uma de fechamento <code>@endcartcount</code>.</p>
+
+<p>Para isso, vamos colocar a definição dessas diretivas customizadas de forma global no framework. Para este caso adicionemos o trecho abaixo lá no arquivo <code>AppServiceProvider</code> na pasta <code>app/Providers</code>. </p>
+
+<p>Coloque o trecho abaixo no método <code>boot</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nx">Blade</code><code class="o">::</code><code class="nx">directive</code><code class="p">(</code><code class="s1">'cartcount'</code><code class="p">,</code> <code class="kd">function</code><code class="p">(</code><code class="nx">string</code> <code class="nx">$expression</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">2 </code>    <code class="k">return</code> <code class="s2">"</code><code class="cp">&lt;?php</code> <code class="k">if</code><code class="p">(</code><code class="nb">count</code><code class="p">(</code><code class="nv">$expression</code><code class="p">))</code><code class="o">:</code> <code class="cp">?&gt;</code><code class="s2">"</code><code class="p">;</code>
+<code class="linenos">3 </code><code class="p">});</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code>
+<code class="linenos">6 </code><code class="nx">Blade</code><code class="o">::</code><code class="nx">directive</code><code class="p">(</code><code class="s1">'endcartcount'</code><code class="p">,</code> <code class="kd">function</code><code class="p">(</code><code class="nx">string</code> <code class="nx">$expression</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">7 </code>    <code class="k">return</code> <code class="s1">'</code><code class="cp">&lt;?php</code> <code class="k">endif</code><code class="p">;</code> <code class="cp">?&gt;</code><code class="s1">'</code><code class="p">;</code>
+<code class="linenos">8 </code><code class="p">});</code>
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>PS.: Não esqueça de importar a facade Blade no AppServiceProvider: <code>use Illuminate\Support\Facades\Blade;</code>.</p>
+</blockquote>
+
+<p>O método directive permite que criemos diretivas customizadas e aqui simplemesmente criei uma para envolver a condicional baseada no count de itens em nosso carrinho. O valor que eu usar na diretiva será passado para o parâmetro <code>$expression</code> do callback, que é o segundo parâmetro do método <code>directive</code>.</p>
+
+<p>Neste caso, passo somente os itens do carrinho que é usado no count e testado pelo if que já conhecemos.</p>
+
+<p>Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="p">@</code><code class="n">cartcount</code><code class="p">(</code><code class="n">$itemsCart</code><code class="p">)</code>
+<code class="linenos">2 </code>    <code class="o">&lt;!--</code> <code class="n">Existindo</code> <code class="n">itens</code> <code class="n">no</code> <code class="n">cart</code> <code class="n">exibe</code> <code class="o">--&gt;</code>
+<code class="linenos">3 </code>
+<code class="linenos">4 </code><code class="o">&lt;!--</code><code class="n">posso</code> <code class="n">combinar</code> <code class="n">um</code> <code class="k">else</code> <code class="n">via</code> <code class="n">diretiva</code> <code class="n">padrão</code> <code class="n">pois</code> <code class="n">respeita</code> <code class="n">a</code> <code class="n">estrutura</code> <code class="k">do</code> <code class="k">if</code> <code class="o">--&gt;</code>
+<code class="linenos">5 </code><code class="p">@</code><code class="k">else</code> 
+<code class="linenos">6 </code>
+<code class="linenos">7 </code><code class="o">&lt;!--</code> <code class="n">Algo</code> <code class="n">para</code> <code class="n">a</code> <code class="n">não</code> <code class="n">existência</code> <code class="n">de</code> <code class="n">itens</code> <code class="n">no</code> <code class="n">cart</code> <code class="o">--&gt;</code>
+<code class="linenos">8 </code>
+<code class="linenos">9 </code><code class="p">@</code><code class="n">endcartcount</code>
+</pre></div>
+
+</figure>
+
+
+<p>Veja a tela do carrinho:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Nosso Carrinho (captura de tela: cart index)" src="resources/.----images----cart-index.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Com as rotas do carrinho existindo no projeto, adicione o link pro index do carrinho no ícone do cart no componente layout site. Se você teve erro na sua single com respeito a url do cart add no form da single do produto, ela deve funcionar agora.</p>
+
+<h2 id="leanpub-auto-produtos-por-categorias" class="section">Produtos por Categorias</h2>
+
+<p>Aqui deixo um exercício pra você, a tela de produtos por categoria se torna fácil agora. Já buscamos bastante dado relacionado e buscar os produtos de uma categoria será algo bem tranquilo nesse momento pra você.</p>
+
+<p>Tente criar as rotas pra tela da single do produto por categorias e entregar nesta tela os produtos pela categoria selecionada por seu slug, numa ideia de slug que usamos para exibir a single do produto.</p>
+
+<p>Você pode até reutilizar a tela home pois os produtos vindos da ligação com a categoria, vêm em collection para ser iterados. Talvez no máximo você precise controlar pro caso da categoria não ter nenhum produto relacionado.</p>
+
+<p>Acredito que você não terá problemas neste ponto, mas existindo problemas busque nosso grupo no telegram que comentei lá no ínicio do livro.</p>
+
+<h2 id="leanpub-auto-concluses-11" class="section">Conclusões</h2>
+
+<p>Bom, então chegamos ao fim de mais um capítulo aqui em nossa jornada, tivemos diversos pontos aqui nesta parte do front da nossa loja. Revise com calma cada código e não deixe de buscar mais e mais sobre os assuntos que pincelei aqui.</p>
+
+<p>Temos também um grupo e um canal onde podemos conversar sobre os assuntos abordados aqui em nossa jornada, deixei ele no ínicio também.</p>
+
+<p>No próximo capítulo vamos criar um mock pro processo de pagamento onde abordarei sobre o Container de Serviços do Laravel.</p>
+
+<p>Nos vemos lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="upload-de-arquivos.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">11. Upload de Arquivos</span>
+  </a>
+  <a href="service-container-e-checkout.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">13. Container de Serviços Laravel</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

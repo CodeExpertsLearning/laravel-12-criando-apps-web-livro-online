@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relacionamentos com Eloquent no Laravel 12 | Livro Laravel 12</title>
+  <meta name="description" content="Relacionamentos com Eloquent no Laravel 12: um para muitos, muitos para muitos, CRUD de categorias e associação de produtos e categorias.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/relacionamentos-eloquent.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/blade-template-engine.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/autenticacao.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Relacionamentos com Eloquent no Laravel 12 | Livro Laravel 12">
+  <meta property="og:description" content="Relacionamentos com Eloquent no Laravel 12: um para muitos, muitos para muitos, CRUD de categorias e associação de produtos e categorias.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/relacionamentos-eloquent.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Relacionamentos com Eloquent no Laravel 12 | Livro Laravel 12">
+  <meta name="twitter:description" content="Relacionamentos com Eloquent no Laravel 12: um para muitos, muitos para muitos, CRUD de categorias e associação de produtos e categorias.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Relacionamentos com Eloquent no Laravel 12","name":"Relacionamentos com Eloquent","description":"Relacionamentos com Eloquent no Laravel 12: um para muitos, muitos para muitos, CRUD de categorias e associação de produtos e categorias.","url":"https://laravel.codeexperts.com.br/relacionamentos-eloquent.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/relacionamentos-eloquent.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":8,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 8: Relacionamentos com Eloquent","item":"https://laravel.codeexperts.com.br/relacionamentos-eloquent.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-relacionamento-1n-um-para-muitos-e-inverso'>Relacionamento 1:N (Um para Muitos e Inverso)</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-manytomany-com-eloquent-categorias-e-produtos'>ManyToMany com Eloquent: Categorias e Produtos</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-crud-de-categorias'>CRUD de Categorias</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-alteraes-em-productcontroller'>Alterações em ProductController</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-inserindo-muitos-para-muitos-product-x-category'>Inserindo Muitos para Muitos (Product x Category)</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-alterando-rea-de-produtos-para-insero-nn'>Alterando área de Produtos para Inserção N:N</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-7'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 8</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-relacionamentos-com-eloquent" class="chapter !mt-2">Relacionamentos com Eloquent</h1>
+
+<p>Olá, tudo bem? Espero que sim!</p>
+
+<p>Vamos começar agora um trecho que é necessário ter bastante atenção e cuidado, vamos falar sobre relacionamentos de uma base relacional (nosso banco de dados) e a representação destes relacionamentos do ponto de vista de Objetos, representadados por nossos Models junto com o Eloquent.</p>
+
+<p>Como venho fazendo vamos mostrar os relacionamentos e suas nuances aplicados em nossa Loja, onde teremos as seguintes representações:</p>
+
+<ul>
+  <li>Relacionamento 1:N (Um para Muitos): Produto x Fotos;</li>
+  <li>Relacionamento N:N (Muitos para Muitos): Produtos x Categorias;</li>
+</ul>
+
+<p>Vamos iniciar pelo primeiro relacionamento, o 1:N entre Produto e Fotos.</p>
+
+<h2 id="leanpub-auto-relacionamento-1n-um-para-muitos-e-inverso" class="section">Relacionamento 1:N (Um para Muitos e Inverso)</h2>
+
+<p>Primeiramente vamos criar nosso model para a tabela de Fotos do Produto. Para isso crie o model, com uma factory e uma migration junto:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:model ProductPhoto -mf
+</pre></div>
+
+</figure>
+
+
+<p>Feito isso, adicione na migration gerada <code>&lt;timestamp&gt;-create_product_photos_table</code> as seguintes colunas:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">foreignId</code><code class="p">(</code><code class="s1">'product_id'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">constrained</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">cascadeOnDelete</code><code class="p">();</code>
+<code class="linenos">2 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'photo'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>Já execute as migrações assim que incluir as colunas da tabela product_photos, que será criada com base nessa migration recém adicionada no projeto.</p>
+</blockquote>
+
+<p>Acima destaco apenas a primeira linha, onde criamos nossa coluna para referência da chave estrangeira que apontará para a tabela de produtos. Lembrando que se você chegou neste ponto em sua carreira o banco de dados não deve ser problema mais para você!</p>
+
+<p>Ao definirmos a coluna <code>product_id</code> como foreignId automaticamente o laravel colocará ela como bingInteger &amp; unsigned. O método <code>constrained</code> fará a criação da chave estrangeira adicionando a referência para a coluna <code>id</code> lá da tabela <code>products</code>.</p>
+
+<p>O Laravel buscará com base no parâmetro do foreignId o nome da tabela, ignorando o <code>_id</code> e buscando a tabela no plura, no caso products e neste caso ela satisfaz pois o nome da nossa tabela de fato é <code>products</code>. Caso tenha uma tabela que foge dessa convenção pode informar como primeiro parâmetro do método <code>constrained</code> e tendo a coluna remota diferente de id pode informá-la no segundo parâmetro do mesmo método.</p>
+
+<p>O método, aninhado, <code>cascadeOnDelete</code> indica que ao removermos um produto seus dados associados serão apagados. Essa estratégia é uma das opções ligadas a chave estrangeira e não é uma verdade pois dependerá muito da sua regra esse tipo de comportamento.</p>
+
+<p>Com estas configurações definidas na tabela <code>product_photos</code> vamos mapear esse relacionamento do ponto de vista dos models.</p>
+
+<p>Primeiramente vamos criar o método do ponto de vista de Product em relação ao model ProductPhoto. Veja o método abaixo adicionado ao model <code>Product</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">photos</code><code class="o">():</code> <code class="nt">HasMany</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">return</code> <code class="err">$this-&gt;hasMany(</code><code class="n">ProductPhoto</code><code class="p">:</code><code class="o">:</code><code class="n">class</code><code class="p">);</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Não esqueça de importar o <code>use Illuminate\Database\Eloquent\Relations\HasMany;</code>.</p>
+
+<p>Definimos o método acima para representar a ligação do ponto de vista de Product, ponto de vista esse que indica que o produto pode ter 1 ou mais fotos relacionadas a ele.</p>
+
+<p>O método <code>hasMany</code> indicará essa ligação e por padrão e baseada no nome do model buscará a coluna, em product_photos, chamada de <code>product_id</code> por isso criamos ela com este padrão inclusive.</p>
+
+<p>Se por ventura você usou um nome de coluna diferente, que representa a referência na sua tabela. Por exemplo, não usou o <code>product_id</code> mas sim <code>produtos_id</code>. Neste caso você precisa informar para o Eloquent o nome da coluna, veja um trecho exemplo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">return</code> <code class="o">$</code><code class="nt">this-</code><code class="o">&gt;</code><code class="nt">hasMany</code><code class="o">(</code><code class="nt">ProductPhoto</code><code class="p">::</code><code class="nd">class</code><code class="o">,</code>  <code class="s1">'produtos_id'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora como digo que o model <code>ProductPhoto</code> pertence a um produto? Vamos lá no model <code>ProductPhoto</code> e defini o método de ligação:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">product</code><code class="o">():</code> <code class="nt">BelongsTo</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">return</code> <code class="err">$this-&gt;belongsTo(</code><code class="n">Product</code><code class="p">:</code><code class="o">:</code><code class="n">class</code><code class="p">);</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Não esqueça do import: <code>use Illuminate\Database\Eloquent\Relations\BelongsTo;</code> e já que estamos aqui adicone em ProductPhoto a propriedade $fillable como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>public $fillable = ['photo'];
+</pre></div>
+
+</figure>
+
+
+<p>Pontos importantes, aqui em <code>ProductPhoto</code> adicionei um método de ligação que indica que este model pertence(belongs) ao(to) model <code>Product</code>. O método belongsTo resolverá o nome da coluna referência por meio do nome do método de ligação.</p>
+
+<p>Como o método de ligação é <code>product</code> o Laravel entenderá que o nome da coluna é <code>product_id</code>, se por ventura o método fosse produto ele entenderia que a coluna é <code>produto_id</code>. Se o nome da sua coluna está diferente você pode manipular tanto informando o nome do segundo parâmetro do método <code>belongsTo</code>(chamando dentro do método <code>product</code> que é nosso método de ligação) ou manipular o nome do método de ligação de forma que o laravel manipule e coloque o nome da coluna corretamente.</p>
+
+<p>Da forma que mapeamos já estamos respeitando, em ambos os lados, as configurações de relacionamento corretamente.</p>
+
+<p>As definições do ponto de vista do Model são estas, agora, para entendermos melhor vamos realizar algumas queries para testarmos esta relação.</p>
+
+<h3 id="leanpub-auto-factories-com-relacionamentos" class="subsection">Factories com relacionamentos</h3>
+
+<p>Antes de fazermos algumas queries neste relacionamento, precisamos criar alguns dados para tal. Neste ponto precisamos entender como gerar dados fakes relacionados, no caso criar X Produtos com X Fotos por exemplo.</p>
+
+<p>Por enquanto não trabalharemos com upload de arquivos, manteremos as fotos somente via dados fake, então, em seu ProductPhotoFactory adicione o seguinte conteúdo no método <code>definition</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="nt">return</code> <code class="cp">[</code>
+<code class="linenos">2 </code>    <code class="s1">'photo'</code> <code class="o">=&gt;</code> <code class="nx">fake</code><code class="p">()</code><code class="o">-&gt;</code><code class="nx nx-Member">imageUrl</code><code class="p">(</code><code class="nx">width</code><code class="p">:</code> <code class="mi">480</code><code class="p">,</code> <code class="nx">height</code><code class="p">:</code> <code class="mi">480</code><code class="p">)</code>
+<code class="linenos">3 </code><code class="cp">]</code><code class="o">;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Na web temos diversos sites que permitem que chamemos links com configurações de larguraxaltura e estes links já retorna uma imagem fake para gente. Usando o método <code>imageUrl</code>, do faker, teremos isso de forma facilitada.</p>
+
+<p>Uma vez definido a factory de photos, vamos alterar nosso ProductTableSeeder. Veja o código abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">Product</code><code class="p">::</code><code class="nd">factory</code><code class="o">(</code><code class="nt">30</code><code class="o">)</code>
+<code class="linenos">2 </code>            <code class="nt">-</code><code class="o">&gt;</code><code class="nt">hasPhotos</code><code class="o">(</code><code class="nt">5</code><code class="o">)</code> <code class="o">//</code><code class="nt">linha</code> <code class="nt">adicionada</code>
+<code class="linenos">3 </code>            <code class="nt">-</code><code class="o">&gt;</code><code class="nt">create</code><code class="o">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que adicionei o método <code>hasPhotos</code> indicando que quero criar 5 fotos e essas fotos já associadas ao produto que será criado. Perceba que o nome do método <code>hasPhotos</code>, tirando o has, respeita exatamente o nome de ligação dentro do model Product.</p>
+
+<p>O laravel entenderá e buscará por este método de ligação para realizar a criação dos dados associados e como estamos no contexto de factories utilizará a factory, também, do ProductPhoto.</p>
+
+<p>Vamos resetar os dados da nossa base e já executar as migrações juntos:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate:refresh --seed
+</pre></div>
+
+</figure>
+
+
+<p>Resultado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Factories com relacionamentos (captura de tela: refresh relations factory)" src="resources/.----images----refresh-relations-factory.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Agora que temos o mapeamento 1:N~N:1(Um pra Muitos &amp; Muitos pra Um) tanto nos models quanto na base e temos os dados associados. Testaremos e entenderemos alguns acessos via os métodos de ligação.</p>
+
+<h3 id="leanpub-auto-query-via-relaes-no-eloquent-models" class="subsection">Query via Relações no Eloquent (Models)</h3>
+
+<p>Primeiramente vamos realizar algumas queries via model Product. Por exemplo caso queiramos pegar as fotos do Produto, podemos fazer como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">$</code><code class="nt">product</code> <code class="o">=</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">Product</code><code class="p">::</code><code class="nd">find</code><code class="o">(</code><code class="nt">2</code><code class="o">);</code>
+<code class="linenos">2 </code><code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">photos</code><code class="o">;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Para melhor mostrar esses testes e queries vou utilizar um terminal inteligente que vêm no artisan chamado de <code>Tinker</code>. O tinker permite que façamos diversas interações com nossa aplicação como ponto de teste.</p>
+
+<p>Para acessar vamos executar o comando abaixo em nosso terminal ou cmd:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan tinker
+</pre></div>
+
+</figure>
+
+
+<p>Veja:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Query via Relações no Eloquent (Models) (captura de tela: tinker)" src="resources/.----images----tinker.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Peguemos o trecho anterior e executemos dentro desse cli inteligente:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Query via Relações no Eloquent (Models) (captura de tela: tinker 2)" src="resources/.----images----tinker-2.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Então peguemos agora as fotos do produto:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Query via Relações no Eloquent (Models) (captura de tela: tinker 3)" src="resources/.----images----tinker-3.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Ao acessarmos, a partir de um model buscado na base, a propriedade que têm o mesmo nome do método de ligação o Laravel já retorna os objetos associados a este model depedendo da ligação mapeada.</p>
+
+<p>Aí comentado acima está uma grande diferença entre acessar a ligação como propriedade e como o método, método este que está lá mapeado.</p>
+
+<p>Se eu chamar o método o retorno será, tal qual está mapeado no próprio model e esse comportamento serve pra todos os tipos de ligação. Comportamento de acessar a ligação como método ou propriedade.</p>
+
+<p>Veja:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Query via Relações no Eloquent (Models) (captura de tela: tinker 10)" src="resources/.----images----tinker-10.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Acessando como atributo temos acesso a collection, que já traz os dados associados. Já acessando o método, que de fato está definido no model, temos o retorno do objeto HasMany.</p>
+
+<p>Caso você precise realizar mais queries a partir desta relação lembre sempre de chamar o método de ligação, isso vale pra toda as relações via Model.</p>
+
+<p>Podemos verificar, também quantos dados temos associados. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">photos</code><code class="o">-&gt;</code><code class="nf">count</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Acima chamamos o count existente na collection, esse método também existe no query builder então podemos chamá-lo também a partir do método:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">photos</code><code class="p">()</code><code class="o">-&gt;</code><code class="nf">count</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Query via Relações no Eloquent (Models) (captura de tela: tinker 4)" src="resources/.----images----tinker-4.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Do ponto de vista de ProductPhoto podemos trabalhar a ligação com o mesmo pensamento, só têm uma diferença nos dados. Como estamos ligados a 1 produto, os retornos serão o dado pai populado em um model Product e não uma collection.</p>
+
+<p>Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">$</code><code class="nt">productPhoto</code> <code class="o">=</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">ProductPhoto</code><code class="p">::</code><code class="nd">find</code><code class="o">(</code><code class="nt">1</code><code class="o">);</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="o">$</code><code class="nt">productPhoto-</code><code class="o">&gt;</code><code class="nt">product</code><code class="o">;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Destaco na foto apenas a chamada do produto pai da foto de id 1:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Query via Relações no Eloquent (Models) (captura de tela: product photo relation 1)" src="resources/.----images----product-photo-relation-1.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<blockquote>
+  <p>O pensamento acessar o método de ligação como propriedade ou método é o mesmo aqui também.</p>
+
+  <p>Quando você precisar realizar queries na relação lembre sempre de chamar o método de ligação.</p>
+</blockquote>
+
+<p>Por hora é isso que quero mostrar aqui no mapeamento 1:N, vamos conhecer o MuitosPraMuitos(M:M).</p>
+
+<p>Ah, pra sair do <code>tinker</code> digite <code>quit</code> e dê <code>ENTER</code>. rsrsrs…</p>
+
+<h2 id="leanpub-auto-manytomany-com-eloquent-categorias-e-produtos" class="section">ManyToMany com Eloquent: Categorias e Produtos</h2>
+
+<p>Agora neste ponto vamos começar a parte da relação de Muitos para Muitos, a relação aqui será entre Produtos e Categorias. Primeiramente vamos criar o model Category(Categoria), suas migrations e todo o CRUD deste participante. </p>
+
+<p>Podemos já começar criando nosso model com todo o aparato necessário de uma vez só, criar o model, a migration e o controller como recurso de uma vez só!</p>
+
+<p>Execute na raiz do seu projeto o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:model Category -mcr
+</pre></div>
+
+</figure>
+
+
+<p>Considerações:</p>
+
+<ul>
+  <li>
+<code>-m</code>: cria a migration deste model;</li>
+  <li>
+<code>-c</code>: cria o controller deste model;</li>
+  <li>
+<code>-r</code>: cria o controller como recurso para este model.</li>
+</ul>
+
+<blockquote>
+  <p>PS.: Você pode passar os parâmetros separados, ou como na imagem juntos.</p>
+</blockquote>
+
+<p>Veja o resultado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="ManyToMany com Eloquent: Categorias e Produtos (captura de tela: model cat)" src="resources/.----images----model-cat.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Obs.: O comando irá criar o controller na pasta de Controllers normalmente, apenas mova este controller para a pasta <code>Admin</code> e corrija o namespace, de <code>namespace App\Http\Controllers;</code> para <code>namespace App\Http\Controllers\Admin;</code> e adicione o import do controller base: <code>use App\Http\Controllers\Controller;</code>.</p>
+
+<p>Veja o controller na íntegra depois das observações acima:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Admin</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">Category</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="n">CategoryController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="o">/**</code>
+<code class="linenos">12 </code>     <code class="o">*</code> <code class="n">Display</code> <code class="n">a</code> <code class="n">listing</code> <code class="n">of</code> <code class="n">the</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">13 </code>     <code class="o">*/</code>
+<code class="linenos">14 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>        <code class="o">//</code>
+<code class="linenos">17 </code>    <code class="p">}</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="o">/**</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="n">Show</code> <code class="n">the</code> <code class="n">form</code> <code class="k">for</code> <code class="n">creating</code> <code class="n">a</code> <code class="n">new</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">21 </code>     <code class="o">*/</code>
+<code class="linenos">22 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">create</code><code class="p">()</code>
+<code class="linenos">23 </code>    <code class="p">{</code>
+<code class="linenos">24 </code>        <code class="o">//</code>
+<code class="linenos">25 </code>    <code class="p">}</code>
+<code class="linenos">26 </code>
+<code class="linenos">27 </code>    <code class="o">/**</code>
+<code class="linenos">28 </code>     <code class="o">*</code> <code class="n">Store</code> <code class="n">a</code> <code class="n">newly</code> <code class="n">created</code> <code class="n">resource</code> <code class="ow">in</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">29 </code>     <code class="o">*/</code>
+<code class="linenos">30 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">store</code><code class="p">(</code><code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos">31 </code>    <code class="p">{</code>
+<code class="linenos">32 </code>        <code class="o">//</code>
+<code class="linenos">33 </code>    <code class="p">}</code>
+<code class="linenos">34 </code>
+<code class="linenos">35 </code>    <code class="o">/**</code>
+<code class="linenos">36 </code>     <code class="o">*</code> <code class="n">Display</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">37 </code>     <code class="o">*/</code>
+<code class="linenos">38 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">show</code><code class="p">(</code><code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">39 </code>    <code class="p">{</code>
+<code class="linenos">40 </code>        <code class="o">//</code>
+<code class="linenos">41 </code>    <code class="p">}</code>
+<code class="linenos">42 </code>
+<code class="linenos">43 </code>    <code class="o">/**</code>
+<code class="linenos">44 </code>     <code class="o">*</code> <code class="n">Show</code> <code class="n">the</code> <code class="n">form</code> <code class="k">for</code> <code class="n">editing</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">45 </code>     <code class="o">*/</code>
+<code class="linenos">46 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">edit</code><code class="p">(</code><code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">47 </code>    <code class="p">{</code>
+<code class="linenos">48 </code>        <code class="o">//</code>
+<code class="linenos">49 </code>    <code class="p">}</code>
+<code class="linenos">50 </code>
+<code class="linenos">51 </code>    <code class="o">/**</code>
+<code class="linenos">52 </code>     <code class="o">*</code> <code class="n">Update</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code> <code class="ow">in</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">53 </code>     <code class="o">*/</code>
+<code class="linenos">54 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">update</code><code class="p">(</code><code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">,</code> <code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">55 </code>    <code class="p">{</code>
+<code class="linenos">56 </code>        <code class="o">//</code>
+<code class="linenos">57 </code>    <code class="p">}</code>
+<code class="linenos">58 </code>
+<code class="linenos">59 </code>    <code class="o">/**</code>
+<code class="linenos">60 </code>     <code class="o">*</code> <code class="n">Remove</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code> <code class="n">from</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">61 </code>     <code class="o">*/</code>
+<code class="linenos">62 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">destroy</code><code class="p">(</code><code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">63 </code>    <code class="p">{</code>
+<code class="linenos">64 </code>        <code class="o">//</code>
+<code class="linenos">65 </code>    <code class="p">}</code>
+<code class="linenos">66 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Por enquanto vamos deixá-lo assim, vamos da uma atenção lá para nossa migration, acesse a pasta de migrations e abra o arquivo: <code>&lt;ARQUIVO_TIMESTAMP&gt;_create_categories_table.php</code>.</p>
+
+<p>Adicione o seguintes campos abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'name'</code><code class="p">);</code>
+<code class="linenos">2 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'description'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">nullable</code><code class="p">();</code>
+<code class="linenos">3 </code><code class="err">$</code><code class="nf">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s">'slug'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Como você pode ver o Laravel pegou o nome do nosso model e já preparou nossa migration para o plural, pela convenção já comentada aqui. </p>
+
+<p>Neste caso teremos a tabela <code>categories</code> com os campos:</p>
+
+<ul>
+  <li>id;</li>
+  <li>name;</li>
+  <li>description;</li>
+  <li>slug;</li>
+  <li>created_at;</li>
+  <li>updated_at;</li>
+</ul>
+
+<p>Após as alterações que comentei anteriormente, vamos criar uma nova migration, a migração para nossa tabela pivot ou intermediária, para a relação M:M. </p>
+
+<p>Muitos para Muitos permite que um produto tenha várias categorias e uma categoria tenha vários produtos, desta forma precisamos de uma tabela intermediária para manter esta relação/ligação.</p>
+
+<p>Execute em seu terminal o comando abaixo para criação da migração para esta tabela intermediária:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:migration create_category_product_table
+</pre></div>
+
+</figure>
+
+
+<p>Veja o conteúdo na íntegra da migração já com as configs da tabela:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Migrations</code>\<code class="n">Migration</code><code class="p">;</code>
+<code class="linenos"> 4 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Schema</code>\<code class="n">Blueprint</code><code class="p">;</code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">Facades</code>\<code class="n">Schema</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">return</code> <code class="n">new</code> <code class="k">class</code> <code class="k">extends</code> <code class="n">Migration</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Run</code> <code class="n">the</code> <code class="n">migrations</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">up</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">create</code><code class="p">(</code><code class="s1">'category_product'</code><code class="p">,</code> <code class="n">function</code> <code class="p">(</code><code class="n">Blueprint</code> <code class="o">$</code><code class="n">table</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">15 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">();</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">foreignId</code><code class="p">(</code><code class="s1">'category_id'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">constrained</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">cascadeOnDelete</code><code class="p">();</code>
+<code class="linenos">18 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">foreignId</code><code class="p">(</code><code class="s1">'product_id'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">constrained</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">cascadeOnDelete</code><code class="p">();</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>            <code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">timestamps</code><code class="p">();</code>
+<code class="linenos">21 </code>        <code class="p">});</code>
+<code class="linenos">22 </code>    <code class="p">}</code>
+<code class="linenos">23 </code>
+<code class="linenos">24 </code>    <code class="o">/**</code>
+<code class="linenos">25 </code>     <code class="o">*</code> <code class="n">Reverse</code> <code class="n">the</code> <code class="n">migrations</code><code class="o">.</code>
+<code class="linenos">26 </code>     <code class="o">*/</code>
+<code class="linenos">27 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">down</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">28 </code>    <code class="p">{</code>
+<code class="linenos">29 </code>        <code class="n">Schema</code><code class="p">::</code><code class="n">dropIfExists</code><code class="p">(</code><code class="s1">'category_product'</code><code class="p">);</code>
+<code class="linenos">30 </code>    <code class="p">}</code>
+<code class="linenos">31 </code><code class="p">};</code>
+</pre></div>
+
+</figure>
+
+
+<p>Nesta tabela precisamos apenas das referências, uma apontando para o produto e o outro para a categoria, além das chaves estrangeiras referenciando cada tabela para o id de cada uma mediante uso dos métodos que já conhecemos.</p>
+
+<p>Agora podemos executar estas migrações na base de dados, vamos ao terminal executar o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate
+</pre></div>
+
+</figure>
+
+
+<p>Veja o resultado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="ManyToMany com Eloquent: Categorias e Produtos (captura de tela: migrate cat posts)" src="resources/.----images----migrate-cat-posts.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Com as tabelas no ponto e definidas, como podemos mapear nossa relação do ponto de vista do model? </p>
+
+<p>Existe no Eloquent o método para esta relação, o <code>belongsToMany</code>(traduzindo Pertence a Muitos) que estará nos dois models por conta da tabela intermediária. </p>
+
+<p>Então, vamos adicionar o método abaixo dentro do nosso model <code>Product</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">categories</code><code class="o">()</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>	<code class="err">return</code> <code class="err">$this-&gt;belongsToMany(</code><code class="n">Category</code><code class="p">:</code><code class="o">:</code><code class="n">class</code><code class="p">);</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>E no model <code>Category</code> adicione o método abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">products</code><code class="o">()</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>	<code class="err">return</code> <code class="err">$this-&gt;belongsToMany(</code><code class="n">Product</code><code class="p">:</code><code class="o">:</code><code class="n">class</code><code class="p">);</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O método <code>belongsToMany</code> nos permite o mapeamento na relação de muitos p/ muitos entre os dois models, como ambos apontam para a mesma tabela, o método de ambos os lados também é o mesmo.</p>
+
+<p>Aqui vale um aprendizado e um adendo, o segundo parâmetro do método <code>belongsToMany</code> é o nome da tabela intermediária e o Laravel já resolve o nome dela procurando uma tabela com o nome de ambos os models no singular e em ordem alfabética. Então seria Category, Product ficando assim: <code>category_product</code> exatamente como colocamos.</p>
+
+<p>Caso sua tabela fuja desse padrão informe o nome dela como segundo parâmetro do método <code>belongsToMany</code>.</p>
+
+<p>Antes de criarmos nosso produto com suas categorias, vamos criar rapidamente o CRUD de categorias com alguns detalhes a mais a serem adicionados também em nosso CRUD de produtos melhorando assim nossa aplicação.</p>
+
+<h2 id="leanpub-auto-crud-de-categorias" class="section">CRUD de Categorias</h2>
+
+<p>Vamos criar nosso CRUD de categorias, praticamente algo que já conhecemos então irei organizar as coisas um pouco diferente.</p>
+
+<p>Agora vamos ao nosso controller, irei colocar método por método do controller de Categorias, o <code>CategoryController</code>, para vermos os pontos importantes sobre cada método. Ao final coloco ele na íntegra para conferência.</p>
+
+<p>Vamos ao primeiro método, o método index e o construtor:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="n">function</code> <code class="n">__construct</code><code class="p">(</code><code class="n">private</code> <code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>	<code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">category</code> <code class="o">=</code> <code class="o">$</code><code class="n">category</code><code class="p">;</code>
+<code class="linenos"> 4 </code><code class="p">}</code>
+<code class="linenos"> 5 </code>
+<code class="linenos"> 6 </code><code class="o">/**</code>
+<code class="linenos"> 7 </code> <code class="o">*</code> <code class="n">Display</code> <code class="n">a</code> <code class="n">listing</code> <code class="n">of</code> <code class="n">the</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos"> 8 </code> <code class="o">*/</code>
+<code class="linenos"> 9 </code><code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="o">$</code><code class="n">categories</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">paginate</code><code class="p">(</code><code class="mi">15</code><code class="p">);</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'categories.index'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'categories'</code><code class="p">));</code>
+<code class="linenos">14 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O primeiro ponto importante é a utilização do nosso model como dependência do construtor da classe controller. Com isso teremos por meio do container de serviços do Laravel a instância do nosso model sempre que nosso controller for chamado. Isso simplifica muito as coisas e nos ajuda a mantermos nosso controller mais focado.</p>
+
+<p>Continuando para o método <code>index</code>, a difernça direta aqui é que ao invés de chamar o <code>paginate</code> assim <code>Category::paginate(15)</code>, chamamos pelo atributo do controller, $category, que receberá a instância do nosso model.</p>
+
+<p>O método a seguir é o create, que dispensa comentários até então, veja ele:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="cm">/**</code>
+<code class="linenos">2 </code><code class="cm"> * Show the form for creating a new resource.</code>
+<code class="linenos">3 </code><code class="cm"> */</code><code class="w"></code>
+<code class="linenos">4 </code>public<code class="w"> </code>function<code class="w"> </code>create<code class="o">()</code><code class="w"></code>
+<code class="linenos">5 </code><code class="err">{</code><code class="w"></code>
+<code class="linenos">6 </code><code class="w">    </code><code class="kr">return</code><code class="w"> </code>view<code class="o">(</code><code class="s">'categories.create'</code><code class="o">)</code><code class="err">;</code><code class="w"></code>
+<code class="linenos">7 </code><code class="err">}</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>Vamos continuando para o método store, onde de fato persistimos nossos dados, neste caso categoria. Veja ele e logo após os comentários:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cm">/**</code>
+<code class="linenos"> 2 </code><code class="cm"> * Store a newly created resource in storage.</code>
+<code class="linenos"> 3 </code><code class="cm"> */</code>
+<code class="linenos"> 4 </code><code class="n">public</code> <code class="kr">function</code> <code class="kr">store</code><code class="p">(</code><code class="n">Request</code> <code class="err">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos"> 5 </code><code class="p">{</code>
+<code class="linenos"> 6 </code>	<code class="err">$</code><code class="kt">data</code> <code class="o">=</code> <code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="kr">all</code><code class="p">();</code>
+<code class="linenos"> 7 </code>    
+<code class="linenos"> 8 </code>    <code class="err">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code>    <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'categories.index'</code><code class="p">);</code>
+<code class="linenos">11 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Aqui mais uma referência ao nosso atributo, que contêm a instância do nosso model. Usamos o mass assignment que já conhecemos.</p>
+
+<p>O método show têm um pequeno detalhe que preciso comentar, veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="cm">/**</code>
+<code class="linenos">2 </code><code class="cm"> * Display the specified resource.</code>
+<code class="linenos">3 </code><code class="cm"> */</code>
+<code class="linenos">4 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">show</code><code class="p">(</code><code class="n">Category</code> <code class="err">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">5 </code><code class="p">{</code>
+<code class="linenos">6 </code>   <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'categories.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s">'category'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">7 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba de cara o parâmetro tipado do método <code>show</code>, tipado para aceitar apenas instâncias do nosso model Category. </p>
+
+<p>Um ponto importante aqui é que quando temos um parâmetro tipado assim, o Laravel automaticamente vai converter este parâmetro para um objeto populado para o id informado via url, por isso que não estou realizando um <code>find</code> ou <code>findOrFail</code> aqui, porque quando chegarmos na execução deste método do  controller, já teremos a instância do objeto <code>Category</code> populada com os dados do banco, a este processo damos o nome de <b>Route Model Biding</b>.</p>
+
+<p>O método <code>show</code> apenas redireciona para a tela de edição que também vêm com a ideia de <code>Route Model Biding</code>.</p>
+
+<p>Veja nosso edit e também nosso update abaixo, o update já com o uso do Update em Massa, como já conhecemos também:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cm">/**</code>
+<code class="linenos"> 2 </code><code class="cm">* Show the form for editing the specified resource.</code>
+<code class="linenos"> 3 </code><code class="cm">*/</code>
+<code class="linenos"> 4 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">edit</code><code class="p">(</code><code class="n">Category</code> <code class="err">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos"> 5 </code><code class="p">{</code>
+<code class="linenos"> 6 </code>    <code class="kr">return</code> <code class="n">view</code><code class="p">(</code><code class="s">'categories.edit'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s">'category'</code><code class="p">));</code>
+<code class="linenos"> 7 </code><code class="p">}</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="cm">/**</code>
+<code class="linenos">10 </code><code class="cm">* Update the specified resource in storage.</code>
+<code class="linenos">11 </code><code class="cm">*/</code>
+<code class="linenos">12 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">update</code><code class="p">(</code><code class="n">Request</code> <code class="err">$</code><code class="n">request</code><code class="p">,</code> <code class="n">Category</code> <code class="err">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">13 </code><code class="p">{</code>
+<code class="linenos">14 </code>    <code class="err">$</code><code class="kt">data</code> <code class="o">=</code> <code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="kr">all</code><code class="p">();</code>
+<code class="linenos">15 </code>
+<code class="linenos">16 </code>    <code class="err">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>    <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'categories.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s">'category'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">19 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>A remoção/delete também segue o mesmo pensamento, veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="cm">/**</code>
+<code class="linenos">2 </code><code class="cm">* Remove the specified resource from storage.</code>
+<code class="linenos">3 </code><code class="cm">*/</code>
+<code class="linenos">4 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">destroy</code><code class="p">(</code><code class="n">Category</code> <code class="err">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">5 </code><code class="p">{</code>
+<code class="linenos">6 </code>    <code class="err">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">delete</code><code class="p">();</code>
+<code class="linenos">7 </code>
+<code class="linenos">8 </code>    <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'categories.index'</code><code class="p">);</code>
+<code class="linenos">9 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que por conta do Route Model Binding o passo de <code>find</code> ou <code>findOrFail</code> são cortados pois o Laravel já injetará o model populado no método do controller que recebe a tipagem do model no parâmetro que espera o valor dinâmico vindo da rota. Caso o model não seja encontrado o Laravel já lança o 404 NOT FOUND.</p>
+
+<blockquote>
+  <p>Não esqueça dos parâmetros convertidos automaticamente para o model populado com base no id, resolvido dinâmicamente pelo Laravel.</p>
+</blockquote>
+
+<p>Ah, e não esqueça do atributo <code>$fillable</code> lá no model Category, para o mass assignment:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>protected $fillable = [
+<code class="linenos">2 </code>	'name', 
+<code class="linenos">3 </code>	'description', 
+<code class="linenos">4 </code>	'slug'
+<code class="linenos">5 </code>];
+</pre></div>
+
+</figure>
+
+
+<p>Veja o controller <code>CategoryController</code> na íntegra:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Admin</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">Category</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="n">CategoryController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">__construct</code><code class="p">(</code><code class="n">private</code> <code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">12 </code>    <code class="p">{</code>
+<code class="linenos">13 </code>        <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">category</code> <code class="o">=</code> <code class="o">$</code><code class="n">category</code><code class="p">;</code>
+<code class="linenos">14 </code>    <code class="p">}</code>
+<code class="linenos">15 </code>
+<code class="linenos">16 </code>    <code class="o">/**</code>
+<code class="linenos">17 </code>     <code class="o">*</code> <code class="n">Display</code> <code class="n">a</code> <code class="n">listing</code> <code class="n">of</code> <code class="n">the</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">18 </code>     <code class="o">*/</code>
+<code class="linenos">19 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">20 </code>    <code class="p">{</code>
+<code class="linenos">21 </code>        <code class="o">$</code><code class="n">categories</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">paginate</code><code class="p">(</code><code class="mi">15</code><code class="p">);</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'categories.index'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'categories'</code><code class="p">));</code>
+<code class="linenos">24 </code>    <code class="p">}</code>
+<code class="linenos">25 </code>
+<code class="linenos">26 </code>    <code class="o">/**</code>
+<code class="linenos">27 </code>     <code class="o">*</code> <code class="n">Show</code> <code class="n">the</code> <code class="n">form</code> <code class="k">for</code> <code class="n">creating</code> <code class="n">a</code> <code class="n">new</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">28 </code>     <code class="o">*/</code>
+<code class="linenos">29 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">create</code><code class="p">()</code>
+<code class="linenos">30 </code>    <code class="p">{</code>
+<code class="linenos">31 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'categories.create'</code><code class="p">);</code>
+<code class="linenos">32 </code>    <code class="p">}</code>
+<code class="linenos">33 </code>
+<code class="linenos">34 </code>    <code class="o">/**</code>
+<code class="linenos">35 </code>     <code class="o">*</code> <code class="n">Store</code> <code class="n">a</code> <code class="n">newly</code> <code class="n">created</code> <code class="n">resource</code> <code class="ow">in</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">36 </code>     <code class="o">*/</code>
+<code class="linenos">37 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">store</code><code class="p">(</code><code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos">38 </code>    <code class="p">{</code>
+<code class="linenos">39 </code>        <code class="o">$</code><code class="n">data</code> <code class="o">=</code> <code class="o">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">();</code>
+<code class="linenos">40 </code>
+<code class="linenos">41 </code>        <code class="o">$</code><code class="n">category</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">(</code><code class="o">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos">42 </code>
+<code class="linenos">43 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'categories.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s1">'category'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">44 </code>    <code class="p">}</code>
+<code class="linenos">45 </code>
+<code class="linenos">46 </code>    <code class="o">/**</code>
+<code class="linenos">47 </code>     <code class="o">*</code> <code class="n">Display</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">48 </code>     <code class="o">*/</code>
+<code class="linenos">49 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">show</code><code class="p">(</code><code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">50 </code>    <code class="p">{</code>
+<code class="linenos">51 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'categories.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s1">'category'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">52 </code>    <code class="p">}</code>
+<code class="linenos">53 </code>
+<code class="linenos">54 </code>    <code class="o">/**</code>
+<code class="linenos">55 </code>     <code class="o">*</code> <code class="n">Show</code> <code class="n">the</code> <code class="n">form</code> <code class="k">for</code> <code class="n">editing</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">56 </code>     <code class="o">*/</code>
+<code class="linenos">57 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">edit</code><code class="p">(</code><code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">58 </code>    <code class="p">{</code>
+<code class="linenos">59 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'categories.edit'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'category'</code><code class="p">));</code>
+<code class="linenos">60 </code>    <code class="p">}</code>
+<code class="linenos">61 </code>
+<code class="linenos">62 </code>    <code class="o">/**</code>
+<code class="linenos">63 </code>     <code class="o">*</code> <code class="n">Update</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code> <code class="ow">in</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">64 </code>     <code class="o">*/</code>
+<code class="linenos">65 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">update</code><code class="p">(</code><code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">,</code> <code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">66 </code>    <code class="p">{</code>
+<code class="linenos">67 </code>        <code class="o">$</code><code class="n">data</code> <code class="o">=</code> <code class="o">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">();</code>
+<code class="linenos">68 </code>
+<code class="linenos">69 </code>        <code class="o">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">(</code><code class="o">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos">70 </code>
+<code class="linenos">71 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'categories.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s1">'category'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">72 </code>    <code class="p">}</code>
+<code class="linenos">73 </code>
+<code class="linenos">74 </code>    <code class="o">/**</code>
+<code class="linenos">75 </code>     <code class="o">*</code> <code class="n">Remove</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code> <code class="n">from</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">76 </code>     <code class="o">*/</code>
+<code class="linenos">77 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">destroy</code><code class="p">(</code><code class="n">Category</code> <code class="o">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">78 </code>    <code class="p">{</code>
+<code class="linenos">79 </code>        <code class="o">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="n">delete</code><code class="p">();</code>
+<code class="linenos">80 </code>
+<code class="linenos">81 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'categories.index'</code><code class="p">);</code>
+<code class="linenos">82 </code>    <code class="p">}</code>
+<code class="linenos">83 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora, vamos as views.</p>
+
+<p>As views não têm novidades, mas antes, crie a pasta <code>categories</code>, dentro da pasta views, e dentro os arquivos:</p>
+
+<ul>
+  <li>index.blade.php;</li>
+  <li>create.blade.php;</li>
+  <li>edit.blade.php.</li>
+</ul>
+
+<p>Com os conteúdos:</p>
+
+<p><b>index.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="n">extends</code><code class="p">(</code><code class="err">'</code><code class="n">layouts</code><code class="p">.</code><code class="n">app</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="p">@</code><code class="n">section</code><code class="p">(</code><code class="err">'</code><code class="n">content</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-10 flex justify-between"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>        <code class="o">&lt;</code><code class="n">h2</code> <code class="k">class</code><code class="o">=</code><code class="s">"font-bold text-xl"</code><code class="o">&gt;</code><code class="n">Categorias</code><code class="o">&lt;/</code><code class="n">h2</code><code class="o">&gt;</code>
+<code class="linenos"> 6 </code>        <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{ route('categories.create') }}"</code>
+<code class="linenos"> 7 </code>            <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-white\</code>
+<code class="linenos"> 8 </code><code class="s"> font-thin"</code><code class="o">&gt;</code><code class="n">Criar</code> <code class="n">Categoria</code><code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-5"</code><code class="o">&gt;</code>
+<code class="linenos">11 </code>        <code class="o">&lt;</code><code class="n">table</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full"</code><code class="o">&gt;</code>
+<code class="linenos">12 </code>            <code class="o">&lt;</code><code class="n">thead</code><code class="o">&gt;</code>
+<code class="linenos">13 </code>                <code class="o">&lt;</code><code class="n">tr</code> <code class="k">class</code><code class="o">=</code><code class="s">"border-b border-gray-600"</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>                    <code class="o">&lt;</code><code class="n">th</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 text-xl text-left"</code><code class="o">&gt;</code><code class="err">#</code><code class="o">&lt;/</code><code class="n">th</code><code class="o">&gt;</code>
+<code class="linenos">15 </code>                    <code class="o">&lt;</code><code class="n">th</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 text-xl text-left"</code><code class="o">&gt;</code><code class="n">Categoria</code><code class="o">&lt;/</code><code class="n">th</code><code class="o">&gt;</code>
+<code class="linenos">16 </code>                    <code class="o">&lt;</code><code class="n">th</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 text-xl text-left"</code><code class="o">&gt;</code><code class="n">Criado</code> <code class="n">em</code><code class="o">&lt;/</code><code class="n">th</code><code class="o">&gt;</code>
+<code class="linenos">17 </code>                    <code class="o">&lt;</code><code class="n">th</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 text-xl text-left"</code><code class="o">&gt;</code><code class="n">Ações</code><code class="o">&lt;/</code><code class="n">th</code><code class="o">&gt;</code>
+<code class="linenos">18 </code>                <code class="o">&lt;/</code><code class="n">tr</code><code class="o">&gt;</code>
+<code class="linenos">19 </code>            <code class="o">&lt;/</code><code class="n">thead</code><code class="o">&gt;</code>
+<code class="linenos">20 </code>            <code class="o">&lt;</code><code class="n">tbody</code><code class="o">&gt;</code>
+<code class="linenos">21 </code>                <code class="p">@</code><code class="n">forelse</code><code class="p">(</code><code class="n">$categories</code> <code class="n">as</code> <code class="n">$category</code><code class="p">)</code>
+<code class="linenos">22 </code>                    <code class="o">&lt;</code><code class="n">tr</code><code class="o">&gt;</code>
+<code class="linenos">23 </code>                        <code class="o">&lt;</code><code class="n">td</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 text-normal text-left"</code><code class="o">&gt;</code><code class="p">{{</code> <code class="n">$category</code><code class="o">-&gt;</code><code class="kt">id</code>\
+<code class="linenos">24 </code> <code class="p">}}</code><code class="o">&lt;/</code><code class="n">td</code><code class="o">&gt;</code>
+<code class="linenos">25 </code>                        <code class="o">&lt;</code><code class="n">td</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 text-normal text-left"</code><code class="o">&gt;</code><code class="p">{{</code> <code class="n">$category</code><code class="o">-&gt;</code><code class="n">na</code>\
+<code class="linenos">26 </code><code class="n">me</code> <code class="p">}}</code><code class="o">&lt;/</code><code class="n">td</code><code class="o">&gt;</code>
+<code class="linenos">27 </code>                        <code class="o">&lt;</code><code class="n">td</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 text-normal text-left"</code><code class="o">&gt;</code><code class="p">{{</code> <code class="n">$category</code><code class="o">-&gt;</code><code class="n">cr</code>\
+<code class="linenos">28 </code><code class="n">eated_at</code><code class="o">-&gt;</code><code class="n">format</code><code class="p">(</code><code class="err">'</code><code class="n">d</code><code class="o">/</code><code class="n">m</code><code class="o">/</code><code class="n">Y</code> <code class="nl">H</code><code class="p">:</code><code class="n">i</code><code class="err">'</code><code class="p">)</code> <code class="p">}}</code><code class="o">&lt;/</code><code class="n">td</code><code class="o">&gt;</code>
+<code class="linenos">29 </code>                        <code class="o">&lt;</code><code class="n">td</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[15%] px-4 py-2 text-normal text-left"</code><code class="o">&gt;</code>
+<code class="linenos">30 </code>                            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"flex justify-around gap-x-2"</code><code class="o">&gt;</code>
+<code class="linenos">31 </code>                                <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{ route('categories.show', ['category' =&gt; \</code>
+<code class="linenos">32 </code><code class="s">$category-&gt;id]) }}"</code>
+<code class="linenos">33 </code>                                    <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-blue-700 border border-blue-\</code>
+<code class="linenos">34 </code><code class="s">900 rounded text-white font-thin"</code><code class="o">&gt;</code>
+<code class="linenos">35 </code>                                    <code class="n">Editar</code>
+<code class="linenos">36 </code>                                <code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos">37 </code>                                <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('categories.destroy', ['categ\</code>
+<code class="linenos">38 </code><code class="s">ory' =&gt; $category-&gt;id]) }}"</code>
+<code class="linenos">39 </code>                                    <code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos">40 </code>                                    <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">41 </code>                                    <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">DELETE</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">42 </code>                                    <code class="o">&lt;</code><code class="n">button</code> <code class="n">type</code><code class="o">=</code><code class="s">"submit"</code>
+<code class="linenos">43 </code>                                        <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-red-700 border border-re\</code>
+<code class="linenos">44 </code><code class="s">d-900 rounded text-white font-thin"</code><code class="o">&gt;</code><code class="n">Remover</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">45 </code>                                <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">46 </code>                            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">47 </code>                        <code class="o">&lt;/</code><code class="n">td</code><code class="o">&gt;</code>
+<code class="linenos">48 </code>                    <code class="o">&lt;/</code><code class="n">tr</code><code class="o">&gt;</code>
+<code class="linenos">49 </code>                <code class="p">@</code><code class="n">empty</code>
+<code class="linenos">50 </code>                    <code class="o">&lt;</code><code class="n">tr</code><code class="o">&gt;</code>
+<code class="linenos">51 </code>                        <code class="o">&lt;</code><code class="n">td</code> <code class="n">colspan</code><code class="o">=</code><code class="s">"4"</code><code class="o">&gt;</code><code class="n">Nada</code> <code class="n">encontrado</code><code class="o">!&lt;/</code><code class="n">td</code><code class="o">&gt;</code>
+<code class="linenos">52 </code>                    <code class="o">&lt;/</code><code class="n">tr</code><code class="o">&gt;</code>
+<code class="linenos">53 </code>                <code class="p">@</code><code class="n">endforelse</code>
+<code class="linenos">54 </code>            <code class="o">&lt;/</code><code class="n">tbody</code><code class="o">&gt;</code>
+<code class="linenos">55 </code>        <code class="o">&lt;/</code><code class="n">table</code><code class="o">&gt;</code>
+<code class="linenos">56 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">57 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-10"</code><code class="o">&gt;</code>
+<code class="linenos">58 </code>        <code class="p">{{</code> <code class="n">$categories</code><code class="o">-&gt;</code><code class="n">links</code><code class="p">()</code> <code class="p">}}</code>
+<code class="linenos">59 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">60 </code><code class="p">@</code><code class="n">endsection</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>create.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="n">extends</code><code class="p">(</code><code class="err">'</code><code class="n">layouts</code><code class="p">.</code><code class="n">app</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="p">@</code><code class="n">section</code><code class="p">(</code><code class="err">'</code><code class="n">content</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('categories.store') }}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2"</code><code class="o">&gt;</code><code class="n">Nome</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"name"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-g\</code>
+<code class="linenos">10 </code><code class="s">ray-900"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('name') }}"</code><code class="o">&gt;</code>
+<code class="linenos">11 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>            <code class="o">&lt;</code><code class="n">label</code><code class="o">&gt;</code><code class="n">Descrição</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">15 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"description"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border b\</code>
+<code class="linenos">16 </code><code class="s">order-gray-900"</code>
+<code class="linenos">17 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('description') }}"</code><code class="o">&gt;</code>
+<code class="linenos">18 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">21 </code>            <code class="o">&lt;</code><code class="n">label</code><code class="o">&gt;</code><code class="n">Slug</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"slug"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-g\</code>
+<code class="linenos">23 </code><code class="s">ray-900"</code>
+<code class="linenos">24 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('slug') }}"</code><code class="o">&gt;</code>
+<code class="linenos">25 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">26 </code>
+<code class="linenos">27 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-w\</code>
+<code class="linenos">28 </code><code class="s">hite font-thin"</code><code class="o">&gt;</code><code class="n">Criar</code> <code class="n">Categoria</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">29 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">30 </code><code class="p">@</code><code class="n">endsection</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>edit.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="n">extends</code><code class="p">(</code><code class="err">'</code><code class="n">layouts</code><code class="p">.</code><code class="n">app</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="p">@</code><code class="n">section</code><code class="p">(</code><code class="err">'</code><code class="n">content</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('categories.update', ['category' =&gt; $category-&gt;id]) }}"</code> <code class="n">m</code>\
+<code class="linenos"> 5 </code><code class="n">ethod</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos"> 6 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos"> 7 </code>        <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">PUT</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 8 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2"</code><code class="o">&gt;</code><code class="n">Nome</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"name"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-g\</code>
+<code class="linenos">11 </code><code class="s">ray-900"</code>
+<code class="linenos">12 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $category-&gt;name }}"</code><code class="o">&gt;</code>
+<code class="linenos">13 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">16 </code>            <code class="o">&lt;</code><code class="n">label</code><code class="o">&gt;</code><code class="n">Descrição</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">17 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"description"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border b\</code>
+<code class="linenos">18 </code><code class="s">order-gray-900"</code>
+<code class="linenos">19 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $category-&gt;description }}"</code><code class="o">&gt;</code>
+<code class="linenos">20 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">21 </code>
+<code class="linenos">22 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">23 </code>            <code class="o">&lt;</code><code class="n">label</code><code class="o">&gt;</code><code class="n">Slug</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">24 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"slug"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-g\</code>
+<code class="linenos">25 </code><code class="s">ray-900"</code>
+<code class="linenos">26 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $category-&gt;slug }}"</code><code class="o">&gt;</code>
+<code class="linenos">27 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">28 </code>
+<code class="linenos">29 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-w\</code>
+<code class="linenos">30 </code><code class="s">hite font-thin"</code><code class="o">&gt;</code><code class="n">Atualizar</code>
+<code class="linenos">31 </code>            <code class="n">Categoria</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">32 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">33 </code>
+<code class="linenos">34 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('categories.destroy', ['category' =&gt; $category-&gt;id]) }}"</code> \
+<code class="linenos">35 </code><code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos">36 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">37 </code>        <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">DELETE</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">38 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="n">type</code><code class="o">=</code><code class="s">"submit"</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-red-700 border border-red-900 roun\</code>
+<code class="linenos">39 </code><code class="s">ded text-white font-thin mt-8"</code><code class="o">&gt;</code><code class="n">Remover</code>
+<code class="linenos">40 </code>            <code class="n">Categoria</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">41 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">42 </code><code class="p">@</code><code class="n">endsection</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ah e não esqueça de linkar no menu do <code>layout.blade.php</code> o menu de categorias, veja o trecho adicionado logo após o link de produtos:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'categories.index'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code>
+<code class="linenos">3 </code>        <code class="na">class=</code><code class="s">"text-white px-6 py-4 hover:bg-purple-800 transition ease-in-out durat\</code>
+<code class="linenos">4 </code><code class="s">ion-300"</code><code class="nt">&gt;</code>Categorias<code class="nt">&lt;/a&gt;</code>
+<code class="linenos">5 </code><code class="nt">&lt;/li&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Na tag do elemento <code>ul</code> destes menus coloque mais uma classe chamada de flex para alinharmos os menus horizontalmente. Veja o ul completo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code> <code class="nt">&lt;ul</code> <code class="na">class=</code><code class="s">"flex"</code><code class="nt">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos"> 3 </code>        <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'products.index'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code>
+<code class="linenos"> 4 </code>            <code class="na">class=</code><code class="s">"text-white px-6 py-4 hover:bg-purple-800 transition ease-in-out d\</code>
+<code class="linenos"> 5 </code><code class="s">uration-300"</code><code class="nt">&gt;</code>Produtos<code class="nt">&lt;/a&gt;</code>
+<code class="linenos"> 6 </code>    <code class="nt">&lt;/li&gt;</code>
+<code class="linenos"> 7 </code>    <code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos"> 8 </code>        <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'categories.index'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code>
+<code class="linenos"> 9 </code>            <code class="na">class=</code><code class="s">"text-white px-6 py-4 hover:bg-purple-800 transition ease-in-out d\</code>
+<code class="linenos">10 </code><code class="s">uration-300"</code><code class="nt">&gt;</code>Categorias<code class="nt">&lt;/a&gt;</code>
+<code class="linenos">11 </code>    <code class="nt">&lt;/li&gt;</code>
+<code class="linenos">12 </code><code class="nt">&lt;/ul&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Outro ponto que não podemos esquecer é a definição de rota para nossa área de categorias, no arquivo de rotas <b>web.php</b> adicione o trecho abaixo logo após o trecho das rotas de produto:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">resource</code><code class="o">(</code><code class="s1">'categories'</code><code class="o">,</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Http</code><code class="err">\</code><code class="nt">Controllers</code><code class="err">\</code><code class="nt">Admin</code><code class="err">\</code><code class="nt">CategoryController</code><code class="p">::</code><code class="nd">class</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Até o momento nossas rotas estão assim:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">use</code> <code class="nx">Illuminate\Support\Facades\Route</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="nx">Route</code><code class="o">::</code><code class="na">get</code><code class="p">(</code><code class="s1">'/'</code><code class="p">,</code> <code class="k">function</code> <code class="p">()</code> <code class="p">{</code>
+<code class="linenos"> 6 </code>    <code class="k">return</code> <code class="nx">view</code><code class="p">(</code><code class="s1">'welcome'</code><code class="p">);</code>
+<code class="linenos"> 7 </code><code class="p">});</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="nx">Route</code><code class="o">::</code><code class="na">prefix</code><code class="p">(</code><code class="s1">'admin'</code><code class="p">)</code><code class="o">-&gt;</code><code class="na">group</code><code class="p">(</code><code class="k">function</code> <code class="p">()</code> <code class="p">{</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="nx">Route</code><code class="o">::</code><code class="na">resource</code><code class="p">(</code><code class="s1">'products'</code><code class="p">,</code> <code class="nx">\App\Http\Controllers\Admin\ProductController</code><code class="o">::</code><code class="na">class\</code>
+<code class="linenos">12 </code><code class="p">);</code>
+<code class="linenos">13 </code>    <code class="nx">Route</code><code class="o">::</code><code class="na">resource</code><code class="p">(</code><code class="s1">'categories'</code><code class="p">,</code> <code class="nx">\App\Http\Controllers\Admin\CategoryController</code><code class="o">::</code><code class="na">cl\</code>
+<code class="linenos">14 </code><code class="nx">ass</code><code class="p">);</code>
+<code class="linenos">15 </code><code class="p">});</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora que nosso CRUD de categorias está pronto, faça alguns testes e crie algumas categorias para termos insumo no momento da inclusão das categorias para um produto via form.</p>
+
+<h2 id="leanpub-auto-alteraes-em-productcontroller" class="section">Alterações em ProductController</h2>
+
+<p>Abaixo, deixo nosso controller <code>ProductController</code> alterado com os pensamentos feitos no controller de categorias. </p>
+
+<p>Como não criamos ele diretamente como recursos pelo terminal, ele vai está sem alguns comentários como vimos no <code>CategoryController</code> mas isso são detalhes.</p>
+
+<p>Veja ele na íntegra:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Admin</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">Product</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="n">ProductController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">__construct</code><code class="p">(</code><code class="n">private</code> <code class="n">Product</code> <code class="o">$</code><code class="n">product</code><code class="p">)</code> <code class="p">{}</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">14 </code>    <code class="p">{</code>
+<code class="linenos">15 </code>        <code class="o">$</code><code class="n">products</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">paginate</code><code class="p">(</code><code class="mi">15</code><code class="p">);</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'products.index'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'products'</code><code class="p">));</code>
+<code class="linenos">18 </code>    <code class="p">}</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">create</code><code class="p">()</code>
+<code class="linenos">21 </code>    <code class="p">{</code>
+<code class="linenos">22 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'products.create'</code><code class="p">);</code>
+<code class="linenos">23 </code>    <code class="p">}</code>
+<code class="linenos">24 </code>
+<code class="linenos">25 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">store</code><code class="p">(</code><code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos">26 </code>    <code class="p">{</code>
+<code class="linenos">27 </code>        <code class="o">$</code><code class="n">data</code> <code class="o">=</code> <code class="o">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">();</code>
+<code class="linenos">28 </code>
+<code class="linenos">29 </code>        <code class="o">$</code><code class="n">price</code> <code class="o">=</code> <code class="p">(</code><code class="nb nb-Type">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="s1">'.'</code><code class="p">,</code> <code class="s1">','</code><code class="p">],</code> <code class="p">[</code><code class="s1">''</code><code class="p">,</code> <code class="s1">'.'</code><code class="p">],</code> <code class="o">$</code><code class="n">data</code><code class="p">[</code><code class="s1">'price'</code><code class="p">]);</code>
+<code class="linenos">30 </code>
+<code class="linenos">31 </code>        <code class="o">$</code><code class="n">data</code><code class="p">[</code><code class="s1">'in_stock'</code><code class="p">]</code>    <code class="o">=</code> <code class="mi">48</code><code class="p">;</code> <code class="o">//</code><code class="n">está</code> <code class="n">fixo</code> <code class="n">mas</code> <code class="n">vamos</code> <code class="n">adiciona</code><code class="o">-</code><code class="n">lo</code> <code class="n">no</code> <code class="n">formulário</code> <code class="n">a</code>\
+<code class="linenos">32 </code><code class="n">inda</code>
+<code class="linenos">33 </code>        <code class="o">$</code><code class="n">data</code><code class="p">[</code><code class="s1">'price'</code><code class="p">]</code>       <code class="o">=</code> <code class="o">$</code><code class="n">price</code> <code class="o">*</code> <code class="mi">100</code><code class="p">;</code>
+<code class="linenos">34 </code>        <code class="o">$</code><code class="n">data</code><code class="p">[</code><code class="s1">'is_active'</code><code class="p">]</code>      <code class="o">=</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">35 </code>
+<code class="linenos">36 </code>        <code class="o">$</code><code class="n">product</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">(</code><code class="o">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos">37 </code>
+<code class="linenos">38 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'products.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">39 </code>    <code class="p">}</code>
+<code class="linenos">40 </code>
+<code class="linenos">41 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">show</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">42 </code>    <code class="p">{</code>
+<code class="linenos">43 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'products.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="p">]);</code>
+<code class="linenos">44 </code>    <code class="p">}</code>
+<code class="linenos">45 </code>
+<code class="linenos">46 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">edit</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">47 </code>    <code class="p">{</code>
+<code class="linenos">48 </code>        <code class="o">$</code><code class="n">product</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">findOrFail</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">);</code>
+<code class="linenos">49 </code>
+<code class="linenos">50 </code>        <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code> <code class="o">=</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code> <code class="o">/</code> <code class="mi">100</code><code class="p">;</code>
+<code class="linenos">51 </code>
+<code class="linenos">52 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'products.edit'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'product'</code><code class="p">));</code>
+<code class="linenos">53 </code>    <code class="p">}</code>
+<code class="linenos">54 </code>
+<code class="linenos">55 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">update</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">,</code> <code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos">56 </code>    <code class="p">{</code>
+<code class="linenos">57 </code>        <code class="o">//</code><code class="n">Atualizando</code> <code class="n">com</code> <code class="n">mass</code> <code class="n">assignment</code>
+<code class="linenos">58 </code>        <code class="o">$</code><code class="n">data</code> <code class="o">=</code> <code class="o">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">();</code>
+<code class="linenos">59 </code>        <code class="o">$</code><code class="n">price</code> <code class="o">=</code> <code class="p">(</code><code class="nb nb-Type">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="s1">'.'</code><code class="p">,</code> <code class="s1">','</code><code class="p">],</code> <code class="p">[</code><code class="s1">''</code><code class="p">,</code> <code class="s1">'.'</code><code class="p">],</code> <code class="o">$</code><code class="n">data</code><code class="p">[</code><code class="s1">'price'</code><code class="p">]);</code>
+<code class="linenos">60 </code>        <code class="o">$</code><code class="n">data</code><code class="p">[</code><code class="s1">'price'</code><code class="p">]</code> <code class="o">=</code> <code class="o">$</code><code class="n">price</code> <code class="o">*</code> <code class="mi">100</code><code class="p">;</code>
+<code class="linenos">61 </code>
+<code class="linenos">62 </code>        <code class="o">$</code><code class="n">product</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">findOrFail</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">);</code>
+<code class="linenos">63 </code>        <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">(</code><code class="o">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos">64 </code>
+<code class="linenos">65 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'products.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">66 </code>    <code class="p">}</code>
+<code class="linenos">67 </code>
+<code class="linenos">68 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">destroy</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">69 </code>    <code class="p">{</code>
+<code class="linenos">70 </code>        <code class="o">$</code><code class="n">product</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">findOrFail</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">);</code>
+<code class="linenos">71 </code>        <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">delete</code><code class="p">();</code>
+<code class="linenos">72 </code>
+<code class="linenos">73 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'products.index'</code><code class="p">);</code>
+<code class="linenos">74 </code>    <code class="p">}</code>
+<code class="linenos">75 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Não fiz a adição do Route Model Biding aqui no ProductController, caso queira praticar pode se basear no CategoryController para tal.</p>
+
+<p>Aplicada as melhorias no controller <code>ProductController</code>, vamos para à alterações necessárias para inserção da relação muitos para muitos entre Produtos e Categorias.</p>
+
+<h2 id="leanpub-auto-inserindo-muitos-para-muitos-product-x-category" class="section">Inserindo Muitos para Muitos (Product x Category)</h2>
+
+<p>Para inserção de muitos para muitos, nós temos 3 métodos principais, o método <code>attach</code>, o <code>detach</code> e o <code>sync</code> que particularmente gosto de utilizar. Utilizarei aqui o <code>sync</code> mas darei uma rápida amostra do que os 2 outros fazem.</p>
+
+<p>O método <code>attach</code> recebe um array com os ids a serem incluídos na referência, se estivermos salvando do ponto de vista de Product os ids serão de categorias e vice-versa. </p>
+
+<p>Veja o exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">attach</code><code class="p">([</code><code class="mi">1</code><code class="p">,</code><code class="mi">2</code><code class="p">]);</code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Com o attach acima estou adicionando para um produto duas categorias, as de id 1 e 2 respectivamente. Se em uma tela de edição eu quiser remover a categoria 1 deste produto, eu posso utilizar o detach, como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">detach</code><code class="p">([</code><code class="mi">1</code><code class="p">]);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora como o <code>sync</code> funciona, ele é bem simples. Basicamente ele irá sincronizar as referências da ligação, por exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">sync</code><code class="p">([</code><code class="mi">1</code><code class="p">,</code><code class="mi">2</code><code class="p">]);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima o <code>sync</code> irá inserir as duas referências caso elas não existam na ligação, dentro da tabela intermediária. Uma vez salva, se eu utilizar o <code>sync</code> novamente da maneira abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">sync</code><code class="p">([</code><code class="mi">1</code><code class="p">]);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ele irá remover os ids que não estiverem no array informado a ele, neste caso, a categoria de id 2 será removida da ligação, então, no sync o que vale são os ids informados a ele.</p>
+
+<p>Ainda é possível utilizar o método toggle, que remove os dados ligados que estiverem na ligação e adiciona os que não estiverem. Isso no modelo de liga-desliga de fato. No sync o que prevalece sempre é o que está no array passado ao sync.</p>
+
+<p>Exemplo da chamada do toggle:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">toggle</code><code class="p">([</code><code class="mi">1</code><code class="p">,</code><code class="mi">2</code><code class="p">,</code><code class="mi">3</code><code class="p">]);</code>
+</pre></div>
+
+</figure>
+
+
+<h2 id="leanpub-auto-alterando-rea-de-produtos-para-insero-nn" class="section">Alterando área de Produtos para Inserção N:N</h2>
+
+<p>Vamos adicionar a possibilidade de adição de categorias em nossa criação e edição de produtos. O primeiro passo é mandarmos para as views de criação e edição nossas categorias.</p>
+
+<p>Veja como ficou os métodos <code>create</code> e <code>edit</code> lá no <code>ProductController</code>:</p>
+
+<p><b>create</b></p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">create</code><code class="p">(</code><code class="n">Category</code> <code class="err">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">$</code><code class="n">categories</code> <code class="o">=</code> <code class="err">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="kr">all</code><code class="p">([</code><code class="s">'id'</code><code class="p">,</code> <code class="s">'name'</code><code class="p">]);</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code>    <code class="kr">return</code> <code class="n">view</code><code class="p">(</code><code class="s">'products.create'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s">'categories'</code><code class="p">));</code>
+<code class="linenos">6 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>edit</b></p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">edit</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="p">,</code> <code class="n">Category</code> <code class="err">$</code><code class="n">category</code><code class="p">)</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">$</code><code class="n">product</code> <code class="o">=</code> <code class="err">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">findOrFail</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="p">);</code>
+<code class="linenos">4 </code>    <code class="err">$</code><code class="n">categories</code> <code class="o">=</code> <code class="err">$</code><code class="n">category</code><code class="o">-&gt;</code><code class="kr">all</code><code class="p">([</code><code class="s">'id'</code><code class="p">,</code> <code class="s">'name'</code><code class="p">]);</code>
+<code class="linenos">5 </code>
+<code class="linenos">6 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code> <code class="o">=</code> <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code> <code class="o">/</code> <code class="mi">100</code><code class="p">;</code>
+<code class="linenos">7 </code>
+<code class="linenos">8 </code>    <code class="kr">return</code> <code class="n">view</code><code class="p">(</code><code class="s">'products.edit'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s">'product'</code><code class="p">,</code> <code class="s">'categories'</code><code class="p">));</code>
+<code class="linenos">9 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>Não esqueça de importar o model Category no ProductController</p>
+</blockquote>
+
+<p>Agora mandamos para cada view as categorias existentes em nossa base, neste caso passei um array para o método <code>all</code> que me retornará apenas o id e o nome de cada categoria, que é o que necessitamos pra este momento. A query final para esta busca de categorias seria algo como: <code>select id, name from categories</code>.</p>
+
+<p>Perceba também que injetei o model Category nos métodos <code>create</code>e <code>edit</code>, desta forma o Laravel me entregará uma instância de Category e posso trabalhar minhas queries como eu quiser, como fizemos com o método <code>all</code> por exemplo.</p>
+
+<p>Agora precisamos exibir essas categorias em nossos formulários de criação e edição do Produto. Adicione o trecho abaixo em ambos os formulários:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-4"</code><code class="o">&gt;</code><code class="n">Categorias</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-5 grid grid-cols-3"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>        <code class="p">@</code><code class="n">foreach</code> <code class="p">(</code><code class="n">$categories</code> <code class="n">as</code> <code class="n">$category</code><code class="p">)</code>
+<code class="linenos"> 6 </code>            <code class="o">&lt;</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 7 </code>                <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"checkbox"</code> <code class="n">name</code><code class="o">=</code><code class="s">"categories[]"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{ $category-&gt;id }\</code>
+<code class="linenos"> 8 </code><code class="s">}"</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code>                <code class="p">{{</code> <code class="n">$category</code><code class="o">-&gt;</code><code class="n">name</code> <code class="p">}}</code>
+<code class="linenos">10 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">11 </code>        <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">12 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">13 </code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Este trecho exibirá diversas checkboxes com as categorias e seus ids como valores para cada checkbox. </p>
+
+<p>Perceba um detalhe importante, o checkbox nos permite marcarmos quantos itens quisermos, neste caso como preciso mandar um array de ids(das categorias) para sincronizar, usei a notação no nome do campo com colchetes(<code>[]</code>) desta maneira: <code>categories[]</code>. Assim enviaremos na requisição um array com os ids selecionados no campo <code>categories</code>, vindo dos checkboxes.</p>
+
+<p>Uma vez feita esta alteração, vamos adicionar a possibilidade de save da relação, adicionando assim as categorias do produto. Para isto, basta adicionarmos logo após a linha de criação e atualização dentro dos seus métodos (<code>strore</code>, <code>update</code>), a chamada do sync como vemos abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">sync</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'categories'</code><code class="p">]);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Veja o método store e o update (<code>ProductController</code>) na íntegra, pós alteração:</p>
+
+<p><b>store</b></p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="kr">function</code> <code class="kr">store</code><code class="p">(</code><code class="n">Request</code> <code class="err">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">$</code><code class="kt">data</code> <code class="o">=</code> <code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="kr">all</code><code class="p">();</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="err">$</code><code class="n">price</code> <code class="o">=</code> <code class="p">(</code><code class="n">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="s">'.'</code><code class="p">,</code> <code class="s">','</code><code class="p">],</code> <code class="p">[</code><code class="s">''</code><code class="p">,</code> <code class="s">'.'</code><code class="p">],</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'price'</code><code class="p">]);</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'in_stock'</code><code class="p">]</code>    <code class="o">=</code> <code class="mi">48</code><code class="p">;</code> <code class="c1">//está fixo mas vamos adiciona-lo no formulário ainda</code>
+<code class="linenos"> 8 </code>    <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'price'</code><code class="p">]</code>       <code class="o">=</code> <code class="err">$</code><code class="n">price</code> <code class="o">*</code> <code class="mi">100</code><code class="p">;</code>
+<code class="linenos"> 9 </code>    <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'is_active'</code><code class="p">]</code>      <code class="o">=</code> <code class="kr">true</code><code class="p">;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="err">$</code><code class="n">product</code> <code class="o">=</code> <code class="err">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">sync</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'categories'</code><code class="p">]);</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>    <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'products.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s">'product'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">16 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>update</b></p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="k">function</code> <code class="n">update</code><code class="p">(</code><code class="n">$product</code><code class="p">,</code> <code class="n">Request</code> <code class="n">$request</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="c1">//Atualizando com mass assignment</code>
+<code class="linenos"> 4 </code>    <code class="n">$data</code> <code class="o">=</code> <code class="n">$request</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">();</code>
+<code class="linenos"> 5 </code>    <code class="n">$price</code> <code class="o">=</code> <code class="p">(</code><code class="n">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="sc">'.'</code><code class="p">,</code> <code class="sc">','</code><code class="p">],</code> <code class="p">['',</code> <code class="sc">'.'</code><code class="p">],</code> <code class="n">$data</code><code class="p">['</code><code class="n">price</code><code class="p">']);</code>
+<code class="linenos"> 6 </code>    <code class="n">$data</code><code class="p">['</code><code class="n">price</code><code class="p">']</code> <code class="o">=</code> <code class="n">$price</code> <code class="o">*</code> <code class="mh">100</code><code class="p">;</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code>    <code class="n">$product</code> <code class="o">=</code> <code class="n">$this</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">findOrFail</code><code class="p">(</code><code class="n">$product</code><code class="p">);</code>
+<code class="linenos"> 9 </code>    <code class="n">$product</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">(</code><code class="n">$data</code><code class="p">);</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="n">$product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">sync</code><code class="p">(</code><code class="n">$data</code><code class="p">['</code><code class="n">categories</code><code class="p">']);</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">('</code><code class="n">products</code><code class="p">.</code><code class="n">edit</code><code class="p">',</code> <code class="p">['</code><code class="n">product</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">$product</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">14 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Desta forma já adicionamos a possibilidade de inserção e edição das categorias para o produto. </p>
+
+<p>Agora precisamos selecionar as categorias do produto na edição, para sabermos quais as categorias deste produto quando entrarmos na tela de edição.</p>
+
+<p>Como temos uma relação de muitos para muitos, se acessarmos por exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="p">;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Teremos uma <code>Collection</code>, como vimos anteriormente, com as categorias existentes para o produto buscado. Essa Collection nos permite, dentre outras coisas, verificar se determinado Objeto existe dentro da coleção, por meio do método <code>contains</code>. </p>
+
+<p>O que precisamos é marcar com <code>checked</code> cada input que bater com a categoria existente na relação, dentro do loop de categorias teremos cada categoria em questão, o que precisamos fazer é passar para o método <code>contains</code> cada linha do loop, para que o Laravel verifique se aquela categoria  existe na relação do produto, que está aberto na tela de edição!</p>
+
+<p>Vamos a alteração para entedermos melhor. Na view de edição (<code>edit.blade.php</code>) de produto: o que está asssim, dentro do loop de categorias:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;div&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"checkbox"</code> <code class="na">name=</code><code class="s">"categories[]"</code> <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="err">$</code><code class="nv">category-</code><code class="o">&gt;</code><code class="nv">id</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos">3 </code><code class="cp">{{</code> <code class="err">$</code><code class="nv">category-</code><code class="o">&gt;</code><code class="nv">name</code> <code class="cp">}}</code>
+<code class="linenos">4 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ficará assim:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="nt">&lt;div&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"checkbox"</code> <code class="na">name=</code><code class="s">"categories[]"</code> <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="err">$</code><code class="nv">category-</code><code class="o">&gt;</code><code class="nv">id</code> <code class="cp">}}</code><code class="s">"</code> <code class="err">@checked(\</code>
+<code class="linenos">3 </code><code class="err">$product-</code><code class="nt">&gt;</code>categories-&gt;contains($category))&gt;
+<code class="linenos">4 </code>
+<code class="linenos">5 </code>    <code class="cp">{{</code> <code class="err">$</code><code class="nv">category-</code><code class="o">&gt;</code><code class="nv">name</code> <code class="cp">}}</code>
+<code class="linenos">6 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que no input checkbos usei uma diretiva do Laravel, a <code>@checked</code>, que me permite facilmente habilitar ou não o check para o inpit em questão e isso baseado no valor passado como parâmetro pro <code>@checked</code> que deve ser um teste booleano.</p>
+
+<p>Como estamos fazendo o laço nas categorias, em cada linha teremos o objeto Category populado com a categoria em questão. Com isso podemos verificar se na relação, do Produto editado, existe aquele objeto disponível na relação usando o método <code>contains</code>. </p>
+
+<p>Veja melhor a linha:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="w"> </code><code class="nv">@checked</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="o">-&gt;</code><code class="k">contains</code><code class="p">(</code><code class="err">$</code><code class="n">category</code><code class="p">))</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>Se a categoria existir na ligação com o Produto, o <code>contains</code> retornará verdadeiro, dando o check no nosso input. Selecione uma categoria e atualize seu produto, verifique que agora a(s) categoria(s) pertencentes ao produto estará ou estarão checkada(s).</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Alterando área de Produtos para Inserção N:N (captura de tela: cat check)" src="resources/.----images----cat-check.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<blockquote>
+  <p>Na tela de inserção só precisamos selecionar as categorias que desejarmos que elas já serão salvas pelo <code>sync</code> e isso já fizemos. Faça seus testes!</p>
+</blockquote>
+
+<p>Com isso chegamos ao ponto final proposto aqui para este capítulo.</p>
+
+<h2 id="leanpub-auto-concluses-7" class="section">Conclusões</h2>
+
+<p>O conteúdo abordado aqui foi bem denso e nos custou bastante alteração, entretanto, agora temos um projeto bem mais robusto e mais organizado do ponto de vista de execuções, relação e organização que ainda pode melhorar mais!</p>
+
+<p>No próximo capítulo vamos conhecer a parte que compete a autenticação e como podemos privar o acesso aos nossos CRUDs a apenas usuários autenticados.</p>
+
+<p>Até lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="blade-template-engine.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">7. Blade, Template Engine do Laravel</span>
+  </a>
+  <a href="autenticacao.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">9. Autenticação</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "laravel-12-livro-online",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "pages": "node scripts/build-pages.mjs",
+    "dev": "tailwindcss -i ./src/input.css -o ./css/app.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./css/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.16",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17"
+  }
+}

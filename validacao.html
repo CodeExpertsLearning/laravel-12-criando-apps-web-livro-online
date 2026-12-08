@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validação de Dados com Form Request no Laravel 12 | Livro Laravel 12</title>
+  <meta name="description" content="Valide dados no Laravel 12 com Form Requests: regras de validação, exibição de erros nas views Blade e mensagens personalizadas.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/validacao.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/autenticacao.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/upload-de-arquivos.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Validação de Dados com Form Request no Laravel 12 | Livro Laravel 12">
+  <meta property="og:description" content="Valide dados no Laravel 12 com Form Requests: regras de validação, exibição de erros nas views Blade e mensagens personalizadas.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/validacao.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Validação de Dados com Form Request no Laravel 12 | Livro Laravel 12">
+  <meta name="twitter:description" content="Valide dados no Laravel 12 com Form Requests: regras de validação, exibição de erros nas views Blade e mensagens personalizadas.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Validação de Dados com Form Request no Laravel 12","name":"Validação","description":"Valide dados no Laravel 12 com Form Requests: regras de validação, exibição de erros nas views Blade e mensagens personalizadas.","url":"https://laravel.codeexperts.com.br/validacao.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/validacao.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":10,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 10: Validação","item":"https://laravel.codeexperts.com.br/validacao.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-form-request-e-validaes'>Form Request e Validações</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-montando-regras-de-validao'>Montando Regras de Validação</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-usando-o-form-request'>Usando o Form Request</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-exibindo-validaes-nas-views-blade'>Exibindo validações nas Views Blade</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-exibindo-validaes-nos-formulrio'>Exibindo validações nos formulário</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-validao-em-categorias'>Validação em Categorias</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-mensagens-de-erro'>Mensagens de erro</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-9'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 10</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-validao" class="chapter !mt-2">Validação</h1>
+
+<p>Olá tudo bem, espero que sim! </p>
+
+<p>Estamos quase chegando na reta final da nossa jornada e neste capítulo iremos conhecer as validações dentro do Laravel. Lembrando que continuaremos abordando os conceitos como parte prática dentro do nosso projeto feito até aqui.</p>
+
+<p>Podemos usar validação de duas maneiras incialmente. Uma delas é usando <b>Form Requests</b> e a outra é usando o objeto <b>Validator</b> e criando nossas validações customizadas direto em nossos controllers.</p>
+
+<p>Para este capítulo e em nossa jornada vamos conhecer o uso de validações por meio do Form Request, pois ele nos ajuda a tirar esta lógica do nosso controller e isola em uma classe exclusiva para este fim. Então vamos entender como gerar este form request dentro do laravel e em nossa aplicação.</p>
+
+<p>Vamos lá!</p>
+
+<h2 id="leanpub-auto-form-request-e-validaes" class="section">Form Request e Validações</h2>
+
+<p>Primeiramente vamos gerar nosso primeiro form request e logo em seguida iremos comentar sobre o código desta classe. Em seu terminal execute o comando abaixo, na raiz do seu projeto:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:request ProductRequest
+</pre></div>
+
+</figure>
+
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Form Request e Validações (captura de tela: form request geracao)" src="resources/.----images----form-request-geracao.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Uma pasta será criada dentro da pasta <code>Http</code>, a pasta <code>Requests</code>, e lá estará nosso ProductRequest. Veja o conteúdo dele abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">ProductRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">false</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">26 </code>            <code class="o">//</code>
+<code class="linenos">27 </code>        <code class="p">];</code>
+<code class="linenos">28 </code>    <code class="p">}</code>
+<code class="linenos">29 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O Form Request trará de cara dois métodos iniciais, o <code>authorize</code> e o <code>rules</code>. Vamos entender para que servem:</p>
+
+<ul>
+  <li>
+<code>authorize</code>: Este método é serve para verificar se determinado acesso está autorizado na sua aplicação, retornando false a requisição é automaticamente bloqueada na rota em que você utilizar este Form Request e retornando true a requisição passará normalmente, caindo para as regras de validação em <code>rules</code>. No <code>authorize</code> você poderia verificar, por exemplo, se determinado usuário teria a permissão necessária para o acesso requisitado checando se este usuário, por exemplo, é dono do dado que está tentando criar/atualizar no momento;</li>
+  <li>
+<code>rules</code>: No método <b>rules</b> você define as regras para validação e assim que a requisição do formulário for enviada, o Laravel usa estas regras e valida os dados antes mesmo de chegarem em seu controller e no método correspondente.</li>
+</ul>
+
+<p>Podemos usar o Form Request para substituir o Request em nossos métodos que necessitam dele, isso trará a pitada extra de validação que será executada antes da requisição bater na execução do nosso método.</p>
+
+<p>Vamos entender como montar as regras de nossa validação.</p>
+
+<h2 id="leanpub-auto-montando-regras-de-validao" class="section">Montando Regras de Validação</h2>
+
+<p>A estrutura para as validações respeitam basicamente o nome dos campos dos inputs de seu formulário e o uso das validações disponiveis, para cada tipo de dado, disponibilizados pelo Laravel. O Laravel possui diversos validadores, como por exemplo, citando alguns e deixando referência para os outros:</p>
+
+<ul>
+  <li>required: para campos obrigatórios;</li>
+  <li>email: valida se um e-mail é válido;</li>
+  <li>unique: garante que aquele valor é único no seu banco de dados e já testa se existe algum registro com aquele valor passado;</li>
+  <li>array: valida se o valor é um array;</li>
+  <li>image: valida se o valor é uma imagem válida: jpeg, png, bmp, gif, svg, or webp.</li>
+  <li>confirm: faz o match entre dois campos para verificar se os valores digitados são iguais. Excelente para confirmação de senha.</li>
+</ul>
+
+<p>Existem diversos validadores e recomendo que você veja o que se enquadra melhor para a validação dentro da sua aplicação. Para visualizar as opções acesse: <a href="https://laravel.com/docs/12.x/validation#available-validation-rules" target="_blank" rel="noopener">https://laravel.com/docs/12.x/validation#available-validation-rules</a>.</p>
+
+<p>Dito isso, vamos montar nossas regras de validação para os campos do nosso formulário de criação e edição do Produto. Vamos lá.</p>
+
+<p>Primeiramente irei colocar alguns campos como obrigatórios para termos um primeiro contato com as validações, veja o trecho do método <code>rules</code> do <code>ProductRequest</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cm">/**</code>
+<code class="linenos"> 2 </code><code class="cm">* Get the validation rules that apply to the request.</code>
+<code class="linenos"> 3 </code><code class="cm">*</code>
+<code class="linenos"> 4 </code><code class="cm">* @return array&lt;string, \Illuminate\Contracts\Validation\ValidationRule|array&lt;mixed&gt;\</code>
+<code class="linenos"> 5 </code><code class="cm">|string&gt;</code>
+<code class="linenos"> 6 </code><code class="cm">*/</code><code class="w"></code>
+<code class="linenos"> 7 </code><code class="k">public</code><code class="w"> </code><code class="k">function</code><code class="w"> </code><code class="n">rules</code><code class="p">()</code><code class="err">:</code><code class="w"> </code><code class="k">array</code><code class="w"></code>
+<code class="linenos"> 8 </code><code class="err">{</code><code class="w"></code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code><code class="w">    </code><code class="k">return</code><code class="w"> </code><code class="o">[</code><code class="n"></code>
+<code class="linenos">11 </code><code class="n">        'name'           =&gt; 'required',</code>
+<code class="linenos">12 </code><code class="n">        'description'    =&gt; 'nullable',</code>
+<code class="linenos">13 </code><code class="n">        'body'           =&gt; 'required',</code>
+<code class="linenos">14 </code><code class="n">        'price'          =&gt; 'required',</code>
+<code class="linenos">15 </code><code class="n">        'in_stock'       =&gt; 'required',</code>
+<code class="linenos">16 </code><code class="n">        'is_active'      =&gt; 'required',</code>
+<code class="linenos">17 </code><code class="n">        'slug'           =&gt; 'required',</code>
+<code class="linenos">18 </code><code class="n">        'categories'     =&gt; 'required'</code>
+<code class="linenos">19 </code><code class="n">    </code><code class="o">]</code><code class="p">;</code><code class="w"></code>
+<code class="linenos">20 </code><code class="err">}</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima listei no array, de retorno do método <code>rules</code>, o nome dos nossos campos do formulário e defini para cada campo a validação para campos obrigatórios.</p>
+
+<p>Podemos ainda utilizar mais validadores para cada um dos campos, e isso é possivel quando usamos o pipe <code>|</code> e informamos outro validador para o campo escolhido. Se esse validador aceitar parâmetros nós informados por meio de um <code>:</code>, como por exemplo no validador abaixo.</p>
+
+<p>Posso colocar um tamanho minimo ou máximo para nossa descrição(<code>description</code>), veja o método alterado:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cm">/**</code>
+<code class="linenos"> 2 </code><code class="cm">* Get the validation rules that apply to the request.</code>
+<code class="linenos"> 3 </code><code class="cm">*</code>
+<code class="linenos"> 4 </code><code class="cm">* @return array&lt;string, \Illuminate\Contracts\Validation\ValidationRule|array&lt;mixed&gt;\</code>
+<code class="linenos"> 5 </code><code class="cm">|string&gt;</code>
+<code class="linenos"> 6 </code><code class="cm">*/</code><code class="w"></code>
+<code class="linenos"> 7 </code><code class="k">public</code><code class="w"> </code><code class="k">function</code><code class="w"> </code><code class="n">rules</code><code class="p">()</code><code class="err">:</code><code class="w"> </code><code class="k">array</code><code class="w"></code>
+<code class="linenos"> 8 </code><code class="err">{</code><code class="w"></code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code><code class="w">    </code><code class="k">return</code><code class="w"> </code><code class="o">[</code><code class="n"></code>
+<code class="linenos">11 </code><code class="n">        'name'           =&gt; 'required',</code>
+<code class="linenos">12 </code><code class="n">        'description'    =&gt; 'nullable|min:20',</code>
+<code class="linenos">13 </code><code class="n">        'body'           =&gt; 'required',</code>
+<code class="linenos">14 </code><code class="n">        'price'          =&gt; 'required',</code>
+<code class="linenos">15 </code><code class="n">        'in_stock'       =&gt; 'required',</code>
+<code class="linenos">16 </code><code class="n">        'is_active'      =&gt; 'required',</code>
+<code class="linenos">17 </code><code class="n">        'slug'           =&gt; 'required',</code>
+<code class="linenos">18 </code><code class="n">        'categories'     =&gt; 'required'</code>
+<code class="linenos">19 </code><code class="n">    </code><code class="o">]</code><code class="p">;</code><code class="w"></code>
+<code class="linenos">20 </code><code class="err">}</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima digo que nosso campo de descrição além de não ser obrigatório com o validador <code>nullable</code>, também deve ter um valor minimo a ser digitado e esse valor minimo, informado depois do <code>:</code> é 20 caracteres. O validador <code>nullable</code> ignora o campo se ele vier vazio mas ao termos valor e existindo outras regras de validação pro campo, essas regras serão aplicadas.</p>
+
+<p>Lembrando que no exemplo acima mostrei a organização dos validadores como string mas se você preferir pode utilizar em lista via array. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>...
+<code class="linenos">2 </code>'description' =&gt; ['nullable', 'min:20'],
+<code class="linenos">3 </code>...
+</pre></div>
+
+</figure>
+
+
+<p>Agora, como utilizar o Form Request e também exibir estas validação em nossas views? </p>
+
+<p>Antes de prosseguirmos vamos adicionar o input do status em nosso formulário e modificar o trecho do input de preço adicinoando o campo referente ao estoque. Altere seu <code>create.blade.php</code> do Produto com o input abaixo:</p>
+
+<p><b>input Status</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="nt">&lt;label</code> <code class="na">class=</code><code class="s">"w-full mb-4"</code><code class="nt">&gt;</code>Status<code class="nt">&lt;/label&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos"> 5 </code>        <code class="nt">&lt;select</code> <code class="na">name=</code><code class="s">"is_active"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray-900"</code><code class="nt">&gt;</code>
+<code class="linenos"> 6 </code>            <code class="nt">&lt;option</code> <code class="na">value=</code><code class="s">""</code><code class="nt">&gt;</code>Selecione o status do produto<code class="nt">&lt;/option&gt;</code>
+<code class="linenos"> 7 </code>            <code class="nt">&lt;option</code> <code class="na">value=</code><code class="s">"1"</code> <code class="err">@selected(old('is_active'))</code><code class="nt">&gt;</code>Ativo<code class="nt">&lt;/option&gt;</code>
+<code class="linenos"> 8 </code>            <code class="nt">&lt;option</code> <code class="na">value=</code><code class="s">"0"</code> <code class="err">@selected(!old('is_active'))</code><code class="nt">&gt;</code>Inativo<code class="nt">&lt;/option&gt;</code>
+<code class="linenos"> 9 </code>        <code class="nt">&lt;/select&gt;</code>
+<code class="linenos">10 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">11 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>O mesmo input status, para o <b>edit.blade.php</b> do produto: </p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="nt">&lt;label</code> <code class="na">class=</code><code class="s">"w-full mb-4"</code><code class="nt">&gt;</code>Status<code class="nt">&lt;/label&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos"> 5 </code>        <code class="nt">&lt;select</code> <code class="na">name=</code><code class="s">"is_active"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray-900"</code><code class="nt">&gt;</code>
+<code class="linenos"> 6 </code>            <code class="nt">&lt;option</code> <code class="na">value=</code><code class="s">""</code><code class="nt">&gt;</code>Selecione o status do produto<code class="nt">&lt;/option&gt;</code>
+<code class="linenos"> 7 </code>            <code class="nt">&lt;option</code> <code class="na">value=</code><code class="s">"1"</code> <code class="err">@selected($product-</code><code class="nt">&gt;</code>is_active)&gt;Ativo<code class="nt">&lt;/option&gt;</code>
+<code class="linenos"> 8 </code>            <code class="nt">&lt;option</code> <code class="na">value=</code><code class="s">"0"</code> <code class="err">@selected(!$product-</code><code class="nt">&gt;</code>is_active)&gt;Inativo<code class="nt">&lt;/option&gt;</code>
+<code class="linenos"> 9 </code>        <code class="nt">&lt;/select&gt;</code>
+<code class="linenos">10 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">11 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba aqui uma nova diretiva do blade, usei o <code>@selected</code> que assim como o <code>@checked</code> espera um valor booleano para ativar ou não ativar o atributo selected desta tag do elemento select. No criar eu verifico o valor do helper old, já no editar pegamos o valor direto do produto recebido do controller.</p>
+
+<p>PS.: Eu coloquei ele antes do trecho dos inputs das categorias.</p>
+
+<p>Abaixo segue o input preço + o estoque, neste caso remova a div do preço atual e coloque esta. Segue o da tela de criação e edição:</p>
+
+<p>Trecho no <b>create.blade.php</b></p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6 flex gap-x-4"</code><code class="nt">&gt;</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-[50%]"</code><code class="nt">&gt;</code>
+<code class="linenos"> 4 </code>        <code class="nt">&lt;label&gt;</code>Preço<code class="nt">&lt;/label&gt;</code>
+<code class="linenos"> 5 </code>    <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"price"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray-900"</code>
+<code class="linenos"> 6 </code>        <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">old</code><code class="o">(</code><code class="s1">'price'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos"> 7 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-[50%]"</code><code class="nt">&gt;</code>
+<code class="linenos">10 </code>        <code class="nt">&lt;label&gt;</code>Estoque<code class="nt">&lt;/label&gt;</code>
+<code class="linenos">11 </code>    <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"numer"</code> <code class="na">name=</code><code class="s">"in_stock"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray\</code>
+<code class="linenos">12 </code><code class="s">-900"</code>
+<code class="linenos">13 </code>        <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">old</code><code class="o">(</code><code class="s1">'in_stock'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos">14 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">15 </code>
+<code class="linenos">16 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Trecho no <b>edit.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6 flex gap-x-4"</code><code class="nt">&gt;</code>
+<code class="linenos"> 2 </code>    
+<code class="linenos"> 3 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-[50%]"</code><code class="nt">&gt;</code>
+<code class="linenos"> 4 </code>        <code class="nt">&lt;label&gt;</code>Preço<code class="nt">&lt;/label&gt;</code>
+<code class="linenos"> 5 </code>        <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"price"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray\</code>
+<code class="linenos"> 6 </code><code class="s">-900"</code>
+<code class="linenos"> 7 </code>            <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">number_format</code><code class="o">(</code><code class="err">$</code><code class="nv">product-</code><code class="o">&gt;</code><code class="nv">price</code><code class="o">,</code> <code class="m">2</code><code class="o">,</code> <code class="s1">','</code><code class="o">,</code> <code class="s1">'.'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos"> 8 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-[50%]"</code><code class="nt">&gt;</code>
+<code class="linenos">11 </code>        <code class="nt">&lt;label&gt;</code>Estoque<code class="nt">&lt;/label&gt;</code>
+<code class="linenos">12 </code>    <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"numer"</code> <code class="na">name=</code><code class="s">"in_stock"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray\</code>
+<code class="linenos">13 </code><code class="s">-900"</code>
+<code class="linenos">14 </code>        <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="err">$</code><code class="nv">product-</code><code class="o">&gt;</code><code class="nv">in_stock</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos">15 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Alterações feitas, remova do seu controller qualquer chave no método store e no método update referentes ao <code>is_active</code> e ao <code>in_stock</code>.</p>
+
+<p>Feito isso, vamos continuando.</p>
+
+<h2 id="leanpub-auto-usando-o-form-request" class="section">Usando o Form Request</h2>
+
+<p>É um processo bem simples, só precisamos trocar a referência nos métodos que usam o Request, trocando o <code>Request</code> pelo <code>ProductRequest</code> nos métodos <code>store</code>  e <code>update</code>, do <code>ProductController</code>. </p>
+
+<p>Que estão assim:</p>
+
+<p><b>store</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>...
+<code class="linenos">2 </code>public function store(Request $request)
+<code class="linenos">3 </code>{
+<code class="linenos">4 </code>...
+</pre></div>
+
+</figure>
+
+
+<p><b>update</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>...
+<code class="linenos">2 </code>public function update($product, Request $request)
+<code class="linenos">3 </code>{
+<code class="linenos">4 </code>...
+</pre></div>
+
+</figure>
+
+
+<p>Ficarão assim:</p>
+
+<p><b>store</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>...
+<code class="linenos">2 </code>
+<code class="linenos">3 </code>public function store(ProductRequest $request)
+<code class="linenos">4 </code>{
+<code class="linenos">5 </code>
+<code class="linenos">6 </code>...
+</pre></div>
+
+</figure>
+
+
+<p><b>update</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>...
+<code class="linenos">2 </code>public function update($post, ProductRequest $request)
+<code class="linenos">3 </code>{
+<code class="linenos">4 </code>...
+</pre></div>
+
+</figure>
+
+
+<p>Simples, simples assim. Não precisamos alterar mais nada nos controllers, isso se dá por que o Form Request extende do Request, por isso não precisamos alterar nada, e o acesso aos métodos para manipulação do dados vindos da requisição continuam disponíveis.</p>
+
+<p>Obs.: Como não vamos utilizar regras no método <code>authorize</code> do <code>ProductRequest</code> ao invés de retornar <code>false</code> retorne <code>true</code> e não esqueça de importar o <code>ProductRequest</code> no <code>ProductController</code>.</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>use  App\Http\Requests\ProductRequest;
+</pre></div>
+
+</figure>
+
+
+<p>Veja na íntegra como <code>ProductRequest</code> está:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">ProductRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>
+<code class="linenos">26 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">27 </code>            <code class="s1">'name'</code>           <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">28 </code>            <code class="s1">'description'</code>    <code class="o">=&gt;</code> <code class="s1">'nullable'</code><code class="p">,</code>
+<code class="linenos">29 </code>            <code class="s1">'body'</code>           <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">30 </code>            <code class="s1">'price'</code>          <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">31 </code>            <code class="s1">'in_stock'</code>       <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">32 </code>            <code class="s1">'is_active'</code>      <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">33 </code>            <code class="s1">'slug'</code>           <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">34 </code>            <code class="s1">'categories'</code>     <code class="o">=&gt;</code> <code class="s1">'required'</code>
+<code class="linenos">35 </code>        <code class="p">];</code>
+<code class="linenos">36 </code>    <code class="p">}</code>
+<code class="linenos">37 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora precisamos testar essas validações e exibir pro usuário as mensagens dos validadores de cada input em nosso formulário. Agora sim, vamos exibir as validações e suas mensagens em nossas views.</p>
+
+<blockquote>
+  <p>Um ponto importante e recomendo que faça essa alteração. Em seus controllers onde recebe os dados da requisição. Onde chamamos o <code>$request-&gt;all()</code> troque todos as referências por <code>$request-&gt;validated()</code>.</p>
+
+  <p>O método <code>validated</code> trará o array onde somente os dados que foram validados e passaram nessa validação estarão.</p>
+</blockquote>
+
+<h2 id="leanpub-auto-exibindo-validaes-nas-views-blade" class="section">Exibindo validações nas Views Blade</h2>
+
+<p>O Laravel disponibiliza uma variável que pode ser acessada em todas as views da aplicação, chamada de <code>$errors</code> . A variável <code>$errors</code> receberá as informações dos dados que não passaram na validação, durante o envio dos dados do formulário. No Laravel podemos interagir com estes erros diretamente através de uma diretiva exclusiva para isso.</p>
+
+<p>Por meio da diretiva <code>@error</code> podemos tratar estas exibições de forma bem simples, vamos entender como ela funciona.</p>
+
+<p>Aplicamos as validações com base nos nomes dos campos de nossos formulários, pois são esses os identificadores das informações enviadas em nossa requisição. Para recuperarmos erros específicos de cada campo podemos usar a diretiva <code>@error</code> como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">2 </code>	<code class="o">&lt;</code><code class="n">h1</code><code class="o">&gt;</code><code class="n">Existe</code> <code class="n">um</code> <code class="n">erro</code> <code class="n">de</code> <code class="n">validação</code> <code class="n">para</code> <code class="n">o</code> <code class="n">input</code> <code class="k">do</code> <code class="n">nome</code> <code class="k">do</code> <code class="n">produto</code><code class="o">&lt;/</code><code class="n">h1</code><code class="o">&gt;</code> 
+<code class="linenos">3 </code><code class="p">@</code><code class="n">enderror</code>
+</pre></div>
+
+</figure>
+
+
+<p>A diretiva retornará true caso exista um erro de validação para o campo informado. Desta forma, você pode exibir as mensagens de validação para este campo e esta mensagem está na variável <code>$message</code> criada pela diretiva e que contêm a mensagem real do erro aplicado pela validação.</p>
+
+<p>Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">2 </code>	<code class="o">&lt;</code><code class="n">h1</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">h1</code><code class="o">&gt;</code> 
+<code class="linenos">3 </code><code class="p">@</code><code class="n">enderror</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima, se existir erros de validação para o campo <code>name</code> a mensagem do erro real, lançada pelo Laravel, será exibida dentro do <code>h1</code>.</p>
+
+<p>Agora vamos entender como usar esta diretiva em nossos formulários.</p>
+
+<h2 id="leanpub-auto-exibindo-validaes-nos-formulrio" class="section">Exibindo validações nos formulário</h2>
+
+<p>Vou trazer uma pequena amostragem da aplicação da diretiva <code>@error</code> para um input específico, pois no todo é mais copia e cola e o que difere é o input name passado.</p>
+
+<p>Segue o input name com a diretiva aplicada:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code> <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('name') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Nome</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"name"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('name') b\</code>
+<code class="linenos"> 5 </code><code class="s">order-red-900 @else border-gray-900 @enderror"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('name') }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 8 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400 text-re\</code>
+<code class="linenos"> 9 </code><code class="s">d-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>    <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que utilizei a diretiva error e customizei com TailwindCSS o estilo da mensagem de erro para se adequar visualmente a algo que não passou na validação. Perceba o input e a label também, neles apliquei a diretiva <code>@error</code> para exibir a cor da borda do input para vermelho e o texto da label também em vermelhor, neste caso é mais um exemplo que você pode aplicar.</p>
+
+<p>Visualmente veja como fica:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Exibindo validações nos formulário (captura de tela: input validacao error)" src="resources/.----images----input-validacao-error.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Agora é só replicarmos este pensamento para cada um dos inputs. Veja o formulário de criação completo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">  1 </code><code class="p">@</code><code class="n">extends</code><code class="p">(</code><code class="err">'</code><code class="n">layouts</code><code class="p">.</code><code class="n">app</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">  2 </code>
+<code class="linenos">  3 </code><code class="p">@</code><code class="n">section</code><code class="p">(</code><code class="err">'</code><code class="n">content</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">  4 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('products.store') }}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos">  5 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">  6 </code>
+<code class="linenos">  7 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">  8 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('name') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Nome</code><code class="o">&lt;/</code><code class="n">la</code>\
+<code class="linenos">  9 </code><code class="n">bel</code><code class="o">&gt;</code>
+<code class="linenos"> 10 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"name"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos"> 11 </code><code class="s">name') border-red-900 @else border-gray-900 @enderror"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('name') }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 12 </code>
+<code class="linenos"> 13 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 14 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 15 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 16 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 17 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 18 </code>
+<code class="linenos"> 19 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 20 </code>            <code class="o">&lt;</code><code class="n">label</code>  <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('description') text-red-900 @enderror"</code><code class="o">&gt;</code>\
+<code class="linenos"> 21 </code><code class="n">Descrição</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 22 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"description"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border  \</code>
+<code class="linenos"> 23 </code><code class="s">@error('description') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos"> 24 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('description') }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 25 </code>
+<code class="linenos"> 26 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">description</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 27 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 28 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 29 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 30 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 31 </code>
+<code class="linenos"> 32 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 33 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('body') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Conteúdo</code>\
+<code class="linenos"> 34 </code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 35 </code>            <code class="o">&lt;</code><code class="n">textarea</code> <code class="n">name</code><code class="o">=</code><code class="s">"body"</code> <code class="kt">id</code><code class="o">=</code><code class="s">""</code> <code class="n">cols</code><code class="o">=</code><code class="s">"30"</code> <code class="n">rows</code><code class="o">=</code><code class="s">"10"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounde\</code>
+<code class="linenos"> 36 </code><code class="s">d border @error('body') border-red-900 @else border-gray-900 @enderror"</code><code class="o">&gt;</code><code class="p">{{</code> <code class="n">old</code><code class="p">(</code><code class="err">'</code><code class="n">body</code>\
+<code class="linenos"> 37 </code><code class="err">'</code><code class="p">)</code> <code class="p">}}</code><code class="o">&lt;/</code><code class="n">textarea</code><code class="o">&gt;</code>
+<code class="linenos"> 38 </code>
+<code class="linenos"> 39 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">body</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 40 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 41 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 42 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 43 </code>
+<code class="linenos"> 44 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 45 </code>
+<code class="linenos"> 46 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6 flex gap-x-4"</code><code class="o">&gt;</code>
+<code class="linenos"> 47 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[50%]"</code><code class="o">&gt;</code>
+<code class="linenos"> 48 </code>                <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('price') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Pre</code>\
+<code class="linenos"> 49 </code><code class="err">ç</code><code class="n">o</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 50 </code>                <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"price"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @er\</code>
+<code class="linenos"> 51 </code><code class="s">ror('price') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos"> 52 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('price') }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 53 </code>
+<code class="linenos"> 54 </code>                <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">price</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 55 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 56 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 57 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 58 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 59 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[50%]"</code><code class="o">&gt;</code>
+<code class="linenos"> 60 </code>                <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('in_stock') text-red-900 @enderror"</code><code class="o">&gt;</code>\
+<code class="linenos"> 61 </code><code class="n">Estoque</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 62 </code>                <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"numer"</code> <code class="n">name</code><code class="o">=</code><code class="s">"in_stock"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border\</code>
+<code class="linenos"> 63 </code><code class="s"> @error('in_stock') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos"> 64 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('in_stock') }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 65 </code>
+<code class="linenos"> 66 </code>                <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">in_stock</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 67 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red\</code>
+<code class="linenos"> 68 </code><code class="s">-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 69 </code>                <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 70 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 71 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 72 </code>
+<code class="linenos"> 73 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 74 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('slug') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Slug</code><code class="o">&lt;/</code><code class="n">la</code>\
+<code class="linenos"> 75 </code><code class="n">bel</code><code class="o">&gt;</code>
+<code class="linenos"> 76 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"slug"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos"> 77 </code><code class="s">slug') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos"> 78 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('slug') }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 79 </code>
+<code class="linenos"> 80 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">slug</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 81 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 82 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 83 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 84 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 85 </code>
+<code class="linenos"> 86 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 87 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-4 @error('is_active') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">St</code>\
+<code class="linenos"> 88 </code><code class="n">atus</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 89 </code>
+<code class="linenos"> 90 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 91 </code>                <code class="o">&lt;</code><code class="n">select</code> <code class="n">name</code><code class="o">=</code><code class="s">"is_active"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('is\</code>
+<code class="linenos"> 92 </code><code class="s">_active') border-red-900 @else border-gray-900 @enderror"</code><code class="o">&gt;</code>
+<code class="linenos"> 93 </code>                    <code class="o">&lt;</code><code class="n">option</code> <code class="n">value</code><code class="o">=</code><code class="s">""</code><code class="o">&gt;</code><code class="n">Selecione</code> <code class="n">o</code> <code class="n">status</code> <code class="k">do</code> <code class="n">produto</code><code class="o">&lt;/</code><code class="n">option</code><code class="o">&gt;</code>
+<code class="linenos"> 94 </code>                    <code class="o">&lt;</code><code class="n">option</code> <code class="n">value</code><code class="o">=</code><code class="s">"1"</code> <code class="p">@</code><code class="n">selected</code><code class="p">(</code><code class="n">old</code><code class="p">(</code><code class="err">'</code><code class="n">is_active</code><code class="err">'</code><code class="p">))</code><code class="o">&gt;</code><code class="n">Ativo</code><code class="o">&lt;/</code><code class="n">option</code><code class="o">&gt;</code>
+<code class="linenos"> 95 </code>                    <code class="o">&lt;</code><code class="n">option</code> <code class="n">value</code><code class="o">=</code><code class="s">"0"</code> <code class="p">@</code><code class="n">selected</code><code class="p">(</code><code class="o">!</code><code class="n">old</code><code class="p">(</code><code class="err">'</code><code class="n">is_active</code><code class="err">'</code><code class="p">))</code><code class="o">&gt;</code><code class="n">Inativo</code><code class="o">&lt;/</code><code class="n">option</code><code class="o">&gt;</code>
+<code class="linenos"> 96 </code>                <code class="o">&lt;/</code><code class="n">select</code><code class="o">&gt;</code>
+<code class="linenos"> 97 </code>
+<code class="linenos"> 98 </code>                <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">is_active</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 99 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red\</code>
+<code class="linenos">100 </code><code class="s">-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">101 </code>                <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">102 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">103 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">104 </code>
+<code class="linenos">105 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">106 </code>
+<code class="linenos">107 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">categories</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">108 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos">109 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">110 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">111 </code>
+<code class="linenos">112 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-4 @error('categories') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">C</code>\
+<code class="linenos">113 </code><code class="n">ategorias</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">114 </code>
+<code class="linenos">115 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-5 grid grid-cols-3"</code><code class="o">&gt;</code>
+<code class="linenos">116 </code>                <code class="p">@</code><code class="n">foreach</code> <code class="p">(</code><code class="n">$categories</code> <code class="n">as</code> <code class="n">$category</code><code class="p">)</code>
+<code class="linenos">117 </code>                    <code class="o">&lt;</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">118 </code>                        <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"checkbox"</code> <code class="n">name</code><code class="o">=</code><code class="s">"categories[]"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{ $catego\</code>
+<code class="linenos">119 </code><code class="s">ry-&gt;id }}"</code><code class="o">&gt;</code>
+<code class="linenos">120 </code>                        <code class="p">{{</code> <code class="n">$category</code><code class="o">-&gt;</code><code class="n">name</code> <code class="p">}}</code>
+<code class="linenos">121 </code>                    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">122 </code>                <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">123 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">124 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">125 </code>
+<code class="linenos">126 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-w\</code>
+<code class="linenos">127 </code><code class="s">hite font-thin"</code><code class="o">&gt;</code><code class="n">Criar</code> <code class="n">Produto</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">128 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">129 </code><code class="p">@</code><code class="n">endsection</code>
+</pre></div>
+
+</figure>
+
+
+<p>Veja o resultado dos inputs já com a validação e essa validação sendo aplicada e exibida:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Exibindo validações nos formulário (captura de tela: form com validacao)" src="resources/.----images----form-com-validacao.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>O de edição também seguirá o mesmo pensamento, veja o formulário de edição alterado abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">  1 </code><code class="p">@</code><code class="n">extends</code><code class="p">(</code><code class="err">'</code><code class="n">layouts</code><code class="p">.</code><code class="n">app</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">  2 </code>
+<code class="linenos">  3 </code><code class="p">@</code><code class="n">section</code><code class="p">(</code><code class="err">'</code><code class="n">content</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">  4 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('products.update', ['product' =&gt; $product-&gt;id]) }}"</code> <code class="n">metho</code>\
+<code class="linenos">  5 </code><code class="n">d</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos">  6 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">  7 </code>        <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">PUT</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">  8 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">  9 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2  @error('name') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Nome</code><code class="o">&lt;/</code><code class="n">l</code>\
+<code class="linenos"> 10 </code><code class="n">abel</code><code class="o">&gt;</code>
+<code class="linenos"> 11 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"name"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos"> 12 </code><code class="s">name') border-red-900 @else border-gray-900 @enderror"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{ $product-&gt;name }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 13 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 14 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 15 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 16 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 17 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 18 </code>
+<code class="linenos"> 19 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 20 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('description') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">D</code>\
+<code class="linenos"> 21 </code><code class="n">escrição</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 22 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"description"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @\</code>
+<code class="linenos"> 23 </code><code class="s">error('description') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos"> 24 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $product-&gt;description }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 25 </code>
+<code class="linenos"> 26 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">description</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 27 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 28 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 29 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 30 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 31 </code>
+<code class="linenos"> 32 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 33 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('body') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Conteúdo</code>\
+<code class="linenos"> 34 </code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 35 </code>            <code class="o">&lt;</code><code class="n">textarea</code> <code class="n">name</code><code class="o">=</code><code class="s">"body"</code> <code class="kt">id</code><code class="o">=</code><code class="s">""</code> <code class="n">cols</code><code class="o">=</code><code class="s">"30"</code> <code class="n">rows</code><code class="o">=</code><code class="s">"10"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounde\</code>
+<code class="linenos"> 36 </code><code class="s">d border @error('body') border-red-900 @else border-gray-900 @enderror"</code><code class="o">&gt;</code><code class="p">{{</code> <code class="n">$product</code><code class="o">-</code>\
+<code class="linenos"> 37 </code><code class="o">&gt;</code><code class="n">body</code> <code class="p">}}</code><code class="o">&lt;/</code><code class="n">textarea</code><code class="o">&gt;</code>
+<code class="linenos"> 38 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">body</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 39 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 40 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 41 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 42 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 43 </code>
+<code class="linenos"> 44 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 45 </code>
+<code class="linenos"> 46 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 47 </code>
+<code class="linenos"> 48 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6 flex gap-x-4"</code><code class="o">&gt;</code>
+<code class="linenos"> 49 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[50%]"</code><code class="o">&gt;</code>
+<code class="linenos"> 50 </code>                <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('price') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Pre</code>\
+<code class="linenos"> 51 </code><code class="err">ç</code><code class="n">o</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 52 </code>                <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"price"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @er\</code>
+<code class="linenos"> 53 </code><code class="s">ror('price') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos"> 54 </code>                    <code class="n">value</code><code class="o">=</code><code class="s">"{{ number_format($product-&gt;price, 2, ',', '.') }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 55 </code>                <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">price</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 56 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red\</code>
+<code class="linenos"> 57 </code><code class="s">-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 58 </code>                <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 59 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 60 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[50%]"</code><code class="o">&gt;</code>
+<code class="linenos"> 61 </code>                <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('in_stock') text-red-900 @enderror"</code><code class="o">&gt;</code>\
+<code class="linenos"> 62 </code><code class="n">Estoque</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 63 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"numer"</code> <code class="n">name</code><code class="o">=</code><code class="s">"in_stock"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @er\</code>
+<code class="linenos"> 64 </code><code class="s">ror('in_stock') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos"> 65 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $product-&gt;in_stock }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 66 </code>
+<code class="linenos"> 67 </code>                <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">in_stock</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 68 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red\</code>
+<code class="linenos"> 69 </code><code class="s">-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 70 </code>                <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 71 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 72 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 73 </code>
+<code class="linenos"> 74 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 75 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('slug') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Slug</code><code class="o">&lt;/</code><code class="n">la</code>\
+<code class="linenos"> 76 </code><code class="n">bel</code><code class="o">&gt;</code>
+<code class="linenos"> 77 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"slug"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos"> 78 </code><code class="s">slug') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos"> 79 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $product-&gt;slug }}"</code><code class="o">&gt;</code>
+<code class="linenos"> 80 </code>
+<code class="linenos"> 81 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">slug</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 82 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos"> 83 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 84 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos"> 85 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 86 </code>
+<code class="linenos"> 87 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 88 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-4 @error('is_active') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">St</code>\
+<code class="linenos"> 89 </code><code class="n">atus</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 90 </code>
+<code class="linenos"> 91 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 92 </code>                <code class="o">&lt;</code><code class="n">select</code> <code class="n">name</code><code class="o">=</code><code class="s">"is_active"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('is\</code>
+<code class="linenos"> 93 </code><code class="s">_active') border-red-900 @else border-gray-900 @enderror"</code><code class="o">&gt;</code>
+<code class="linenos"> 94 </code>                    <code class="o">&lt;</code><code class="n">option</code> <code class="n">value</code><code class="o">=</code><code class="s">""</code><code class="o">&gt;</code><code class="n">Selecione</code> <code class="n">o</code> <code class="n">status</code> <code class="k">do</code> <code class="n">produto</code><code class="o">&lt;/</code><code class="n">option</code><code class="o">&gt;</code>
+<code class="linenos"> 95 </code>                    <code class="o">&lt;</code><code class="n">option</code> <code class="n">value</code><code class="o">=</code><code class="s">"1"</code> <code class="p">@</code><code class="n">selected</code><code class="p">(</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">is_active</code><code class="p">)</code><code class="o">&gt;</code><code class="n">Ativo</code><code class="o">&lt;/</code><code class="n">option</code><code class="o">&gt;</code>
+<code class="linenos"> 96 </code>                    <code class="o">&lt;</code><code class="n">option</code> <code class="n">value</code><code class="o">=</code><code class="s">"0"</code> <code class="p">@</code><code class="n">selected</code><code class="p">(</code><code class="o">!</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">is_active</code><code class="p">)</code><code class="o">&gt;</code><code class="n">Inativo</code><code class="o">&lt;/</code><code class="n">optio</code>\
+<code class="linenos"> 97 </code><code class="n">n</code><code class="o">&gt;</code>
+<code class="linenos"> 98 </code>                <code class="o">&lt;/</code><code class="n">select</code><code class="o">&gt;</code>
+<code class="linenos"> 99 </code>
+<code class="linenos">100 </code>                <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">is_active</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">101 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red\</code>
+<code class="linenos">102 </code><code class="s">-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">103 </code>                <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">104 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">105 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">106 </code>
+<code class="linenos">107 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">108 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">categories</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">109 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos">110 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">111 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">112 </code>
+<code class="linenos">113 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-4 @error('categories') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">C</code>\
+<code class="linenos">114 </code><code class="n">ategorias</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">115 </code>
+<code class="linenos">116 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-5 grid grid-cols-3"</code><code class="o">&gt;</code>
+<code class="linenos">117 </code>                <code class="p">@</code><code class="n">foreach</code> <code class="p">(</code><code class="n">$categories</code> <code class="n">as</code> <code class="n">$category</code><code class="p">)</code>
+<code class="linenos">118 </code>                    <code class="o">&lt;</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">119 </code>                        <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"checkbox"</code> <code class="n">name</code><code class="o">=</code><code class="s">"categories[]"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{ $catego\</code>
+<code class="linenos">120 </code><code class="s">ry-&gt;id }}"</code> <code class="p">@</code><code class="n">checked</code><code class="p">(</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">categories</code><code class="o">-&gt;</code><code class="n">contains</code><code class="p">(</code><code class="n">$category</code><code class="p">))</code><code class="o">&gt;</code>
+<code class="linenos">121 </code>                        <code class="p">{{</code> <code class="n">$category</code><code class="o">-&gt;</code><code class="n">name</code> <code class="p">}}</code>
+<code class="linenos">122 </code>                    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">123 </code>                <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">124 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">125 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">126 </code>
+<code class="linenos">127 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-w\</code>
+<code class="linenos">128 </code><code class="s">hite font-thin"</code><code class="o">&gt;</code><code class="n">Atualizar</code>
+<code class="linenos">129 </code>            <code class="n">Produto</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">130 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">131 </code>
+<code class="linenos">132 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('products.destroy', ['product' =&gt; $product-&gt;id]) }}"</code> <code class="n">meth</code>\
+<code class="linenos">133 </code><code class="n">od</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos">134 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">135 </code>        <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">DELETE</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">136 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="n">type</code><code class="o">=</code><code class="s">"submit"</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-red-700 border border-red-900 roun\</code>
+<code class="linenos">137 </code><code class="s">ded text-white font-thin mt-8"</code><code class="o">&gt;</code><code class="n">Remover</code>
+<code class="linenos">138 </code>            <code class="n">Produto</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">139 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">140 </code><code class="p">@</code><code class="n">endsection</code>
+</pre></div>
+
+</figure>
+
+
+<h2 id="leanpub-auto-validao-em-categorias" class="section">Validação em Categorias</h2>
+
+<p>Como é repeteco vamos as intruções de alteração diretamente!</p>
+
+<p>Primeiramente vamos gerar nosso <code>CategoryRequest</code> para criarmos nossas regras de validação. Execute a geração em seu terminal com o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:request CategoryRequest
+</pre></div>
+
+</figure>
+
+
+<p>Veja abaixo o conteúdo do <code>CategoryRequest</code> completo e com as regras de validação:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">CategoryRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">26 </code>            <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">27 </code>            <code class="s1">'description'</code> <code class="o">=&gt;</code> <code class="s1">'nullable|min:20'</code><code class="p">,</code>
+<code class="linenos">28 </code>            <code class="s1">'slug'</code> <code class="o">=&gt;</code> <code class="s1">'required'</code>
+<code class="linenos">29 </code>        <code class="p">];</code>
+<code class="linenos">30 </code>    <code class="p">}</code>
+<code class="linenos">31 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Troque os requests do <code>store</code> e do <code>update</code> do <code>CategoryController</code> assim como fizemos no <code>ProductController</code>. E por fim veja os formulários alterados da área de categorias:</p>
+
+<p><b>create.blade.php</b></p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="n">extends</code><code class="p">(</code><code class="err">'</code><code class="n">layouts</code><code class="p">.</code><code class="n">app</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="p">@</code><code class="n">section</code><code class="p">(</code><code class="err">'</code><code class="n">content</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('categories.store') }}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2  @error('name') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Nome</code><code class="o">&lt;/</code><code class="n">l</code>\
+<code class="linenos"> 9 </code><code class="n">abel</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"name"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos">11 </code><code class="s">name') border-red-900 @else border-gray-900 @enderror"</code> <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('name') }}"</code><code class="o">&gt;</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">14 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos">15 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">16 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">17 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">20 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2  @error('description') text-red-900 @enderror"</code><code class="o">&gt;</code>\
+<code class="linenos">21 </code><code class="n">Descrição</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"description"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @\</code>
+<code class="linenos">23 </code><code class="s">error('description') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos">24 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('description') }}"</code><code class="o">&gt;</code>
+<code class="linenos">25 </code>
+<code class="linenos">26 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">description</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">27 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos">28 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">29 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">30 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">31 </code>
+<code class="linenos">32 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">33 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('slug') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Slug</code><code class="o">&lt;/</code><code class="n">la</code>\
+<code class="linenos">34 </code><code class="n">bel</code><code class="o">&gt;</code>
+<code class="linenos">35 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"slug"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos">36 </code><code class="s">slug') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos">37 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ old('slug') }}"</code><code class="o">&gt;</code>
+<code class="linenos">38 </code>
+<code class="linenos">39 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">slug</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">40 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos">41 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">42 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">43 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">44 </code>
+<code class="linenos">45 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-w\</code>
+<code class="linenos">46 </code><code class="s">hite font-thin"</code><code class="o">&gt;</code><code class="n">Criar</code> <code class="n">Categoria</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">47 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">48 </code><code class="p">@</code><code class="n">endsection</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>edit.blade.php</b></p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="n">extends</code><code class="p">(</code><code class="err">'</code><code class="n">layouts</code><code class="p">.</code><code class="n">app</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="p">@</code><code class="n">section</code><code class="p">(</code><code class="err">'</code><code class="n">content</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('categories.update', ['category' =&gt; $category-&gt;id]) }}"</code> <code class="n">m</code>\
+<code class="linenos"> 5 </code><code class="n">ethod</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos"> 6 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos"> 7 </code>        <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">PUT</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 8 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('name') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Nome</code><code class="o">&lt;/</code><code class="n">la</code>\
+<code class="linenos">10 </code><code class="n">bel</code><code class="o">&gt;</code>
+<code class="linenos">11 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"name"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos">12 </code><code class="s">name') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos">13 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $category-&gt;name }}"</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">16 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos">17 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">18 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">19 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">20 </code>
+<code class="linenos">21 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2  @error('description') text-red-900 @enderror"</code><code class="o">&gt;</code>\
+<code class="linenos">23 </code><code class="n">Descrição</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">24 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"description"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @\</code>
+<code class="linenos">25 </code><code class="s">error('description') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos">26 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $category-&gt;description }}"</code><code class="o">&gt;</code>
+<code class="linenos">27 </code>
+<code class="linenos">28 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">description</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">29 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos">30 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">31 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">32 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">33 </code>
+<code class="linenos">34 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">35 </code>            <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2  @error('slug') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Slug</code><code class="o">&lt;/</code><code class="n">l</code>\
+<code class="linenos">36 </code><code class="n">abel</code><code class="o">&gt;</code>
+<code class="linenos">37 </code>            <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"slug"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos">38 </code><code class="s">slug') border-red-900 @else border-gray-900 @enderror"</code>
+<code class="linenos">39 </code>                <code class="n">value</code><code class="o">=</code><code class="s">"{{ $category-&gt;slug }}"</code><code class="o">&gt;</code>
+<code class="linenos">40 </code>
+<code class="linenos">41 </code>            <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">slug</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">42 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400\</code>
+<code class="linenos">43 </code><code class="s"> text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">44 </code>            <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">45 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">46 </code>
+<code class="linenos">47 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-w\</code>
+<code class="linenos">48 </code><code class="s">hite font-thin"</code><code class="o">&gt;</code><code class="n">Atualizar</code>
+<code class="linenos">49 </code>            <code class="n">Categoria</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">50 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">51 </code>
+<code class="linenos">52 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('categories.destroy', ['category' =&gt; $category-&gt;id]) }}"</code> \
+<code class="linenos">53 </code><code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos">54 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">55 </code>        <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">DELETE</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">56 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="n">type</code><code class="o">=</code><code class="s">"submit"</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-red-700 border border-red-900 roun\</code>
+<code class="linenos">57 </code><code class="s">ded text-white font-thin mt-8"</code><code class="o">&gt;</code><code class="n">Remover</code>
+<code class="linenos">58 </code>            <code class="n">Categoria</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">59 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">60 </code><code class="p">@</code><code class="n">endsection</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora que aplicamos as validações ao nosso formulário e área de categorias vamos adicionar também as validações para nossa área de Login, nosso form de Login.</p>
+
+<p>Também vamos gerar um form request, veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:request Auth/LoginRequest
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que aqui informei uma pasta assim como fizemos pra nossos controllers do Admin, o Laravel irá criar dentro da pasta de requests a pasta <code>Auth</code> e nosso <code>LoginRequest</code> estará lá dentro.</p>
+
+<p>Veja o form login na íntegra:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code>\<code class="n">Auth</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">LoginRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">26 </code>            <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="p">[</code><code class="s1">'required'</code><code class="p">,</code> <code class="s1">'string'</code><code class="p">,</code> <code class="s1">'email'</code><code class="p">],</code>
+<code class="linenos">27 </code>            <code class="s1">'password'</code> <code class="o">=&gt;</code> <code class="p">[</code><code class="s1">'required'</code><code class="p">,</code> <code class="s1">'string'</code><code class="p">],</code>
+<code class="linenos">28 </code>        <code class="p">];</code>
+<code class="linenos">29 </code>    <code class="p">}</code>
+<code class="linenos">30 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Aqui é mais do mesmo, não esqueça de, no método <code>login</code> do <code>LoginController</code> adicionar o form request no lugar do request padrão. Adicione também a diretiva <code>@error</code> no seu formulário de login. Como já sabemos fazer, deixarei essa alteração a seu cargo em seu projeto.</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Validação em Categorias (captura de tela: login validado)" src="resources/.----images----login-validado.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Existe um pequeno detalhe, e já que estamos falando de validação, no processo de login que podemos modificar. Lembra que ao testarmos se o login está correto via método <code>attempt</code> do AuthManager, retornamos um 401 via abort helper?</p>
+
+<p>Substitua essa linha pelo trecho abaixo, em seu método <code>login</code> no <code>LoginController</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">throw</code> <code class="nt">ValidationException</code><code class="p">::</code><code class="nd">withMessages</code><code class="o">(</code><code class="cp">[</code>
+<code class="linenos">2 </code>    <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="s1">'Acesso Inválido...'</code><code class="p">,</code>
+<code class="linenos">3 </code><code class="cp">]</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ao invés de realizarmos um abort vamos lançar uma exception do tipo <code>ValidationException</code> onde informamos a chave <code>email</code> referente ao nosso input e indicamos o erro de <code>Acesso inválido</code> pro caso do erro nas credenciais.</p>
+
+<p>Essa mensagem cairá na parte de mensagens de validação e será exibida no trecho da diretiva <code>@error</code> pro nosso e-mail no formulário de login.</p>
+
+<p>Tente passar um email e senha errados e veja o que acontece. No caso veja a tela do formulário ao cair na validação de credenciais inválidas:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Validação em Categorias (captura de tela: login credenciais invalidas)" src="resources/.----images----login-credenciais-invalidas.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Veja o método login completo e mais recente:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="k">function</code> <code class="n">login</code><code class="p">(</code><code class="n">LoginRequest</code> <code class="n">$request</code><code class="p">)</code><code class="o">:</code> <code class="n">RedirectResponse</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="n">$credentials</code> <code class="o">=</code> <code class="n">$request</code><code class="o">-&gt;</code><code class="n">only</code><code class="p">('</code><code class="n">email</code><code class="p">',</code> <code class="p">'</code><code class="n">password</code><code class="p">');</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="k">if</code> <code class="p">(</code><code class="o">!</code><code class="n">Auth</code><code class="o">::</code><code class="n">attempt</code><code class="p">(</code><code class="n">$credentials</code><code class="p">,</code> <code class="p">(</code><code class="n">bool</code><code class="p">)</code> <code class="n">$request</code><code class="o">-&gt;</code><code class="n">rememberme</code><code class="p">))</code> <code class="p">{</code>
+<code class="linenos"> 6 </code>        <code class="n">throw</code> <code class="n">ValidationException</code><code class="o">::</code><code class="n">withMessages</code><code class="p">([</code>
+<code class="linenos"> 7 </code>            <code class="p">'</code><code class="n">email</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">'</code><code class="n">Acesso</code> <code class="n">Inválido</code><code class="p">...',</code>
+<code class="linenos"> 8 </code>        <code class="p">]);</code>
+<code class="linenos"> 9 </code>    <code class="p">}</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="n">$request</code><code class="o">-&gt;</code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">regenerate</code><code class="p">();</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">intended</code><code class="p">(</code><code class="n">route</code><code class="p">('</code><code class="n">products</code><code class="p">.</code><code class="n">index</code><code class="p">',</code> <code class="nl">absolute:</code> <code class="n">false</code><code class="p">));</code>
+<code class="linenos">14 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Não esqueça de importar o <code>ValidationException</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>use Illuminate\Validation\ValidationException;
+</pre></div>
+
+</figure>
+
+
+<p>Feito isso vamos entender das traduções pro momento, das nossas mensagens de validação nos Forms Request.</p>
+
+<h2 id="leanpub-auto-mensagens-de-erro" class="section">Mensagens de erro</h2>
+
+<p>Dentro do form request podemos ainda traduzir as mensagens de erro, simplesmente sobscrevendo o método <code>messages</code> que está na classe pai do nosso form request. </p>
+
+<p>Por exemplo, vamos traduzir as mensagens de validação lá do <code>ProductRequest</code>, logo após o método <code>rules</code> adicione o método abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nv">public</code> <code class="nv">function</code> <code class="nv">messages</code><code class="ss">()</code>
+<code class="linenos">2 </code>{
+<code class="linenos">3 </code>	<code class="k">return</code> [
+<code class="linenos">4 </code>		<code class="s1">'</code><code class="s">required</code><code class="s1">'</code> <code class="o">=&gt;</code> <code class="s1">'</code><code class="s">Este campo é obrigatório</code><code class="s1">'</code>,
+<code class="linenos">5 </code>		<code class="s1">'</code><code class="s">min</code><code class="s1">'</code>      <code class="o">=&gt;</code> <code class="s1">'</code><code class="s">Sua descrição deve ter pelo menos :min caracteres</code><code class="s1">'</code>
+<code class="linenos">6 </code>	]<code class="c1">;</code>
+<code class="linenos">7 </code>}
+</pre></div>
+
+</figure>
+
+
+<p>O método messages retornará um array, referenciando o nome dos validadores como indice de cada linha e para cada linha, referentes ao validador, o valor será a mensagem que você quer que seja exibida. Agora sempre que a validação ocorrer, as mensagens escolhidas irão aparecer.</p>
+
+<p>Note que consigo acessar, na chave <code>min</code> o valor digitado para a validação de quantidade mínima de caracteres, por meio da notação <code>:min</code>.</p>
+
+<p>Para saber mais sobre as possibilidades com respeito as mensagens de validações recomendo a documentação: <a href="https://laravel.com/docs/12.x/validation#working-with-error-messages" target="_blank" rel="noopener">https://laravel.com/docs/12.x/validation#working-with-error-messages</a>.</p>
+
+<p>Veja o <code>ProductRequest</code> na íntegra:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">ProductRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>
+<code class="linenos">26 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">27 </code>            <code class="s1">'name'</code>           <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">28 </code>            <code class="s1">'description'</code>    <code class="o">=&gt;</code> <code class="s1">'nullable|min:20'</code><code class="p">,</code>
+<code class="linenos">29 </code>            <code class="s1">'body'</code>           <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">30 </code>            <code class="s1">'price'</code>          <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">31 </code>            <code class="s1">'in_stock'</code>       <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">32 </code>            <code class="s1">'is_active'</code>      <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">33 </code>            <code class="s1">'slug'</code>           <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">34 </code>            <code class="s1">'categories'</code>     <code class="o">=&gt;</code> <code class="s1">'required'</code>
+<code class="linenos">35 </code>        <code class="p">];</code>
+<code class="linenos">36 </code>    <code class="p">}</code>
+<code class="linenos">37 </code>
+<code class="linenos">38 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">messages</code><code class="p">()</code>
+<code class="linenos">39 </code>    <code class="p">{</code>
+<code class="linenos">40 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">41 </code>            <code class="s1">'required'</code> <code class="o">=&gt;</code> <code class="s1">'Este campo é obrigatório'</code><code class="p">,</code>
+<code class="linenos">42 </code>            <code class="s1">'min'</code>      <code class="o">=&gt;</code> <code class="s1">'Sua descrição deve ter pelo menos :min caracteres'</code>
+<code class="linenos">43 </code>        <code class="p">];</code>
+<code class="linenos">44 </code>    <code class="p">}</code>
+<code class="linenos">45 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Veja também o CategoryRequest e o LoginRequest já com o método <code>messages</code> adicionado:</p>
+
+<p><b>CategoryRequest</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">CategoryRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">26 </code>            <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="s1">'required'</code><code class="p">,</code>
+<code class="linenos">27 </code>            <code class="s1">'description'</code> <code class="o">=&gt;</code> <code class="s1">'nullable|min:20'</code><code class="p">,</code>
+<code class="linenos">28 </code>            <code class="s1">'slug'</code> <code class="o">=&gt;</code> <code class="s1">'required'</code>
+<code class="linenos">29 </code>        <code class="p">];</code>
+<code class="linenos">30 </code>    <code class="p">}</code>
+<code class="linenos">31 </code>
+<code class="linenos">32 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">messages</code><code class="p">()</code>
+<code class="linenos">33 </code>    <code class="p">{</code>
+<code class="linenos">34 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">35 </code>            <code class="s1">'required'</code> <code class="o">=&gt;</code> <code class="s1">'Este campo é obrigatório'</code><code class="p">,</code>
+<code class="linenos">36 </code>            <code class="s1">'min'</code>      <code class="o">=&gt;</code> <code class="s1">'Sua descrição deve ter pelo menos :min caracteres'</code>
+<code class="linenos">37 </code>        <code class="p">];</code>
+<code class="linenos">38 </code>    <code class="p">}</code>
+<code class="linenos">39 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>LoginRequest</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code>\<code class="n">Auth</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">LoginRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">26 </code>            <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="p">[</code><code class="s1">'required'</code><code class="p">,</code> <code class="s1">'string'</code><code class="p">,</code> <code class="s1">'email'</code><code class="p">],</code>
+<code class="linenos">27 </code>            <code class="s1">'password'</code> <code class="o">=&gt;</code> <code class="p">[</code><code class="s1">'required'</code><code class="p">,</code> <code class="s1">'string'</code><code class="p">],</code>
+<code class="linenos">28 </code>        <code class="p">];</code>
+<code class="linenos">29 </code>    <code class="p">}</code>
+<code class="linenos">30 </code>
+<code class="linenos">31 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">messages</code><code class="p">()</code>
+<code class="linenos">32 </code>    <code class="p">{</code>
+<code class="linenos">33 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">34 </code>            <code class="s1">'required'</code> <code class="o">=&gt;</code> <code class="s1">'Este campo é obrigatório'</code><code class="p">,</code>
+<code class="linenos">35 </code>            <code class="s1">'min'</code>      <code class="o">=&gt;</code> <code class="s1">'Sua descrição deve ter pelo menos :min caracteres'</code><code class="p">,</code>
+<code class="linenos">36 </code>            <code class="s1">'email'</code>    <code class="o">=&gt;</code> <code class="s1">'Digite um e-mail válido'</code>
+<code class="linenos">37 </code>        <code class="p">];</code>
+<code class="linenos">38 </code>    <code class="p">}</code>
+<code class="linenos">39 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<h2 id="leanpub-auto-concluses-9" class="section">Conclusões</h2>
+
+<p>Neste capítulo nós conhecemos as principais formas de trabalho com validações de dados dentro do Laravel, em particular utilizando os Forms Request que facilitam muito, tanto na concentração da validação e execução desta validação, quanto na organização dos participantes, onde tiramos do nosso controller este detalhe e isolando diretamente na classe Form Request.</p>
+
+<p>O Laravel possui diversos validadores e as possibilidades são imensas, além da simplificidade e facilidade na utilização destes recursos e foi o que vimos aqui. Vamos ao próximo capítulo para trabalharmos a parte de upload dentro do Laravel, onde vamos adicionar o upload das fotos do produto.</p>
+
+<p>Então, até o próximo capítulo!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="autenticacao.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">9. Autenticação</span>
+  </a>
+  <a href="upload-de-arquivos.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">11. Upload de Arquivos</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

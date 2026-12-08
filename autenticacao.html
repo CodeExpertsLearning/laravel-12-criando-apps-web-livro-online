@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autenticação de Usuários no Laravel 12 | Livro Laravel 12</title>
+  <meta name="description" content="Crie a autenticação do painel administrativo com Laravel 12: login, sessions, proteção de rotas com middleware e logout de usuários.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/autenticacao.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/relacionamentos-eloquent.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/validacao.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Autenticação de Usuários no Laravel 12 | Livro Laravel 12">
+  <meta property="og:description" content="Crie a autenticação do painel administrativo com Laravel 12: login, sessions, proteção de rotas com middleware e logout de usuários.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/autenticacao.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Autenticação de Usuários no Laravel 12 | Livro Laravel 12">
+  <meta name="twitter:description" content="Crie a autenticação do painel administrativo com Laravel 12: login, sessions, proteção de rotas com middleware e logout de usuários.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Autenticação de Usuários no Laravel 12","name":"Autenticação","description":"Crie a autenticação do painel administrativo com Laravel 12: login, sessions, proteção de rotas com middleware e logout de usuários.","url":"https://laravel.codeexperts.com.br/autenticacao.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/autenticacao.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":9,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 9: Autenticação","item":"https://laravel.codeexperts.com.br/autenticacao.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-logando-usurios'>Logando usuários</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-sessions-no-laravel'>Sessions no Laravel</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-criando-nosso-login'>Criando nosso login</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-vamos-ao-logout'>Vamos ao logout</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-8'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 9</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-autenticao" class="chapter !mt-2">Autenticação</h1>
+
+<p>Neste capítulo vamos criar a autenticação para acesso ao painel administrativo. O mais interessante é que o Laravel já vêm com praticamente tudo pronto para criarmos esta autenticação de forma rápida e produtiva quer seja codificando quer seja usando paineis chamados de Starter Kits.</p>
+
+<p>Na versão 12 o Laravel simplificou a quantidade de Starter Kits disponíveis deixando apenas um de forma visual mas com 3 opções de escolha com comentei lá no ínicio. O escopo deste livro não abordará esse Starter Kit com algum stack pois requer conhecimentos que não iremos abordar aqui neste volume, então criaremos nossa autenticação mas usando tudo que o Laravel têm que serve de automação para este fim, autenticar usuários.</p>
+
+<h2 id="leanpub-auto-logando-usurios" class="section">Logando usuários</h2>
+
+<p>O Laravel já têm todo o aparato para criarmos ou, melhor, habilitarmos a parte de auth no projeto. Internamente o framework possui o conceito de Guards. Guards servem para gerenciar a parte de autenticação de forma guiada a driver, onde poderemos ter guards para o gerenciamento de autenticação em APIs, na área Web e se necessitarmos de algo customizados podemos criar nosso próprio Guard customizado.</p>
+
+<p>O framework também já traz toda a parte de autenticação configurada para o model user e os arquivos referentes a parte de configurações ligadas a autenticação se encontram em <code>config/auth.php</code>. Neste arquivo encontramos o drive Guard padrão, que seria o web, e onde o Laravel busca sua fonte de dados para validar o usuário que está tentando autenticar!</p>
+
+<p>Com essas ponderações vamos falar alguns detalhes sobre sessions no Laravel para iniciarmos nossa autenticação.</p>
+
+<blockquote>
+  <p>Imagino que session não seja problema para você, uma vez que Session aprendemos lá no ínicio com PHP.</p>
+</blockquote>
+
+<h2 id="leanpub-auto-sessions-no-laravel" class="section">Sessions no Laravel</h2>
+
+<p>Trabalhar com sessions no Laravel é algo bem bem tranquilo e para isso temos um helper que nos auxilia, o helper: <code>session</code>.</p>
+
+<p>O helper session nos auxilia a salvar, resgatar e atualizar os dados de sessão e possui alguns métodos para isso.</p>
+
+<p>Por padrão o drive de armazenamento de sessão é o database. Os dados de sessão são armazenado na tabela sessions.</p>
+
+<p>O Laravel suporta diversos drivers para sessão, abaixo listo alguns deles:</p>
+
+<ul>
+  <li>File: armazenados em arquivo na pasta <code>storage/framework/sessions</code>;</li>
+  <li>Cookie: armazenados em cookies seguros e encriptados;</li>
+  <li>Array: armazenados em arquivos PHP como arrays e não são persistidos;</li>
+  <li>Memcached/Redis: Podemos armazenar em um destes para acesso rápido.</li>
+</ul>
+
+<p>Existem outros suportes mas aqui listei os principais. Vamos as manipulações.</p>
+
+<h3 id="leanpub-auto-salvando-dado-na-sesso" class="subsection">Salvando dado na sessão</h3>
+
+<p>Podemos colocar dados na sessão de duas formas. Primeira:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>session(['key' =&gt; 'value']);
+</pre></div>
+
+</figure>
+
+
+<p>ou podemos chamar o helper session sem parâmetros, com isso teremos uma instância de <code>Illuminate\Session\SessionManager</code> e com isso podemos chamar o método de gerenciamento desejado:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">put</code><code class="p">(</code><code class="s">'key'</code><code class="p">,</code> <code class="s">'value'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Podemos ainda armazenar arrays na sessão e lidar com a notação de <code>.</code> para salvar dados para chaves específicas. Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">put</code><code class="p">(</code><code class="s">'user'</code><code class="p">,</code> <code class="p">[</code><code class="s">'name'</code> <code class="o">=&gt;</code> <code class="s">'Teste'</code><code class="p">]);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Posso adicionar uma nova chave ao user da sessão:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="k">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">push</code><code class="p">(</code><code class="s1">'user.email'</code><code class="p">,</code><code class="w"> </code><code class="s1">'email@email.com'</code><code class="p">);</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima estamos adicionando para o array de user na sessão a chave email e o email deste usuário.</p>
+
+<h3 id="leanpub-auto-recuperando-valores-da-sesso" class="subsection">Recuperando valores da sessão</h3>
+
+<p>Para recuperar valores da sessão podemos informar a chave diretamente no helper <code>session</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>session('user');
+</pre></div>
+
+</figure>
+
+
+<p>ou podemos chamar o método <code>get</code> a partir da instância de <code>SessionManager</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">get</code><code class="p">(</code><code class="s">'user'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Podemos ainda recuperar o valor da sessão e já remover ele na mesma chamada, com o <code>pull</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="nf">pull</code><code class="p">(</code><code class="s">'user'</code><code class="p">,</code> <code class="s">'posso_passar_um_valor_default_de_retorno_aqui_caso_a_chave_\</code>
+<code class="linenos">2 </code><code class="s">nao_exista'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Se você estiver trabalhando com contadores na sessão o session também possui métodos de incremento e decremento:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">increment</code><code class="p">(</code><code class="s">'contador);</code>
+</pre></div>
+
+</figure>
+
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">decrement</code><code class="p">(</code><code class="s">'contador);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Esses dois métodos possuem um segundo parâmetro caso seu incremento e decremento precisem ser modificados em <code>&gt;=2</code>.</p>
+
+<h3 id="leanpub-auto-removendo-coisas-da-sesso" class="subsection">Removendo coisas da sessão</h3>
+
+<p>Removendo uma chave específica da sessão:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">forget</code><code class="p">(</code><code class="s">'key'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ou uma lista de chaves:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">forget</code><code class="p">([</code><code class="s">'key1'</code><code class="p">,</code> <code class="s">'key2'</code><code class="p">]);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ou ainda, podemos limpar toda a sessão:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">flush</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<h3 id="leanpub-auto-mais-da-session" class="subsection">Mais da session</h3>
+
+<p>Podemos regerar o ID da sessão também, para evitar problemas como <code>session fixation</code>. Para isso você pode usar como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">regenerate</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>E podemos ainda regerar o ID da sessão removendo todos os dados com o:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">invalidate</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<h3 id="leanpub-auto-session-flash" class="subsection">Session flash</h3>
+
+<p>Existe uma possibilidade nas sessões do Laravel no qual podemos armazenar dados que serão removidos assim que forem lidos. Esse mecanismo via session é o que chamamos de flash e serve perfeitamente para, dentre outras coisas, armazenamos mensagens de execução entre uma URL e outra como forma de avisar o usuário do processo que ele está fazendo.</p>
+
+<p>Para isso podemos usar da forma abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">flash</code><code class="p">(</code><code class="s">'success'</code><code class="p">,</code> <code class="s">'Produto Criado com Sucesso!'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Desta forma poderíamos utilizar para enviar mensagens de feedback, e faremos isso em breve!</p>
+
+<blockquote>
+  <p>Podemos acessar o session a partir da instância do Request, exemplo: <code>$request-&gt;session()...</code>. Caso precise utilizar a sessão a partir da Requisição atual.</p>
+</blockquote>
+
+<h2 id="leanpub-auto-criando-nosso-login" class="section">Criando nosso login</h2>
+
+<p>Vamos começar gerando nosso controller para a autenticação, para isso execute o comando de geração abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:controller Auth/LoginController
+</pre></div>
+
+</figure>
+
+
+<p>Adicione o método login neste controller. Segue abaixo e logo depois vamos as explicações:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="k">function</code> <code class="n">login</code><code class="p">(</code><code class="n">Request</code> <code class="n">$request</code><code class="p">)</code><code class="o">:</code> <code class="n">RedirectResponse</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="n">$credentials</code> <code class="o">=</code> <code class="n">$request</code><code class="o">-&gt;</code><code class="n">only</code><code class="p">('</code><code class="n">email</code><code class="p">',</code> <code class="p">'</code><code class="n">password</code><code class="p">');</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="k">if</code> <code class="p">(</code><code class="o">!</code><code class="n">Auth</code><code class="o">::</code><code class="n">attempt</code><code class="p">(</code><code class="n">$credentials</code><code class="p">,</code> <code class="p">(</code><code class="n">bool</code><code class="p">)</code> <code class="n">$request</code><code class="o">-&gt;</code><code class="n">rememberme</code><code class="p">))</code> <code class="p">{</code>
+<code class="linenos"> 6 </code>        <code class="n">abort</code><code class="p">(</code><code class="mh">401</code><code class="p">);</code>
+<code class="linenos"> 7 </code>    <code class="p">}</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>    <code class="n">$request</code><code class="o">-&gt;</code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">regenerate</code><code class="p">();</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">intended</code><code class="p">(</code><code class="n">route</code><code class="p">('</code><code class="n">products</code><code class="p">.</code><code class="n">index</code><code class="p">',</code> <code class="nl">absolute:</code> <code class="n">false</code><code class="p">));</code>
+<code class="linenos">12 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Em primeiro pegamos da requisição apenas o email e senha do usuário, algo que já conhecemos mas aqui como o método only pego apenas os campos que quero. Desta forma teremos na variável credentials o array como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">[</code><code class="n"></code>
+<code class="linenos">2 </code><code class="n">    'email' =&gt; 'email@usuario.com',</code>
+<code class="linenos">3 </code><code class="n">    'password' =&gt; 'XYZ'</code>
+<code class="linenos">4 </code><code class="o">]</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>Por meio da facade <code>Auth</code> chamo o método <code>attempt</code> que tentará fazer o login do usuário, login esse que será satisfeito se as credenciais estiverem corretas. O <code>attempt</code> ainda aceita um segundo parâmetro, parâmetro booleano que indica o famoso <b>Lembrar de mim</b>, que também vamos adicionar no formulário de login mais abaixo.</p>
+
+<p>No if checkamos o retorno do attempt, se verdadeiro passamos adiante mas caso falso(o usuário errou a sua senha ou email) abortamos a aplicação com o status code 401 (não autenticado).</p>
+
+<blockquote>
+  <p>Em breve faremos um redirect aí voltando para a tela de login com a mensagem de validação. Faremos essas melhorias nos capítulos posteriores.</p>
+</blockquote>
+
+<p>As credenciais estando corretas nós regeramos o ID da sessão e redirecionamos o usuário para a URL que ele estava anteriormente, se ele veio de um REFER anterior claro, caso não tenha vindo o redirecionamento será para a listagem de Produtos no Admin.</p>
+
+<p>Abaixo segue na íntegra nossa view de login, criei essa view no caminho abaixo dentro da pasta de views:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>auth/login.blade.php
+</pre></div>
+
+</figure>
+
+
+<p>Segue o código:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;!DOCTYPE html&gt;</code>
+<code class="linenos"> 2 </code><code class="p">&lt;</code><code class="nt">html</code> <code class="na">lang</code><code class="o">=</code><code class="s">"en"</code><code class="p">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code><code class="p">&lt;</code><code class="nt">head</code><code class="p">&gt;</code>
+<code class="linenos"> 5 </code>    <code class="p">&lt;</code><code class="nt">meta</code> <code class="na">charset</code><code class="o">=</code><code class="s">"UTF-8"</code><code class="p">&gt;</code>
+<code class="linenos"> 6 </code>    <code class="p">&lt;</code><code class="nt">meta</code> <code class="na">name</code><code class="o">=</code><code class="s">"viewport"</code> <code class="na">content</code><code class="o">=</code><code class="s">"width=device-width, initial-scale=1.0"</code><code class="p">&gt;</code>
+<code class="linenos"> 7 </code>    <code class="p">&lt;</code><code class="nt">meta</code> <code class="na">http-equiv</code><code class="o">=</code><code class="s">"X-UA-Compatible"</code> <code class="na">content</code><code class="o">=</code><code class="s">"ie=edge"</code><code class="p">&gt;</code>
+<code class="linenos"> 8 </code>    <code class="p">&lt;</code><code class="nt">title</code><code class="p">&gt;</code>Logar - Painel Administrativo<code class="p">&lt;/</code><code class="nt">title</code><code class="p">&gt;</code>
+<code class="linenos"> 9 </code>    <code class="p">&lt;</code><code class="nt">script</code> <code class="na">src</code><code class="o">=</code><code class="s">"https://cdn.tailwindcss.com"</code><code class="p">&gt;&lt;/</code><code class="nt">script</code><code class="p">&gt;</code>
+<code class="linenos">10 </code><code class="p">&lt;/</code><code class="nt">head</code><code class="p">&gt;</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code><code class="p">&lt;</code><code class="nt">body</code> <code class="na">class</code><code class="o">=</code><code class="s">"bg-fixed bg-gradient-to-b from-10% to-80% from-purple-800 to-black"</code><code class="p">&gt;</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code>    <code class="p">&lt;</code><code class="nt">div</code> <code class="na">class</code><code class="o">=</code><code class="s">"w-full h-full absolute flex justify-center items-center"</code><code class="p">&gt;</code>
+<code class="linenos">15 </code>
+<code class="linenos">16 </code>        <code class="p">&lt;</code><code class="nt">div</code> <code class="na">class</code><code class="o">=</code><code class="s">"w-[390px] p-5 rounded bg-black shadow shadow-purple-600"</code><code class="p">&gt;</code>
+<code class="linenos">17 </code>            <code class="p">&lt;</code><code class="nt">h2</code> <code class="na">class</code><code class="o">=</code><code class="s">"w-full text-center mb-4 text-2xl font-extrabold text-white"</code><code class="p">&gt;</code>E\
+<code class="linenos">18 </code>xperts Store
+<code class="linenos">19 </code>            <code class="p">&lt;/</code><code class="nt">h2</code><code class="p">&gt;</code>
+<code class="linenos">20 </code>            <code class="p">&lt;</code><code class="nt">form</code> <code class="na">action</code><code class="o">=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'login'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code> <code class="na">method</code><code class="o">=</code><code class="s">"post"</code><code class="p">&gt;</code>
+<code class="linenos">21 </code>                @csrf
+<code class="linenos">22 </code>                <code class="p">&lt;</code><code class="nt">div</code> <code class="na">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="p">&gt;</code>
+<code class="linenos">23 </code>                    <code class="p">&lt;</code><code class="nt">label</code> <code class="na">for</code><code class="o">=</code><code class="s">"email"</code> <code class="na">class</code><code class="o">=</code><code class="s">"text-white mb-2"</code><code class="p">&gt;</code>E-mail<code class="p">&lt;/</code><code class="nt">label</code><code class="p">&gt;</code>
+<code class="linenos">24 </code>                    <code class="p">&lt;</code><code class="nt">input</code> <code class="na">type</code><code class="o">=</code><code class="s">"email"</code> <code class="na">name</code><code class="o">=</code><code class="s">"email"</code> <code class="na">id</code><code class="o">=</code><code class="s">"email"</code> <code class="na">placeholder</code><code class="o">=</code><code class="s">"Seu e-m\</code>
+<code class="linenos">25 </code><code class="s">ail..."</code> <code class="na">required</code>
+<code class="linenos">26 </code>                        <code class="na">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-gray-900"</code><code class="p">&gt;</code>
+<code class="linenos">27 </code>                <code class="p">&lt;/</code><code class="nt">div</code><code class="p">&gt;</code>
+<code class="linenos">28 </code>
+<code class="linenos">29 </code>                <code class="p">&lt;</code><code class="nt">div</code> <code class="na">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="p">&gt;</code>
+<code class="linenos">30 </code>                    <code class="p">&lt;</code><code class="nt">label</code> <code class="na">for</code><code class="o">=</code><code class="s">"password"</code> <code class="na">class</code><code class="o">=</code><code class="s">"text-white mb-2"</code><code class="p">&gt;</code>Senha<code class="p">&lt;/</code><code class="nt">label</code><code class="p">&gt;</code>
+<code class="linenos">31 </code>                    <code class="p">&lt;</code><code class="nt">input</code> <code class="na">type</code><code class="o">=</code><code class="s">"password"</code> <code class="na">name</code><code class="o">=</code><code class="s">"password"</code> <code class="na">id</code><code class="o">=</code><code class="s">"password"</code> <code class="na">placeholder</code><code class="err">\</code>
+<code class="linenos">32 </code><code class="err">="</code><code class="na">Sua</code> <code class="na">senha</code><code class="err">..."</code>
+<code class="linenos">33 </code>                        <code class="na">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-gray-900"</code><code class="p">&gt;</code>
+<code class="linenos">34 </code>                <code class="p">&lt;/</code><code class="nt">div</code><code class="p">&gt;</code>
+<code class="linenos">35 </code>
+<code class="linenos">36 </code>                <code class="p">&lt;</code><code class="nt">div</code> <code class="na">class</code><code class="o">=</code><code class="s">"w-full mb-6 flex gap-x-4"</code><code class="p">&gt;</code>
+<code class="linenos">37 </code>                    <code class="p">&lt;</code><code class="nt">input</code> <code class="na">type</code><code class="o">=</code><code class="s">"checkbox"</code> <code class="na">name</code><code class="o">=</code><code class="s">"rememberme"</code> <code class="na">id</code><code class="o">=</code><code class="s">"rememberme"</code> <code class="na">class</code><code class="o">=</code><code class="s">"\</code>
+<code class="linenos">38 </code><code class="s">p-2 rounded border border-gray-900"</code><code class="p">&gt;</code>
+<code class="linenos">39 </code>                    <code class="p">&lt;</code><code class="nt">label</code> <code class="na">for</code><code class="o">=</code><code class="s">"rememberme"</code> <code class="na">class</code><code class="o">=</code><code class="s">"text-white"</code><code class="p">&gt;</code>Lembrar de mim<code class="p">&lt;/</code><code class="nt">label</code><code class="p">&gt;</code>
+<code class="linenos">40 </code>                <code class="p">&lt;/</code><code class="nt">div</code><code class="p">&gt;</code>
+<code class="linenos">41 </code>
+<code class="linenos">42 </code>                <code class="p">&lt;</code><code class="nt">button</code>
+<code class="linenos">43 </code>                    <code class="na">class</code><code class="o">=</code><code class="s">"py-2 px-4 text-thin text-xl rounded border border-purple-\</code>
+<code class="linenos">44 </code><code class="s">900 bg-black text-purple-900 hover:bg-purple-900 hover:text-white transition ease-in\</code>
+<code class="linenos">45 </code><code class="s">-out duration-300"</code><code class="p">&gt;</code>Acessar<code class="p">&lt;/</code><code class="nt">button</code><code class="p">&gt;</code>
+<code class="linenos">46 </code>            <code class="p">&lt;/</code><code class="nt">form</code><code class="p">&gt;</code>
+<code class="linenos">47 </code>
+<code class="linenos">48 </code>        <code class="p">&lt;/</code><code class="nt">div</code><code class="p">&gt;</code>
+<code class="linenos">49 </code>    <code class="p">&lt;/</code><code class="nt">div</code><code class="p">&gt;</code>
+<code class="linenos">50 </code><code class="p">&lt;/</code><code class="nt">body</code><code class="p">&gt;</code>
+<code class="linenos">51 </code>
+<code class="linenos">52 </code><code class="p">&lt;/</code><code class="nt">html</code><code class="p">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Essa tela de login não estende de nenhum template então nela já contêm tudo que precisamos tanto os inputs como o apontar para o processamento desta tela e também seus estilos.</p>
+
+<blockquote>
+  <p>Sobre estilos até o momento, meu intuito não é abordar o TailwindCSS aqui mas em breve vamos ambientar ele no projeto na camada de assets frontend e lá explico os principais detalhes que o permeiam. Por hora veja os códigos e tente ir se familiarizando com as classes, inclusive se você já entende bem de CSS as classes são mais fáceis de entender.</p>
+</blockquote>
+
+<p>Abaixo segue as duas rotas, tanto para view de login como para o processamento lá no controller AuthController:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">view</code><code class="o">(</code><code class="s1">'login'</code><code class="o">,</code> <code class="s1">'auth.login'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'login.view'</code><code class="o">);</code>
+<code class="linenos">2 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">post</code><code class="o">(</code><code class="s1">'login'</code><code class="o">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nb">Auth</code><code class="o">\</code><code class="nx">LoginController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'login'</code><code class="cp">]</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="err">\</code>
+<code class="linenos">3 </code><code class="nt">name</code><code class="o">(</code><code class="s1">'login'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Usei o route view para exibir a tela de login e a definição pro post vindo do formulário irá pro nosso método login do AuthController. Coloque estas rotas antes ou depois do grupo do Admin, eu coloquei antes.</p>
+
+<p>Para título de situação, nosso arquivo de rotas está assim até o momento:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">use</code> <code class="nx">Illuminate\Support\Facades\Route</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="nx">Route</code><code class="o">::</code><code class="na">get</code><code class="p">(</code><code class="s1">'/'</code><code class="p">,</code> <code class="k">function</code> <code class="p">()</code> <code class="p">{</code>
+<code class="linenos"> 6 </code>    <code class="k">return</code> <code class="nx">view</code><code class="p">(</code><code class="s1">'welcome'</code><code class="p">);</code>
+<code class="linenos"> 7 </code><code class="p">});</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="nx">Route</code><code class="o">::</code><code class="na">view</code><code class="p">(</code><code class="s1">'login'</code><code class="p">,</code> <code class="s1">'auth.login'</code><code class="p">)</code><code class="o">-&gt;</code><code class="na">name</code><code class="p">(</code><code class="s1">'login.view'</code><code class="p">);</code>
+<code class="linenos">10 </code><code class="nx">Route</code><code class="o">::</code><code class="na">post</code><code class="p">(</code><code class="s1">'login'</code><code class="p">,</code> <code class="p">[</code><code class="nx">\App\Http\Controllers\Auth\LoginController</code><code class="o">::</code><code class="na">class</code><code class="p">,</code> <code class="s1">'login'</code><code class="p">])</code><code class="o">-&gt;</code><code class="na">\</code>
+<code class="linenos">11 </code><code class="nx">name</code><code class="p">(</code><code class="s1">'login'</code><code class="p">);</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code><code class="nx">Route</code><code class="o">::</code><code class="na">prefix</code><code class="p">(</code><code class="s1">'admin'</code><code class="p">)</code><code class="o">-&gt;</code><code class="na">group</code><code class="p">(</code><code class="k">function</code> <code class="p">()</code> <code class="p">{</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>    <code class="nx">Route</code><code class="o">::</code><code class="na">resource</code><code class="p">(</code><code class="s1">'products'</code><code class="p">,</code> <code class="nx">\App\Http\Controllers\Admin\ProductController</code><code class="o">::</code><code class="na">class\</code>
+<code class="linenos">16 </code><code class="p">);</code>
+<code class="linenos">17 </code>    <code class="nx">Route</code><code class="o">::</code><code class="na">resource</code><code class="p">(</code><code class="s1">'categories'</code><code class="p">,</code> <code class="nx">\App\Http\Controllers\Admin\CategoryController</code><code class="o">::</code><code class="na">cl\</code>
+<code class="linenos">18 </code><code class="nx">ass</code><code class="p">);</code>
+<code class="linenos">19 </code><code class="p">});</code>
+</pre></div>
+
+</figure>
+
+
+<h2 id="leanpub-auto-vamos-ao-logout" class="section">Vamos ao logout</h2>
+
+<p>Abaixo está nosso método <code>logout</code> para colocarmos no AuthController:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">public</code> <code class="k">function</code> <code class="n">logout</code><code class="p">(</code><code class="n">Request</code> <code class="n">$request</code><code class="p">)</code><code class="o">:</code> <code class="n">RedirectResponse</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="n">Auth</code><code class="o">::</code><code class="n">guard</code><code class="p">('</code><code class="n">web</code><code class="p">')</code><code class="o">-&gt;</code><code class="n">logout</code><code class="p">();</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code>    <code class="n">$request</code><code class="o">-&gt;</code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">invalidate</code><code class="p">();</code>
+<code class="linenos">6 </code>    <code class="n">$request</code><code class="o">-&gt;</code><code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">regenerateToken</code><code class="p">();</code>
+<code class="linenos">7 </code>
+<code class="linenos">8 </code>    <code class="k">return</code> <code class="n">redirect</code><code class="p">('</code><code class="o">/</code><code class="n">login</code><code class="p">');</code>
+<code class="linenos">9 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que uso o guard web para deslogar o usuário ativo nesse guard apenas, depois invlidamos nossa sessão e regeramos o token CSRF. Por fim mando o usuário de volta pra tela de login.</p>
+
+<p>Processo bem simples, direto e usando os recursos do próprio Laravel.</p>
+
+<p>Vamos criar nossa rota pro logout e linkar em nosso painel o link desse logout.</p>
+
+<p>Rota, coloquei depois das rotas do login:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">post</code><code class="o">(</code><code class="s1">'logout'</code><code class="o">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nb">Auth</code><code class="o">\</code><code class="nx">LoginController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'logout'</code><code class="cp">]</code><code class="o">)</code><code class="err">\</code>
+<code class="linenos">2 </code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'logout'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Abaixo adicione mais um link no nav do app.blade.php:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;form</code> <code class="na">action=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'logout'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code> <code class="na">method=</code><code class="s">"post"</code> <code class="na">id=</code><code class="s">"logout"</code><code class="nt">&gt;</code>@csrf<code class="nt">&lt;/form&gt;</code>
+<code class="linenos">3 </code>
+<code class="linenos">4 </code>    <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"#"</code>
+<code class="linenos">5 </code>        <code class="na">class=</code><code class="s">"px-6 py-4 bg-red-800 hover:bg-red-950 text-white transition ease-in-o\</code>
+<code class="linenos">6 </code><code class="s">ut duration-300"</code>
+<code class="linenos">7 </code>        <code class="na">onclick=</code><code class="s">"event.preventDefault(); document.querySelector('form#logout').submi\</code>
+<code class="linenos">8 </code><code class="s">t()"</code><code class="nt">&gt;</code>Sair<code class="nt">&lt;/a&gt;</code>
+<code class="linenos">9 </code><code class="nt">&lt;/li&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Aqui fiz uma pequena manipulação de Javascript para submeter nosso form e deslogar o usuário. Mantemos o form e o envio do logout via POST para termos o controle CSRF em nossa requisição.</p>
+
+<p>Defini o form dentro da <code>li</code> que contêm a ação pra rota logout e o envio via POST, dentro do controle apenas seto nossa diretiva <code>@csrf</code> que já conhecemos. O link do menu será o gatilho deste form, por isso defino o atributo <code>onclick</code>, que ao clicarmos no link ignoramos o comportamento deste elemento com <code>event.preventDefault()</code>.</p>
+
+<p>Ainda no <code>onclick</code>, após ignorar o comportamento padrão do link, eu busco pelo form de id <code>logout</code> e eu mesmo submeto ele, enviando assim nossa requisição post e mandando o controle <code>CSRF</code> junto.</p>
+
+<p>Desta forma teremos nossa autenticação funcionando corretamente, tanto login como logout agora e devidamente linkados.</p>
+
+<h3 id="leanpub-auto-limitado-acesso-ao-panel-a-usurios-autenticados" class="subsection">Limitado acesso ao paínel a usuários autenticados</h3>
+
+<p>Vamos agora colocar o controle de acesso ao paínel apenas a usuários autenticados, para isso vamos difinir o middleware auth em nosso grupo do <code>Admin</code> mas antes o que seria esse tal de middleware?</p>
+
+<p>Middlewares em aplicações web são pedaços de lógicas que são colocadas entre a requisição do usuário e a execução propriamente dita da nossa rota. O Laravel possui diversos middlewares padrão, por exemplo o próprio middleware de check do usuário autenticado.</p>
+
+<p>Podemos criar nossos próprios middlewares e mais a frente aqui na jornada vamos fazer isso mas por hora adicione o método middleware, como abaixo, em seu grupo do admin:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">-&gt;</code><code class="n">middleware</code><code class="p">(</code><code class="s">'auth'</code><code class="p">)</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ficando assim, o trecho do grupo admin no arquivo web.php da pasta routes:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">prefix</code><code class="o">(</code><code class="s1">'admin'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">middleware</code><code class="o">(</code><code class="s1">'auth'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">function</code> <code class="o">()</code> <code class="p">{</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">resource</code><code class="p">(</code><code class="s1">'products'</code><code class="p">,</code> <code class="err">\</code><code class="n">App</code><code class="err">\</code><code class="n">Http</code><code class="err">\</code><code class="n">Controllers</code><code class="err">\</code><code class="n">Admin</code><code class="err">\</code><code class="n">ProductController</code><code class="err">::</code><code class="n">class</code><code class="err">\</code>
+<code class="linenos">4 </code><code class="p">);</code>
+<code class="linenos">5 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">resource</code><code class="p">(</code><code class="s1">'categories'</code><code class="p">,</code> <code class="err">\</code><code class="n">App</code><code class="err">\</code><code class="n">Http</code><code class="err">\</code><code class="n">Controllers</code><code class="err">\</code><code class="n">Admin</code><code class="err">\</code><code class="n">CategoryController</code><code class="err">::</code><code class="n">cl</code><code class="err">\</code>
+<code class="linenos">6 </code><code class="n">ass</code><code class="p">);</code>
+<code class="linenos">7 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Desta forma tudo que estiver dentro do grupo será protegido e apenas poderá ser acessado por usuários logados/autenticados.</p>
+
+<p>Teste seu acesso, a esta altura devemos ter pelo menos um usuário na base. Procure o email deste usuário e combine com a senha padrão gerada que é <code>password</code>.</p>
+
+<p>Antes de tentar logar você pode tentar acessar sua rota de admin/products e verá que você será redirecionado para a tela de login. Teste e veja tudo funcionando corretamente!</p>
+
+<p>Antes de vermos como acessar as info do usuário logado, nossa tela de login ficou desta forma:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Limitado acesso ao paínel a usuários autenticados (captura de tela: tela login)" src="resources/.----images----tela-login.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<h3 id="leanpub-auto-acessando-dados-do-usurio-autenticado" class="subsection">Acessando dados do usuário autenticado</h3>
+
+<p>Podemos acessar tanto nos controllers como nas views nosso usuário autenticado por meio do helper <code>auth()</code>, o método <code>user</code> vindo deste helper nos traz as informações do usuário atualmente autenticado.</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">auth</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">user</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Podemos utilizar em nossos controller essas informações através da request também. Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">user</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Caso precise pegar apenas o id do usuário pode utilizar o método <code>id()</code> diretamente:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">auth</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Vamos exibir em nosso paínel o nome do nosso usuário autenticado, adicione a <code>li</code> abaixo na sua ul do nav no arquivo <code>app.blade.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;span</code> <code class="na">class=</code><code class="s">" font-thin ml-4 text-white"</code><code class="nt">&gt;</code>Olá, <code class="cp">{{</code> <code class="nv">auth</code><code class="o">()-&gt;</code><code class="nv">user</code><code class="o">()-&gt;</code><code class="nv">name</code> <code class="cp">}}</code><code class="nt">&lt;/span&gt;</code>
+<code class="linenos">3 </code><code class="nt">&lt;/li&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Se quiser exibir apenas o primeiro nome, pode fazer como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;span</code> <code class="na">class=</code><code class="s">" font-thin ml-4 text-white"</code><code class="nt">&gt;</code>Olá, {{ str(auth()-&gt;user()-&gt;name)-&gt;expl\
+<code class="linenos">3 </code>ode(' ')[0] }}<code class="nt">&lt;/span&gt;</code>
+<code class="linenos">4 </code><code class="nt">&lt;/li&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Usamos o helper <code>str()</code> para manipular o nome do nosso usuário autenticado, fazemos o explode nos espaços e pegamos a primeira casa do array dos nomes, no qual será o primeiro nome do usuário.</p>
+
+<h2 id="leanpub-auto-concluses-8" class="section">Conclusões</h2>
+
+<p>Neste capítulo conhecemos a parte de autenticação no Laravel e de fato percebemos que com poucos esforços conseguimos criar toda a estrutura de autenticação e controle para nosso painel administrativo.</p>
+
+<p>Claro que quanto mais você avançar no Laravel perceberá que este processo será mais simplificado ainda pois o Laravel dispões de Starter Kit + Stack (Livewire, React ou Vue) para facilitar justamente este processo onde já na inicialização de um novo projeto você já pode trazer o painel com autenticação com poucos esforços.</p>
+
+<p>As opções de stack pro starter kit oficial do Laravel 12 fogem do escopo do nosso livro pois cada stack requer conhecimentos específicos que precisariam ser colocadas em um livro focado mas toda a base que você precisa de Laravel estamos abordado aqui e em um futuro será mais simples você adotar um starter kit de escolha.</p>
+
+<p>Então é isso, no vemos no próximo capítulo onde vamos trabalhar a parte de Validação dos Dados.</p>
+
+<p>No vemos lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="relacionamentos-eloquent.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">8. Relacionamentos com Eloquent</span>
+  </a>
+  <a href="validacao.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">10. Validação</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

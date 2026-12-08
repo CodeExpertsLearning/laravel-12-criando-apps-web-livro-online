@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello World com Laravel 12 e o Padrão MVC | Livro Laravel 12</title>
+  <meta name="description" content="Entenda o padrão MVC e crie seu primeiro Hello World com Laravel 12, conhecendo o fluxo de trabalho entre rotas, controllers e views.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/hello-world-com-laravel.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/laravel-12-introducao-e-instalacao.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/rotas-e-controllers.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Hello World com Laravel 12 e o Padrão MVC | Livro Laravel 12">
+  <meta property="og:description" content="Entenda o padrão MVC e crie seu primeiro Hello World com Laravel 12, conhecendo o fluxo de trabalho entre rotas, controllers e views.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/hello-world-com-laravel.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Hello World com Laravel 12 e o Padrão MVC | Livro Laravel 12">
+  <meta name="twitter:description" content="Entenda o padrão MVC e crie seu primeiro Hello World com Laravel 12, conhecendo o fluxo de trabalho entre rotas, controllers e views.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Hello World com Laravel 12 e o Padrão MVC","name":"Hello World com Laravel","description":"Entenda o padrão MVC e crie seu primeiro Hello World com Laravel 12, conhecendo o fluxo de trabalho entre rotas, controllers e views.","url":"https://laravel.codeexperts.com.br/hello-world-com-laravel.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/hello-world-com-laravel.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":2,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 2: Hello World com Laravel","item":"https://laravel.codeexperts.com.br/hello-world-com-laravel.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-mvc'>MVC</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-roteiro-para-nosso-primeiro-hello-world'>Roteiro para nosso primeiro Hello World</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-iniciando-hello-world'>Iniciando Hello World</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-1'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 2</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-hello-world-com-laravel" class="chapter !mt-2">Hello World com Laravel</h1>
+
+<p>Este capítulo visa mostrar o Laravel de uma forma geral, o que definirá nosso fluxo de trabalho durante todo o desenvolvimento. Gosto muito de tomar uma abordagem prática, por isso, vamos trabalhar todos os conceitos envolvendo o framework em cima de um projeto prático e direto ao ponto.</p>
+
+<p>O projeto escolhido e que nos traz todo o aparato para entedermos cada parte de um framework fullstack, será a criação de uma loja virtual, além do sistema de comentários. </p>
+
+<p>Então vamos lá colocar a mão na massa e dar inicio, a nossa jornada de conhecimento mas antes não podemos deixar de fazer nosso famoso mantra, criar um Hello World com o framework!</p>
+
+<h2 id="leanpub-auto-mvc" class="section">MVC</h2>
+
+<p>Antes de continuarmos, é interessante sabermos um pouco do modelo base utilizado no organização da estrurua dentro do nosso projeto Laravel, esse modelo ou padrão é o famoso MVC, Model-View-Controller.</p>
+
+<p>A maioria dos frameworks atuais utilizam este padrão para organizar seus componentes/participantes, além de ter um <code>Front Controller</code> que recebe as requisições recebidas por nossa aplicação e entrega/delega para quem responsável daquela requisição. Geralmente este <code>Front Controller</code> se encontra na pasta public(Diretério WEBROOT da aplicação), e é inicializado no arquivo index.php dos frameworks, como o é no Laravel.</p>
+
+<p>O modelo MVC possui três camadas base, as que comentei acima, o <b>Model</b>, o <b>Controller</b> e a <b>View</b>. Vamos entender o que é cada parte:</p>
+
+<h3 id="leanpub-auto-model" class="subsection">Model</h3>
+
+<p>A camada do Model ou Modelo é a camada que normalmente conterá nossas regras de negócio, geralmente possuem as entidades que representam a conversa com o banco de dados mas podem conter classes  com regras de negócio específicas e até podem conter classes que realizam algum determinado serviço.</p>
+
+<p>Dentro do Laravel nossos models serão as classes que representam alguma tabela no banco de dados, com poderes de manipulação referentes a esse tratamento com o banco. Você pode encontrar, por default, as classes model dentro da pasta <code>app/Models</code>.</p>
+
+<h3 id="leanpub-auto-controller" class="subsection">Controller</h3>
+
+<p>A camada do Controller ou Controlador é a camada mais fina, digamos assim, pois deve receber a requisição e já demandar para o model em questão, caso necessário, e dado o retorno do model, o controller pega este retorno e entrega para a view ou, como em muitos casos, só carrega uma view caso não necessitemos de operações na camada do Model.</p>
+
+<p>A ideia pro controller é que ele seja o mais simples possivel, portanto, evite adicionar regras e complexidade em seus Controllers.</p>
+
+<p>Dentro do Laravel estes controllers encontram-se na pasta <code>app/Http/Controllers</code>.</p>
+
+<h3 id="leanpub-auto-view" class="subsection">View</h3>
+
+<p>A camada de View ou visualização é a camada de interação do usuário,  onde nossos templates vão existir, como as telas do nosso sistema e as páginas de nossos sites. </p>
+
+<p>Nesta camada, também, não é recomendado colocar regra de negócios, como por exemplo: consultas ao banco ou coisas deste tipo. Esta camada é exclusivamente para exibição de resultados e input de dados, via formulários, além de interações Javascripts e outros processos já esperados para uma melhor experiência do usuário.</p>
+
+<p>No Laravel, as views encontram-se na pasta <code>resources/views/</code>. As views do Laravel são compostas por um template engine, que falarei sobre ele mais a frente, chamado de <b>Blade</b>. O Blade visa simplificar a escrita de pontos dinâmicos em nossas views como o uso loops, condicionais, estrururas customizadas e muito mais.</p>
+
+<h2 id="leanpub-auto-roteiro-para-nosso-primeiro-hello-world" class="section">Roteiro para nosso primeiro Hello World</h2>
+
+<p>Para criarmos nosso hello world, vamos seguir o roteiro abaixo:</p>
+
+<ul>
+  <li>Criar um controller para execução, ao chamarmos nossa rota em questão;</li>
+  <li>Criar uma view para envio da nossa string: <code>Hello World</code> a ser exibida como resultado do acesso;</li>
+  <li>Criar nossa rota para chamada e acesso em nosso browser.</li>
+</ul>
+
+<p>A priore passos bem simples e que vão nos dar um panorama inicial do framework para a partir daí, seguirmos com os conceitos individualmente.</p>
+
+<h2 id="leanpub-auto-iniciando-hello-world" class="section">Iniciando Hello World</h2>
+
+<p>Acesse o projeto iniciado no capítulo passado pelo seu terminal ou cmd no Windows. Na certeza de está na raiz do seu projeto execute o seguinte comando abaixo:</p>
+
+<p><code>php artisan make:controller HelloWorldController</code></p>
+
+<p>Ao executar o comando acima teremos o seguinte resultado, pro sucesso da criação do nosso primeiro controller, exibido em nosso terminal ou cmd: <code>Controller &lt;CAMINHO_ATE_O_CONTROLLER&gt; created successfully.</code></p>
+
+<p>Após isso teremos o nosso controller criado dentro da pasta do nosso projeto, especificamente em: <code>app/Http/Controllers</code>. E o arquivo criado será: <code>HelloWorldController.php</code>. </p>
+
+<p>Não esqueça de acessar o projeto em seu editor ou IDE de código de sua preferência.</p>
+
+<p>PS.: Recomendo aqui, caso não tenha um em questão, o Visual Studio Code. Para baixar, acesse <b>code.visualstudio.com</b>.</p>
+
+<p>O código do nosso controller encontra-se abaixo, este código foi gerado junto com o arquivo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">HelloWorldController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">//</code>
+<code class="linenos">10 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O resultado acima é a classe do nosso controller, que estende do Controller base e já traz um import para nós, o nosso Request que também conheceremos ele no decorrer do nosso livro.</p>
+
+<p>Vamos criar nosso primeiro método para execução. Abaixo segue o conteúdo do nosso primeiro método:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nv">public</code> <code class="nv">function</code> <code class="nv">index</code><code class="ss">()</code>
+<code class="linenos">2 </code>{
+<code class="linenos">3 </code>	$<code class="nv">helloWorld</code> <code class="o">=</code> <code class="s1">'</code><code class="s">Hello World</code><code class="s1">'</code><code class="c1">;</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code>	<code class="k">return</code> <code class="nv">view</code><code class="ss">(</code><code class="s1">'</code><code class="s">hello_world.index</code><code class="s1">'</code>, <code class="nv">compact</code><code class="ss">(</code><code class="s1">'</code><code class="s">helloWorld</code><code class="s1">'</code><code class="ss">))</code><code class="c1">;</code>
+<code class="linenos">6 </code>}
+</pre></div>
+
+</figure>
+
+
+<p>Do método acima temos um ponto bem interessante, o retorno da função helper chamada <code>view</code> que recebe como primeiro parâmetro a view desejada e o segundo parâmetro um array associativo com os valores a serem enviados para esta view.</p>
+
+<p>Antes de entendermos como vamos criar a view, com base no primeiro parâmetro do helper <b>view()</b>, preciso te falar que a função compact é uma função do proprio PHP e que pega as variáveis informadas nesta função e joga dentro de um array associativo, respeitando o pensamento de: o nome da variável ser a chave associativa e o valor da variável será o valor desta chave no array criado. </p>
+
+<p>Exemplo, o compact acima, informado no segundo parâmetro do helper view(), terá como resultado o seguinte array associativo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>[
+<code class="linenos">2 </code>   'helloWorld' =&gt; 'Hello World'
+<code class="linenos">3 </code>]
+</pre></div>
+
+</figure>
+
+
+<p>Agora, como podemos criar nossa view de forma que o primeiro parâmetro da função helper <code>view</code> seja satisfeito? Vamos entender!</p>
+
+<p>Temos o seguinte valor: <code>hello_world.index</code>. </p>
+
+<p>A última parte da string acima, apresentada pós <code>.</code> , será o nome da nossa view e deve respeitar o seguinte nome de arquivo, se depois do ponto tenho <code>index</code> precisarei criar uma view chamada <code>index.blade.php</code> lá na pasta de views. </p>
+
+<p>Só que antes do ponto temos o valor <code>hello_world</code>, que neste caso será a pasta onde nosso <code>index.blade.php</code> estará ou será criado, então, no fim das contas precisaremos criar lá dentro da pasta <code>resources/views</code> uma pasta chamada <code>hello_world</code> e dentro desta pasta nosso arquivo <code>index.blade.php</code> chegando ao caminho completo e o arquivo: <code>resources/views/hello_world/index.blade.php</code>.</p>
+
+<blockquote>
+  <p>PS.: Se você quiser chamar uma view diretamente que esteja dentro da pasta de views, basta informar apenas o nome da view em questão. Se você tiver mais niveis, em questão de pastas, até chegar na view, é necessário informá-los até o arquivo da view em questão. Você não precisa informar o caminho base <b>resources/views</b> e nem a extensão do arquivos <b>.blade.php</b>, pois o Laravel já inclui automaticamente para você.</p>
+</blockquote>
+
+<p>Com isso crie o arquivo <code>index.blade.php</code> e sua pasta <code>hello_world</code> dentro da pasta <code>views</code>. Com o seguinte conteúdo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;h1&gt;</code><code class="cp">{{</code><code class="err">$</code><code class="nv">helloWorld</code><code class="cp">}}</code><code class="nt">&lt;/h1&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima temos, dentro do elemento <code>h1</code>, o nosso primeiro contato com o template engine Blade. Usamos acima a notação de print, chamada de interpolação nos template engines, abre <code>{{</code> fecha <code>}}</code>, dentro da nossa view e pegamos a nossa variável <code>$helloWorld</code> vinda lá do nosso controller e exibimos seu valor dentro da tag html do elemento h1.</p>
+
+<p>Agora, que já seguimos os dois passos iniciais do nosso roteiro, precisamos permitir o acesso e execução deste método, método index do nosso controller <b>HelloWorldController</b>, por parte dos nossos usuários mediante a liberação de uma url para acesso.</p>
+
+<p>Como faremos isso? Simples, no momento, vamos criar uma rota que apontará para o método do nosso controller! </p>
+
+<p>Vamos lá que vou te mostrar!</p>
+
+<p>Abra seu arquivo <code>web.php</code> que se encontra na pasta <code>routes</code> na raiz do projeto. </p>
+
+<p>Teremos o seguinte conteúdo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="cp">&lt;?php</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="k">use</code> <code class="nx">Illuminate\Support\Facades\Route</code><code class="p">;</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code><code class="nx">Route</code><code class="o">::</code><code class="na">get</code><code class="p">(</code><code class="s1">'/'</code><code class="p">,</code> <code class="k">function</code> <code class="p">()</code> <code class="p">{</code>
+<code class="linenos">6 </code>    <code class="k">return</code> <code class="nx">view</code><code class="p">(</code><code class="s1">'welcome'</code><code class="p">);</code>
+<code class="linenos">7 </code><code class="p">});</code>
+</pre></div>
+
+</figure>
+
+
+<p>Este arquivo web.php conterá todas as rotas da nossa aplicação, rotas estas que trabalham com a exibição de views dinâmicas em nosso projeto. Tudo que for UI ou User Interface(Interface do Usuário) terá suas rotas definidas neste arquivo.</p>
+
+<p>De cara já vemos a primeira definição de rota, a rota principal <code>/</code> que exibe a view <code>welcome.blade.php</code> , que está lá dentro da pasta de views. Esta rota é a rota executado ao acessarmos a página principal de uma aplicação Laravel recém instalada e que futuramente será nossa rota de entrada do site/loja. </p>
+
+<p>Agora vamos definir nossa rota de hello world.</p>
+
+<p>Adicione o código abaixo, após a definição da rota principal que já existe:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'hello-world'</code><code class="o">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">HelloWorldController</code><code class="nl">::class</code><code class="p">,</code><code class="s1">'index'</code><code class="o">\</code>
+<code class="linenos">2 </code><code class="cp">]</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima temos nossa primeira rota definida, a rota escolhida foi <code>hello-world</code> que executará o método index do controller HelloWorldController, beleza, como isto está definido? Vamos lá!</p>
+
+<p>O segundo parâmetro do método <code>get</code>, do <code>Route</code> , é o executavél para esta rota, que pode ser uma função anônima como vimos na definição da rota principal já existente ou um array que respeite <code>Controller, Método</code>. </p>
+
+<p>Existe ainda uma outra forma, que é usando uma string no formato <b>NamespaceAtéOController@Metodo</b>. Basicamente ficando como abaixo:</p>
+
+<p><code>Route::get('hello-world', '\\App\\Http\\Controllers\\HelloWorldController@index');</code></p>
+
+<p>Ao acessarmos em nosso browser a url http://127.0.0.1:8000/hello-world, o Laravel vai buscar por nossa rota internamente em sua coleção de rotas e ao encontrar uma rota que faça o match com <i>hello-world</i>, executará o segundo parâmetro desta rota encontrada, que como comentado pode ser uma funcão anônima ou um método de um controller ou resumindo um <code>Callable</code>, como fizemos a definição.</p>
+
+<p>Com nossa rota definda, chegamos ao passo 3 e final do nosso roteiro e já podemos iniciar nosso webserver, na raiz do projeto para o teste do nosso Hello World. </p>
+
+<p>Execute o comand abaixo em seu terminal ou cmd:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan serve
+</pre></div>
+
+</figure>
+
+
+<p>E acesse em seu browser <code>http://127.0.0.1:8000/hello-world</code>, onde teremos o resultado abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Iniciando Hello World (captura de tela: hello)" src="resources/.----images----hello.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>O Hello World em nossa tela!</p>
+
+<h2 id="leanpub-auto-concluses-1" class="section">Conclusões</h2>
+
+<p>Neste capítulo vimos diretamente o processo de expor uma rota para acesso via browser, a execução de nosso controller através do método index, bem como, a exibição do resultado em uma view.</p>
+
+<p>É claro que cada etapa destas carece de um pouco mais de informações, e também, é claro que cada etapa destas contêm diversos detalhes que serão necessários, para termos um melhor proveito do framework.</p>
+
+<p>A partir de agora iremos debsravar toda estas opções e outros pontos a mais que não foram diretamente mostrados aqui.</p>
+
+<p>Este capítulo serviu para te mostrar um panorama geral que será utilizado no decorrer de sua caminhada com o framework durante o desenvolvimento de suas aplicações, então, vamos continuando que temos bastante coisa para aprender ainda!</p>
+
+<p>Vamos continuar nossa jornada!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="laravel-12-introducao-e-instalacao.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">1. Laravel</span>
+  </a>
+  <a href="rotas-e-controllers.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">3. Rotas &amp; Controllers</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

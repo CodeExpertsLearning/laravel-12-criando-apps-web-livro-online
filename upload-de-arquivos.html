@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload de Arquivos no Laravel 12 | Livro Laravel 12</title>
+  <meta name="description" content="Faça upload de arquivos no Laravel 12: envio de fotos de produtos, armazenamento com Storage e exibição das imagens na aplicação.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/upload-de-arquivos.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/validacao.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/front-end-loja-blade-components.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Upload de Arquivos no Laravel 12 | Livro Laravel 12">
+  <meta property="og:description" content="Faça upload de arquivos no Laravel 12: envio de fotos de produtos, armazenamento com Storage e exibição das imagens na aplicação.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/upload-de-arquivos.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Upload de Arquivos no Laravel 12 | Livro Laravel 12">
+  <meta name="twitter:description" content="Faça upload de arquivos no Laravel 12: envio de fotos de produtos, armazenamento com Storage e exibição das imagens na aplicação.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Upload de Arquivos no Laravel 12","name":"Upload de Arquivos","description":"Faça upload de arquivos no Laravel 12: envio de fotos de produtos, armazenamento com Storage e exibição das imagens na aplicação.","url":"https://laravel.codeexperts.com.br/upload-de-arquivos.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/upload-de-arquivos.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":11,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 11: Upload de Arquivos","item":"https://laravel.codeexperts.com.br/upload-de-arquivos.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-conhecendo-upload-no-laravel'>Conhecendo Upload no Laravel</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-upload-fotos-produto'>Upload Fotos Produto</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-10'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 11</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-upload-de-arquivos" class="chapter !mt-2">Upload de Arquivos</h1>
+
+<p>Neste capítulo vamos entender como funciona o upload de arquivos no Laravel, criando o upload das fotos do produto além de entender um pouco do funcionamento geral e configurações de upload no Laravel.</p>
+
+<h2 id="leanpub-auto-conhecendo-upload-no-laravel" class="section">Conhecendo Upload no Laravel</h2>
+
+<p>Primeiramente podemos recuperar um arquivo, vindo de um input do tipo <code>file</code>, usando o método do request, o método <code>file</code>. Por exemplo: quando enviarmos lá da tela de editar o produto o campo fotos, podemos recuperar as informações como abaixo.</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">photos</code> <code class="o">=</code> <code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">file</code><code class="p">(</code><code class="s">'photos'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Poderíamos acessar também como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">photos</code> <code class="o">=</code> <code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">photos</code><code class="p">;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Este método irá retornar um objeto do tipo <code>Illuminate\Http\UploadedFile</code> com as informações do aquivo enviado. Onde poderemos recuperar diversas informações, como por exemplo o nome real do arquivo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">avatar</code><code class="o">-&gt;</code><code class="n">getClientOriginalName</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ou mesmo a extensão do arquivo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">avatar</code><code class="o">-&gt;</code><code class="n">extension</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Podemos de cara já realizar o upload  deste arquivo, sem muito esforço, simplesmente chamando o método <code>store</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">path</code> <code class="o">=</code> <code class="err">$</code><code class="n">avatar</code><code class="o">-&gt;</code><code class="kr">store</code><code class="p">(</code><code class="s">'products/photos'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>O método <code>store</code> por padrão pegará o caminho do drive default configurado lá no <code>filesystems.php</code> dentro da pasta <code>config</code> do projeto. E moverá a imagem para esta pasta padrão, criando a pasta <code>products/photos</code> se ela não existir e jogando nesta pasta nossos uploads.</p>
+
+<p>O Laravel já manda o arquivo com um nome modificado via hash para evitar conflitos de nome. O caminho padrão é <code>storage/app/private</code> mas se você quiser salvar em outro caminho, por disco, como é chamado a configuração, você precisa informar o segundo parâmetro.</p>
+
+<p>Por exemplo, vamos salvar as imagens no public da storage onde futuramente linkaremos com a pasta public do projeto. O disco que representa este caminho é chamado de <code>public</code> que aponta para <code>storage/app/public</code> e se quisermos referenciar ele, temos que chamar como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">ref</code> <code class="o">=</code> <code class="err">$</code><code class="n">photo</code><code class="o">-&gt;</code><code class="kr">store</code><code class="p">(</code><code class="s">'products/photos'</code><code class="p">,</code> <code class="s">'public'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>O retorno do método <code>store</code> é o nome da imagem mais a pasta, por exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>products/photos/loWy0OYzb5CDoyMEN1QGQ86jlyMCvJJmOfEDa5Ue.jpeg
+</pre></div>
+
+</figure>
+
+
+<p>Esse nome + caminho é o que salvaremos na coluna photo da tabela <code>product_photos</code>. Agora vamos conhecer as configurações de armazenamento lá no <code>filesystems.php</code>.</p>
+
+<p><b>config/filesystems.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">return</code> <code class="p">[</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="cm">/*</code>
+<code class="linenos"> 6 </code><code class="cm">    |--------------------------------------------------------------------------</code>
+<code class="linenos"> 7 </code><code class="cm">    | Default Filesystem Disk</code>
+<code class="linenos"> 8 </code><code class="cm">    |--------------------------------------------------------------------------</code>
+<code class="linenos"> 9 </code><code class="cm">    |</code>
+<code class="linenos">10 </code><code class="cm">    | Here you may specify the default filesystem disk that should be used</code>
+<code class="linenos">11 </code><code class="cm">    | by the framework. The "local" disk, as well as a variety of cloud</code>
+<code class="linenos">12 </code><code class="cm">    | based disks are available to your application for file storage.</code>
+<code class="linenos">13 </code><code class="cm">    |</code>
+<code class="linenos">14 </code><code class="cm">    */</code>
+<code class="linenos">15 </code>
+<code class="linenos">16 </code>    <code class="s1">'default'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'FILESYSTEM_DISK'</code><code class="p">,</code> <code class="s1">'local'</code><code class="p">),</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>    <code class="cm">/*</code>
+<code class="linenos">19 </code><code class="cm">    |--------------------------------------------------------------------------</code>
+<code class="linenos">20 </code><code class="cm">    | Filesystem Disks</code>
+<code class="linenos">21 </code><code class="cm">    |--------------------------------------------------------------------------</code>
+<code class="linenos">22 </code><code class="cm">    |</code>
+<code class="linenos">23 </code><code class="cm">    | Below you may configure as many filesystem disks as necessary, and you</code>
+<code class="linenos">24 </code><code class="cm">    | may even configure multiple disks for the same driver. Examples for</code>
+<code class="linenos">25 </code><code class="cm">    | most supported storage drivers are configured here for reference.</code>
+<code class="linenos">26 </code><code class="cm">    |</code>
+<code class="linenos">27 </code><code class="cm">    | Supported drivers: "local", "ftp", "sftp", "s3"</code>
+<code class="linenos">28 </code><code class="cm">    |</code>
+<code class="linenos">29 </code><code class="cm">    */</code>
+<code class="linenos">30 </code>
+<code class="linenos">31 </code>    <code class="s1">'disks'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos">32 </code>
+<code class="linenos">33 </code>        <code class="s1">'local'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos">34 </code>            <code class="s1">'driver'</code> <code class="o">=&gt;</code> <code class="s1">'local'</code><code class="p">,</code>
+<code class="linenos">35 </code>            <code class="s1">'root'</code> <code class="o">=&gt;</code> <code class="nx">storage_path</code><code class="p">(</code><code class="s1">'app/private'</code><code class="p">),</code>
+<code class="linenos">36 </code>            <code class="s1">'serve'</code> <code class="o">=&gt;</code> <code class="k">true</code><code class="p">,</code>
+<code class="linenos">37 </code>            <code class="s1">'throw'</code> <code class="o">=&gt;</code> <code class="k">false</code><code class="p">,</code>
+<code class="linenos">38 </code>            <code class="s1">'report'</code> <code class="o">=&gt;</code> <code class="k">false</code><code class="p">,</code>
+<code class="linenos">39 </code>        <code class="p">],</code>
+<code class="linenos">40 </code>
+<code class="linenos">41 </code>        <code class="s1">'public'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos">42 </code>            <code class="s1">'driver'</code> <code class="o">=&gt;</code> <code class="s1">'local'</code><code class="p">,</code>
+<code class="linenos">43 </code>            <code class="s1">'root'</code> <code class="o">=&gt;</code> <code class="nx">storage_path</code><code class="p">(</code><code class="s1">'app/public'</code><code class="p">),</code>
+<code class="linenos">44 </code>            <code class="s1">'url'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'APP_URL'</code><code class="p">)</code><code class="o">.</code><code class="s1">'/storage'</code><code class="p">,</code>
+<code class="linenos">45 </code>            <code class="s1">'visibility'</code> <code class="o">=&gt;</code> <code class="s1">'public'</code><code class="p">,</code>
+<code class="linenos">46 </code>            <code class="s1">'throw'</code> <code class="o">=&gt;</code> <code class="k">false</code><code class="p">,</code>
+<code class="linenos">47 </code>            <code class="s1">'report'</code> <code class="o">=&gt;</code> <code class="k">false</code><code class="p">,</code>
+<code class="linenos">48 </code>        <code class="p">],</code>
+<code class="linenos">49 </code>
+<code class="linenos">50 </code>        <code class="s1">'s3'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos">51 </code>            <code class="s1">'driver'</code> <code class="o">=&gt;</code> <code class="s1">'s3'</code><code class="p">,</code>
+<code class="linenos">52 </code>            <code class="s1">'key'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'AWS_ACCESS_KEY_ID'</code><code class="p">),</code>
+<code class="linenos">53 </code>            <code class="s1">'secret'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'AWS_SECRET_ACCESS_KEY'</code><code class="p">),</code>
+<code class="linenos">54 </code>            <code class="s1">'region'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'AWS_DEFAULT_REGION'</code><code class="p">),</code>
+<code class="linenos">55 </code>            <code class="s1">'bucket'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'AWS_BUCKET'</code><code class="p">),</code>
+<code class="linenos">56 </code>            <code class="s1">'url'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'AWS_URL'</code><code class="p">),</code>
+<code class="linenos">57 </code>            <code class="s1">'endpoint'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'AWS_ENDPOINT'</code><code class="p">),</code>
+<code class="linenos">58 </code>            <code class="s1">'use_path_style_endpoint'</code> <code class="o">=&gt;</code> <code class="nx">env</code><code class="p">(</code><code class="s1">'AWS_USE_PATH_STYLE_ENDPOINT'</code><code class="p">,</code> <code class="k">false</code><code class="p">),</code>
+<code class="linenos">59 </code>            <code class="s1">'throw'</code> <code class="o">=&gt;</code> <code class="k">false</code><code class="p">,</code>
+<code class="linenos">60 </code>            <code class="s1">'report'</code> <code class="o">=&gt;</code> <code class="k">false</code><code class="p">,</code>
+<code class="linenos">61 </code>        <code class="p">],</code>
+<code class="linenos">62 </code>
+<code class="linenos">63 </code>    <code class="p">],</code>
+<code class="linenos">64 </code>
+<code class="linenos">65 </code>    <code class="cm">/*</code>
+<code class="linenos">66 </code><code class="cm">    |--------------------------------------------------------------------------</code>
+<code class="linenos">67 </code><code class="cm">    | Symbolic Links</code>
+<code class="linenos">68 </code><code class="cm">    |--------------------------------------------------------------------------</code>
+<code class="linenos">69 </code><code class="cm">    |</code>
+<code class="linenos">70 </code><code class="cm">    | Here you may configure the symbolic links that will be created when the</code>
+<code class="linenos">71 </code><code class="cm">    | `storage:link` Artisan command is executed. The array keys should be</code>
+<code class="linenos">72 </code><code class="cm">    | the locations of the links and the values should be their targets.</code>
+<code class="linenos">73 </code><code class="cm">    |</code>
+<code class="linenos">74 </code><code class="cm">    */</code>
+<code class="linenos">75 </code>
+<code class="linenos">76 </code>    <code class="s1">'links'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos">77 </code>        <code class="nx">public_path</code><code class="p">(</code><code class="s1">'storage'</code><code class="p">)</code> <code class="o">=&gt;</code> <code class="nx">storage_path</code><code class="p">(</code><code class="s1">'app/public'</code><code class="p">),</code>
+<code class="linenos">78 </code>    <code class="p">],</code>
+<code class="linenos">79 </code>
+<code class="linenos">80 </code><code class="p">];</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que temos a chave default logo de cara, que espera o valor vindo lá do .env na variável <code>FILESYSTEM_DISK</code>, se ela não existir lá no .env, teremos por padrão o valor <code>local</code> como disco para salvarmos nossos arquivos.</p>
+
+<p>Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>'default' =&gt; env('FILESYSTEM_DISK', 'local'),
+</pre></div>
+
+</figure>
+
+
+<p>Logo, seguindo pelo arquivo, temos os discos (<b>disks</b>) disponíveis e configurados para armazenamento de arquivos. São eles:</p>
+
+<ul>
+  <li>
+<b>local</b>: pasta <code>app/private</code> dentro de <code>storage</code>;</li>
+  <li>
+<b>public</b>: pasta <code>app/public</code> dentro de <code>storage</code>;</li>
+  <li>
+<b>s3</b>: S3 AWS, configurações extras do seu bucket <code>S3</code> serão necessárias para armazenamento na nuvem.</li>
+</ul>
+
+<p>Veja os discos abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">'</code><code class="n">disks</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code>    <code class="p">'</code><code class="n">local</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos"> 4 </code>        <code class="p">'</code><code class="n">driver</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">'</code><code class="n">local</code><code class="p">',</code>
+<code class="linenos"> 5 </code>        <code class="p">'</code><code class="n">root</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">storage_path</code><code class="p">('</code><code class="n">app</code><code class="o">/</code><code class="n">private</code><code class="p">'),</code>
+<code class="linenos"> 6 </code>        <code class="p">'</code><code class="n">serve</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">true</code><code class="p">,</code>
+<code class="linenos"> 7 </code>        <code class="p">'</code><code class="n">throw</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">false</code><code class="p">,</code>
+<code class="linenos"> 8 </code>        <code class="p">'</code><code class="n">report</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">false</code><code class="p">,</code>
+<code class="linenos"> 9 </code>    <code class="p">],</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="p">'</code><code class="n">public</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos">12 </code>        <code class="p">'</code><code class="n">driver</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">'</code><code class="n">local</code><code class="p">',</code>
+<code class="linenos">13 </code>        <code class="p">'</code><code class="n">root</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">storage_path</code><code class="p">('</code><code class="n">app</code><code class="o">/</code><code class="n">public</code><code class="p">'),</code>
+<code class="linenos">14 </code>        <code class="p">'</code><code class="n">url</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">env</code><code class="p">('</code><code class="n">APP_URL</code><code class="p">').'</code><code class="o">/</code><code class="n">storage</code><code class="p">',</code>
+<code class="linenos">15 </code>        <code class="p">'</code><code class="n">visibility</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">'</code><code class="n">public</code><code class="p">',</code>
+<code class="linenos">16 </code>        <code class="p">'</code><code class="n">throw</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">false</code><code class="p">,</code>
+<code class="linenos">17 </code>        <code class="p">'</code><code class="n">report</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">false</code><code class="p">,</code>
+<code class="linenos">18 </code>    <code class="p">],</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>    <code class="p">'</code><code class="n">s3</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">[</code>
+<code class="linenos">21 </code>        <code class="p">'</code><code class="n">driver</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="p">'</code><code class="n">s3</code><code class="p">',</code>
+<code class="linenos">22 </code>        <code class="p">'</code><code class="n">key</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">env</code><code class="p">('</code><code class="n">AWS_ACCESS_KEY_ID</code><code class="p">'),</code>
+<code class="linenos">23 </code>        <code class="p">'</code><code class="n">secret</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">env</code><code class="p">('</code><code class="n">AWS_SECRET_ACCESS_KEY</code><code class="p">'),</code>
+<code class="linenos">24 </code>        <code class="p">'</code><code class="n">region</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">env</code><code class="p">('</code><code class="n">AWS_DEFAULT_REGION</code><code class="p">'),</code>
+<code class="linenos">25 </code>        <code class="p">'</code><code class="n">bucket</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">env</code><code class="p">('</code><code class="n">AWS_BUCKET</code><code class="p">'),</code>
+<code class="linenos">26 </code>        <code class="p">'</code><code class="n">url</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">env</code><code class="p">('</code><code class="n">AWS_URL</code><code class="p">'),</code>
+<code class="linenos">27 </code>        <code class="p">'</code><code class="n">endpoint</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">env</code><code class="p">('</code><code class="n">AWS_ENDPOINT</code><code class="p">'),</code>
+<code class="linenos">28 </code>        <code class="p">'</code><code class="n">use_path_style_endpoint</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">env</code><code class="p">('</code><code class="n">AWS_USE_PATH_STYLE_ENDPOINT</code><code class="p">',</code> <code class="n">false</code><code class="p">),</code>
+<code class="linenos">29 </code>        <code class="p">'</code><code class="n">throw</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">false</code><code class="p">,</code>
+<code class="linenos">30 </code>        <code class="p">'</code><code class="n">report</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">false</code><code class="p">,</code>
+<code class="linenos">31 </code>    <code class="p">],</code>
+<code class="linenos">32 </code><code class="p">],</code>
+</pre></div>
+
+</figure>
+
+
+<p>Cada um têm o nome do driver, o caminho, url e a visibilidade, entretanto, o S3, como é um servidor e serviço remoto e ainda privado necessita de configurações extras para que você possa realizar o upload neste disco.</p>
+
+<p>Na última configuração do arquivo, temos a possibilidade de definir caminhos para a linkagem desses caminhos na pasta public do projeto usando o comando:<code>php artisan storage:link</code>. Realizaremos este processo mais a frente mas se você quiser que mais links simbólicos sejam criados no momento desta execução, você pode especificar o caminho no array de configuração abaixo. Sendo a chave o caminho do link simbólico e o valor o caminho para onde link simbólico apontará:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>'links' =&gt; [
+<code class="linenos">2 </code>    public_path('storage') =&gt; storage_path('app/public'),
+<code class="linenos">3 </code>],
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que a config já traz a possibilidade de criarmos um link simbólico chamado de <code>storage</code> na pasta public do projeto e este link simbólico apontará para, a partir da raiz do projeto, <code>storage/app/public</code>.</p>
+
+<h2 id="leanpub-auto-upload-fotos-produto" class="section">Upload Fotos Produto</h2>
+
+<p>Vamos a adição dos uploads para as fotos do produto. Insumos que formos precisando e que eu já tiver comentado em outros capítulos irei apenas deixar os códigos aqui para leitura e cópia.</p>
+
+<p>Primeiramente vamos criar um controller exclusivo para as fotos do produto. Criamos nosso controller com o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:controller Admin/ProductPhotoController
+</pre></div>
+
+</figure>
+
+
+<p>Aproveite e já crie um form request para adicionarmos as validações para as fotos enviadas via upload. Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:request ProductPhotoRequest
+</pre></div>
+
+</figure>
+
+
+<p>Veja o conteúdo do request recém criada, onde adicionamos para o campo foto a validação para images:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Foundation</code>\<code class="n">Http</code>\<code class="n">FormRequest</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">ProductPhotoRequest</code> <code class="k">extends</code> <code class="n">FormRequest</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Determine</code> <code class="k">if</code> <code class="n">the</code> <code class="n">user</code> <code class="k">is</code> <code class="n">authorized</code> <code class="n">to</code> <code class="n">make</code> <code class="n">this</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*/</code>
+<code class="linenos">12 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">authorize</code><code class="p">():</code> <code class="nb nb-Type">bool</code>
+<code class="linenos">13 </code>    <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="bp">true</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">/**</code>
+<code class="linenos">18 </code>     <code class="o">*</code> <code class="n">Get</code> <code class="n">the</code> <code class="n">validation</code> <code class="n">rules</code> <code class="n">that</code> <code class="n">apply</code> <code class="n">to</code> <code class="n">the</code> <code class="n">request</code><code class="o">.</code>
+<code class="linenos">19 </code>     <code class="o">*</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> <code class="n">array</code><code class="o">&lt;</code><code class="n">string</code><code class="p">,</code> \<code class="n">Illuminate</code>\<code class="n">Contracts</code>\<code class="n">Validation</code>\<code class="n">ValidationRule</code><code class="o">|</code><code class="n">array</code><code class="o">&lt;</code><code class="n">m</code>\
+<code class="linenos">21 </code><code class="n">ixed</code><code class="o">&gt;|</code><code class="n">string</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>     <code class="o">*/</code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">rules</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">26 </code>            <code class="s1">'photos.*'</code> <code class="o">=&gt;</code> <code class="p">[</code><code class="s1">'image'</code><code class="p">]</code>
+<code class="linenos">27 </code>        <code class="p">];</code>
+<code class="linenos">28 </code>    <code class="p">}</code>
+<code class="linenos">29 </code>
+<code class="linenos">30 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">messages</code><code class="p">():</code> <code class="n">array</code>
+<code class="linenos">31 </code>    <code class="p">{</code>
+<code class="linenos">32 </code>        <code class="k">return</code><code class="p">[</code>
+<code class="linenos">33 </code>            <code class="s1">'image'</code> <code class="o">=&gt;</code> <code class="s1">'Existe uma imagem inválida dentre as que você está tentando </code><code class="se">\</code>
+<code class="linenos">34 </code><code class="s1">enviar...'</code>
+<code class="linenos">35 </code>        <code class="p">];</code>
+<code class="linenos">36 </code>    <code class="p">}</code>
+<code class="linenos">37 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Aqui entra um pequeno detalhe importante. Como vamos receber um array com várias imagens por conta da possibilidade de escolha de múltiplas fotos, precisamos informar a notação <code>.*</code> na chave <code>photos</code>. Essa notação indica ao Laravel que valide individualmente cada arquivo no array que virá, via requisição, contendo as fotos escolhidas.</p>
+
+<p>Vamos começar a montar nosso controller. Aqui teremos mais do que já vimos então serei bem direto nos pontos mostrados aqui. Segue nosso index no ProductPhotoController:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">(</code><code class="n">Product</code> <code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'products.photos-upload'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'product'</code><code class="p">));</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Aqui têm um ponto importante, como vamos aninhar as rotas de fotos sob as rotas de produtos vamos precisar sempre da referência do Produto pai referente ao processo feito com a(s) foto(s).</p>
+
+<p>Vamos ao nosso método store:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">store</code><code class="o">(</code><code class="nt">Product</code> <code class="o">$</code><code class="nt">product</code><code class="o">,</code> <code class="nt">ProductPhotoRequest</code> <code class="o">$</code><code class="nt">request</code><code class="o">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">$photos</code> <code class="err">=</code> <code class="err">$request-&gt;validated('photos')</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="err">if(!$photos)</code> <code class="err">{</code>
+<code class="linenos"> 6 </code>        <code class="err">throw</code> <code class="n">ValidationException</code><code class="p">:</code><code class="o">:</code><code class="nf">withMessages</code><code class="p">(</code><code class="cp">[</code>
+<code class="linenos"> 7 </code>            <code class="s1">'photos.*'</code> <code class="o">=&gt;</code> <code class="s1">'Selecione as fotos pro produto primeiro...'</code><code class="p">,</code>
+<code class="linenos"> 8 </code>        <code class="cp">]</code><code class="p">);</code>
+<code class="linenos"> 9 </code>    <code class="p">}</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="o">$</code><code class="nt">photosReference</code> <code class="o">=</code> <code class="cp">[]</code><code class="o">;</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="nt">foreach</code><code class="o">($</code><code class="nt">photos</code> <code class="nt">as</code> <code class="o">$</code><code class="nt">photo</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">14 </code>        <code class="err">$photosReference</code><code class="cp">[]</code> <code class="err">=</code> <code class="cp">[</code><code class="s1">'photo'</code> <code class="o">=&gt;</code> <code class="nv">$photo</code><code class="o">-&gt;</code><code class="nx nx-Member">store</code><code class="p">(</code><code class="s1">'product/photos'</code><code class="p">,</code> <code class="s1">'public'</code><code class="p">)</code><code class="cp">]</code><code class="p">;</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">photos</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">createMany</code><code class="o">($</code><code class="nt">photosReference</code><code class="o">);</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="nt">session</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">flash</code><code class="o">(</code><code class="s1">'success'</code><code class="o">,</code> <code class="s1">'Fotos upada com sucesso!'</code><code class="o">);</code>
+<code class="linenos">20 </code>    <code class="nt">return</code> <code class="nt">redirect</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">back</code><code class="o">();</code>
+<code class="linenos">21 </code><code class="err">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>No trecho acima faço uma validação para o não envio de fotos, por alguma razão a notação de <code>.*</code> não pega no array vazio pro required e individualmente em cada linha. Poderia fazer de outras formas mas esta resolve bem e é algo que já usamos lá no login.</p>
+
+<p>Como recebemos um array de fotos, iteramos sob este array e realizamos o upload como comentado lá no ínicio do capítulo. Aqui têm um ponto bem importante, perceba que monto um array com o retorno do método store e armazeno isso na chave ‘photo’ e criando uma lista de arrays com o formato abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>[
+<code class="linenos">2 </code>    ['photo' =&gt; '...'],
+<code class="linenos">3 </code>    ['photo' =&gt; '...'],
+<code class="linenos">4 </code>]
+</pre></div>
+
+</figure>
+
+
+<p>Dessa forma consigo utilizar o método createMany através do método de ligação do produto com fotos. O método <code>createMany</code> me permite criar vários dados de uma vez, respeitando a mesma ideia do create mas contendo uma coleção de arrays e inserindo todos de uma vez.</p>
+
+<p>Basea-se no array exemplo que mostrei acima, onde teremos todas as fotos(referência) salvas na base e já pegando o ID do Produto pai por conta da ligação.</p>
+
+<blockquote>
+  <p>PS.: Perceba que aqui já começo a colocar as mensagens na sessão flash e mais a frente iremos criar nosso trecho de exibição dessas mensagens nas telas.</p>
+</blockquote>
+
+<p>Vamos ao método <code>destroy</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">destroy</code><code class="o">(</code><code class="nt">Product</code> <code class="o">$</code><code class="nt">product</code><code class="o">,</code> <code class="nt">string</code> <code class="o">$</code><code class="nt">photo</code><code class="o">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">$photo</code> <code class="err">=</code> <code class="err">$product-&gt;photos()-&gt;findOrFail($photo)</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="err">$disk</code> <code class="err">=</code> <code class="n">Storage</code><code class="p">:</code><code class="o">:</code><code class="nf">disk</code><code class="p">(</code><code class="s1">'public'</code><code class="p">);</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="err">if($disk-&gt;exists($photo-&gt;photo))</code> <code class="err">{</code>
+<code class="linenos"> 8 </code>        <code class="err">$disk-&gt;delete($photo-&gt;photo)</code><code class="p">;</code>
+<code class="linenos"> 9 </code>    <code class="p">}</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="o">$</code><code class="nt">photo-</code><code class="o">&gt;</code><code class="nt">delete</code><code class="o">();</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="nt">session</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">flash</code><code class="o">(</code><code class="s1">'success'</code><code class="o">,</code> <code class="s1">'Foto removida com sucesso!'</code><code class="o">);</code>
+<code class="linenos">14 </code>    <code class="nt">return</code> <code class="nt">redirect</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">back</code><code class="o">();</code>
+<code class="linenos">15 </code><code class="err">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Aqui buscamos a fotos por meio da ligação com produto, e o processo de remoção envolve: </p>
+
+<ul>
+  <li>Remover a foto da pasta;</li>
+  <li>Remover a referência do banco de dados.</li>
+</ul>
+
+<p>O método do Storage é bem descritivo, onde podemos escolher um disco e realizar checks e ações nos arquivos deste disco. Aqui verificamos a existência da imagem no disco <code>public</code> e existindo remover ela com o método <code>delete</code> e passando a referência da imagem salva na coluna <code>photo</code>.</p>
+
+<p>Segue abaixo o controller na íntegra para consulta e verificação dos imports também:</p>
+
+<p><code>ProductPhotoController</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Admin</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code>\<code class="n">ProductPhotoRequest</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">Product</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Validation</code>\<code class="n">ValidationException</code><code class="p">;</code>
+<code class="linenos"> 9 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos">10 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">Facades</code>\<code class="n">Storage</code><code class="p">;</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code><code class="k">class</code> <code class="n">ProductPhotoController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">13 </code><code class="p">{</code>
+<code class="linenos">14 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">(</code><code class="n">Product</code> <code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'products.photos-upload'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'product'</code><code class="p">));</code>
+<code class="linenos">17 </code>    <code class="p">}</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">store</code><code class="p">(</code><code class="n">Product</code> <code class="o">$</code><code class="n">product</code><code class="p">,</code> <code class="n">ProductPhotoRequest</code> <code class="o">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos">20 </code>    <code class="p">{</code>
+<code class="linenos">21 </code>        <code class="o">$</code><code class="n">photos</code> <code class="o">=</code> <code class="o">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">validated</code><code class="p">(</code><code class="s1">'photos'</code><code class="p">);</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>        <code class="k">if</code><code class="p">(</code><code class="o">!$</code><code class="n">photos</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">24 </code>            <code class="n">throw</code> <code class="n">ValidationException</code><code class="p">::</code><code class="n">withMessages</code><code class="p">([</code>
+<code class="linenos">25 </code>                <code class="s1">'photos.*'</code> <code class="o">=&gt;</code> <code class="s1">'Selecione as fotos pro produto primeiro...'</code><code class="p">,</code>
+<code class="linenos">26 </code>            <code class="p">]);</code>
+<code class="linenos">27 </code>        <code class="p">}</code>
+<code class="linenos">28 </code>
+<code class="linenos">29 </code>        <code class="o">$</code><code class="n">photosReference</code> <code class="o">=</code> <code class="p">[];</code>
+<code class="linenos">30 </code>
+<code class="linenos">31 </code>        <code class="n">foreach</code><code class="p">(</code><code class="o">$</code><code class="n">photos</code> <code class="k">as</code> <code class="o">$</code><code class="n">photo</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">32 </code>            <code class="o">$</code><code class="n">photosReference</code><code class="p">[]</code> <code class="o">=</code> <code class="p">[</code><code class="s1">'photo'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">photo</code><code class="o">-&gt;</code><code class="n">store</code><code class="p">(</code><code class="s1">'product/photos'</code><code class="p">,</code> <code class="s1">'public</code><code class="se">\</code>
+<code class="linenos">33 </code><code class="s1">'</code><code class="p">)];</code>
+<code class="linenos">34 </code>        <code class="p">}</code>
+<code class="linenos">35 </code>
+<code class="linenos">36 </code>        <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">photos</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">createMany</code><code class="p">(</code><code class="o">$</code><code class="n">photosReference</code><code class="p">);</code>
+<code class="linenos">37 </code>
+<code class="linenos">38 </code>        <code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">flash</code><code class="p">(</code><code class="s1">'success'</code><code class="p">,</code> <code class="s1">'Fotos upada com sucesso!'</code><code class="p">);</code>
+<code class="linenos">39 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">back</code><code class="p">();</code>
+<code class="linenos">40 </code>    <code class="p">}</code>
+<code class="linenos">41 </code>
+<code class="linenos">42 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">destroy</code><code class="p">(</code><code class="n">Product</code> <code class="o">$</code><code class="n">product</code><code class="p">,</code> <code class="n">string</code> <code class="o">$</code><code class="n">photo</code><code class="p">)</code>
+<code class="linenos">43 </code>    <code class="p">{</code>
+<code class="linenos">44 </code>        <code class="o">$</code><code class="n">photo</code> <code class="o">=</code> <code class="o">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">photos</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">findOrFail</code><code class="p">(</code><code class="o">$</code><code class="n">photo</code><code class="p">);</code>
+<code class="linenos">45 </code>
+<code class="linenos">46 </code>        <code class="o">$</code><code class="n">disk</code> <code class="o">=</code> <code class="n">Storage</code><code class="p">::</code><code class="n">disk</code><code class="p">(</code><code class="s1">'public'</code><code class="p">);</code>
+<code class="linenos">47 </code>
+<code class="linenos">48 </code>        <code class="k">if</code><code class="p">(</code><code class="o">$</code><code class="n">disk</code><code class="o">-&gt;</code><code class="n">exists</code><code class="p">(</code><code class="o">$</code><code class="n">photo</code><code class="o">-&gt;</code><code class="n">photo</code><code class="p">))</code> <code class="p">{</code>
+<code class="linenos">49 </code>            <code class="o">$</code><code class="n">disk</code><code class="o">-&gt;</code><code class="n">delete</code><code class="p">(</code><code class="o">$</code><code class="n">photo</code><code class="o">-&gt;</code><code class="n">photo</code><code class="p">);</code>
+<code class="linenos">50 </code>        <code class="p">}</code>
+<code class="linenos">51 </code>
+<code class="linenos">52 </code>        <code class="o">$</code><code class="n">photo</code><code class="o">-&gt;</code><code class="n">delete</code><code class="p">();</code>
+<code class="linenos">53 </code>
+<code class="linenos">54 </code>        <code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">flash</code><code class="p">(</code><code class="s1">'success'</code><code class="p">,</code> <code class="s1">'Foto removida com sucesso!'</code><code class="p">);</code>
+<code class="linenos">55 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">back</code><code class="p">();</code>
+<code class="linenos">56 </code>    <code class="p">}</code>
+<code class="linenos">57 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Vamos para nossa tela de upload, depois adicionamos nossas rotas.</p>
+
+<p>Nossa view da tela para upload conterá um pouco de javascript e muito tailwindcss. Recomendo fortemente que tente lê a parte das classes do tailwindcss para entender bem os estilos ali aplicados e como comentei anteriormente o tailwind é focado no baixo nível, cada classe está mais perto do que é o estilo do que outros frameworks css.</p>
+
+<p>Deixo abaixo a view completo e vamos aos pontos importantes:</p>
+
+<p>View - <code>resources/views/products/photos-upload.blade.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="n">extends</code><code class="p">(</code><code class="err">'</code><code class="n">layouts</code><code class="p">.</code><code class="n">app</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="p">@</code><code class="n">section</code><code class="p">(</code><code class="err">'</code><code class="n">content</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 4 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"mb-10"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>        <code class="o">&amp;</code><code class="n">raquo</code><code class="p">;</code> <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{route('products.edit', ['product' =&gt; $product-&gt;id])}}"</code> <code class="n">cl</code>\
+<code class="linenos"> 6 </code><code class="n">ass</code><code class="o">=</code><code class="s">"text-sm underline"</code><code class="o">&gt;</code><code class="n">Edição</code> <code class="n">Produto</code><code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos"> 7 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mx-auto"</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code>        <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('photos.store', ['product' =&gt; $product-&gt;id]) }}"</code> <code class="n">meth</code>\
+<code class="linenos">10 </code><code class="n">od</code><code class="o">=</code><code class="s">"post"</code> <code class="n">enctype</code><code class="o">=</code><code class="s">"multipart/form-data"</code><code class="o">&gt;</code>
+<code class="linenos">11 </code>            <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>                <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('photos.*') text-red-900 @enderror"</code><code class="o">&gt;</code>\
+<code class="linenos">15 </code><code class="n">Selecione</code> <code class="n">as</code> <code class="n">fotos</code> <code class="k">do</code> <code class="n">produto</code> <code class="nl">abaixo</code><code class="p">:</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">16 </code>                <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"file"</code> <code class="n">name</code><code class="o">=</code><code class="s">"photos[]"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border \</code>
+<code class="linenos">17 </code><code class="s">@error('photos.*') border-red-900 @else border-gray-900 @enderror"</code> <code class="n">multiple</code> <code class="n">required</code>\
+<code class="linenos">18 </code><code class="o">&gt;</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>                <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">photos</code><code class="p">.</code><code class="o">*</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">21 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red\</code>
+<code class="linenos">22 </code><code class="s">-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">23 </code>                <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">24 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">25 </code>
+<code class="linenos">26 </code>
+<code class="linenos">27 </code>            <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded te\</code>
+<code class="linenos">28 </code><code class="s">xt-white font-thin"</code><code class="o">&gt;</code><code class="n">Salvar</code> <code class="n">Fotos</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">29 </code>        <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">30 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">31 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mx-auto mt-10"</code><code class="o">&gt;</code>
+<code class="linenos">32 </code>        <code class="p">@</code><code class="k">if</code><code class="p">(</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">photos</code><code class="o">-&gt;</code><code class="n">count</code><code class="p">())</code>
+<code class="linenos">33 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"grid grid-cols-5 gap-x-3 border-t border-gray-400 py-4"</code><code class="o">&gt;</code>
+<code class="linenos">34 </code>                <code class="p">@</code><code class="n">foreach</code><code class="p">(</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">photos</code> <code class="n">as</code> <code class="n">$photo</code><code class="p">)</code>
+<code class="linenos">35 </code>                    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"relative group"</code><code class="o">&gt;</code>
+<code class="linenos">36 </code>                        <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{route('photos.destroy', ['product' =&gt; $produ\</code>
+<code class="linenos">37 </code><code class="s">ct-&gt;id, 'photo' =&gt; $photo-&gt;id])}}"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"submitDestroy{{$photo-&gt;id}}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code><code class="p">@</code><code class="n">c</code>\
+<code class="linenos">38 </code><code class="n">srf</code> <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">DELETE</code><code class="err">'</code><code class="p">)</code><code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">39 </code>
+<code class="linenos">40 </code>                        <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"absolute top-1 right-1 text-white bg-red-700 \</code>
+<code class="linenos">41 </code><code class="s">p-2 rounded cursor-pointer hidden group-hover:block"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"destroyPhoto"</code> <code class="n">data</code><code class="o">-</code><code class="n">photo</code><code class="o">=</code><code class="s">"{\</code>
+<code class="linenos">42 </code><code class="s">{$photo-&gt;id}}"</code><code class="o">&gt;</code>
+<code class="linenos">43 </code>
+<code class="linenos">44 </code>                            <code class="o">&lt;</code><code class="n">svg</code> <code class="n">xmlns</code><code class="o">=</code><code class="s">"http://www.w3.org/2000/svg"</code> <code class="n">fill</code><code class="o">=</code><code class="s">"none"</code> <code class="n">view</code>\
+<code class="linenos">45 </code><code class="n">Box</code><code class="o">=</code><code class="s">"0 0 24 24"</code> <code class="n">stroke</code><code class="o">-</code><code class="n">width</code><code class="o">=</code><code class="s">"1.5"</code> <code class="n">stroke</code><code class="o">=</code><code class="s">"currentColor"</code> <code class="k">class</code><code class="o">=</code><code class="s">"size-6"</code><code class="o">&gt;</code>
+<code class="linenos">46 </code>                                <code class="o">&lt;</code><code class="n">path</code> <code class="n">stroke</code><code class="o">-</code><code class="n">linecap</code><code class="o">=</code><code class="s">"round"</code> <code class="n">stroke</code><code class="o">-</code><code class="n">linejoin</code><code class="o">=</code><code class="s">"round"</code>\
+<code class="linenos">47 </code> <code class="n">d</code><code class="o">=</code><code class="s">"m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.16\</code>
+<code class="linenos">48 </code><code class="s">5L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5\</code>
+<code class="linenos">49 </code><code class="s">.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0\</code>
+<code class="linenos">50 </code><code class="s">a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 \</code>
+<code class="linenos">51 </code><code class="s">0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"</code> <code class="o">/</code>\
+<code class="linenos">52 </code><code class="o">&gt;</code>
+<code class="linenos">53 </code>                              <code class="o">&lt;/</code><code class="n">svg</code><code class="o">&gt;</code>
+<code class="linenos">54 </code>
+<code class="linenos">55 </code>                        <code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">56 </code>
+<code class="linenos">57 </code>                        <code class="o">&lt;</code><code class="n">img</code> <code class="n">src</code><code class="o">=</code><code class="s">"{{asset('storage/' . $photo-&gt;photo)}}"</code> <code class="n">alt</code><code class="o">=</code><code class="s">""</code> <code class="n">clas</code>\
+<code class="linenos">58 </code><code class="n">s</code><code class="o">=</code><code class="s">"p-1 rounded shadow bg-white"</code><code class="o">&gt;</code>
+<code class="linenos">59 </code>                    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">60 </code>                <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">61 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">62 </code>        <code class="p">@</code><code class="k">else</code>
+<code class="linenos">63 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-4 text-red-700"</code><code class="o">&gt;</code>
+<code class="linenos">64 </code>            <code class="n">Sem</code> <code class="n">fotos</code> <code class="n">para</code> <code class="n">este</code> <code class="n">produto</code><code class="o">!</code>
+<code class="linenos">65 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">66 </code>        <code class="p">@</code><code class="n">endif</code>
+<code class="linenos">67 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">68 </code>
+<code class="linenos">69 </code>    <code class="p">@</code><code class="n">push</code><code class="p">(</code><code class="err">'</code><code class="n">scripts</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">70 </code>    <code class="o">&lt;</code><code class="n">script</code><code class="o">&gt;</code>
+<code class="linenos">71 </code>        <code class="k">const</code> <code class="n">button</code> <code class="o">=</code> <code class="n">document</code><code class="p">.</code><code class="n">querySelectorAll</code><code class="p">(</code><code class="err">'</code><code class="n">button</code><code class="err">#</code><code class="n">destroyPhoto</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">72 </code>
+<code class="linenos">73 </code>        <code class="n">button</code><code class="p">.</code><code class="n">forEach</code><code class="p">(</code><code class="n">el</code> <code class="o">=&gt;</code> <code class="p">{</code>
+<code class="linenos">74 </code>            <code class="n">console</code><code class="p">.</code><code class="n">log</code><code class="p">(</code><code class="n">el</code><code class="p">)</code>
+<code class="linenos">75 </code>            <code class="n">el</code><code class="p">.</code><code class="n">addEventListener</code><code class="p">(</code><code class="err">'</code><code class="n">click</code><code class="err">'</code><code class="p">,</code> <code class="n">e</code> <code class="o">=&gt;</code> <code class="p">{</code>
+<code class="linenos">76 </code>                <code class="n">e</code><code class="p">.</code><code class="n">preventDefault</code><code class="p">();</code>
+<code class="linenos">77 </code>
+<code class="linenos">78 </code>                <code class="k">if</code><code class="p">(</code><code class="o">!</code><code class="n">confirm</code><code class="p">(</code><code class="err">'</code><code class="n">Deseja</code> <code class="n">mesmo</code> <code class="n">remover</code> <code class="n">a</code> <code class="n">foto</code><code class="o">?</code><code class="err">'</code><code class="p">))</code> <code class="k">return</code><code class="p">;</code>
+<code class="linenos">79 </code>
+<code class="linenos">80 </code>                <code class="k">const</code> <code class="n">photoId</code> <code class="o">=</code> <code class="n">el</code><code class="p">.</code><code class="n">dataset</code><code class="p">.</code><code class="n">photo</code><code class="p">;</code>
+<code class="linenos">81 </code>
+<code class="linenos">82 </code>                <code class="n">document</code><code class="p">.</code><code class="n">querySelector</code><code class="p">(</code><code class="err">`</code><code class="n">form</code><code class="err">#</code><code class="n">submitDestroy$</code><code class="p">{</code><code class="n">photoId</code><code class="p">}</code><code class="err">`</code><code class="p">).</code><code class="n">submit</code><code class="p">();</code>
+<code class="linenos">83 </code>            <code class="p">})</code>
+<code class="linenos">84 </code>        <code class="p">});</code>
+<code class="linenos">85 </code>    <code class="o">&lt;/</code><code class="n">script</code><code class="o">&gt;</code>
+<code class="linenos">86 </code>    <code class="p">@</code><code class="n">endpush</code>
+<code class="linenos">87 </code><code class="p">@</code><code class="n">endsection</code>
+</pre></div>
+
+</figure>
+
+
+<p>Um panorâma geral dessa tela, nela temos tanto o formulário para upload como a listagem das fotos deste produto. As fotos do produto pego a partir da referência via ligação.</p>
+
+<p>Vou destacar abaixo inicialmente o formulário da página:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('photos.store', ['product' =&gt; $product-&gt;id]) }}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"post\</code>
+<code class="linenos"> 2 </code><code class="s">"</code> <code class="n">enctype</code><code class="o">=</code><code class="s">"multipart/form-data"</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>    <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos"> 6 </code>        <code class="o">&lt;</code><code class="n">label</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mb-2 @error('photos.*') text-red-900 @enderror"</code><code class="o">&gt;</code><code class="n">Selecion</code>\
+<code class="linenos"> 7 </code><code class="n">e</code> <code class="n">as</code> <code class="n">fotos</code> <code class="k">do</code> <code class="n">produto</code> <code class="nl">abaixo</code><code class="p">:</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>        <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"file"</code> <code class="n">name</code><code class="o">=</code><code class="s">"photos[]"</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border @error('\</code>
+<code class="linenos"> 9 </code><code class="s">photos.*') border-red-900 @else border-gray-900 @enderror"</code> <code class="n">multiple</code> <code class="n">required</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>        <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">photos</code><code class="p">.</code><code class="o">*</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">12 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg-red-400 tex\</code>
+<code class="linenos">13 </code><code class="s">t-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>        <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">15 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>    <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-white\</code>
+<code class="linenos">19 </code><code class="s"> font-thin"</code><code class="o">&gt;</code><code class="n">Salvar</code> <code class="n">Fotos</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">20 </code><code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que na diretiva <code>@error</code> chamo exatamente a chave como usei na validação: <code>photos.*</code>. Desta forma pegamos a mensagem corretamente para a validação dos itens como imagem válidas.</p>
+
+<p>Nosso input permite upload múltiple por meio do atributo <code>multiple</code> e o nome do nosso input respeita a notação para enviarmos os itens como array na requisição: <code>name="photos[]"</code>.</p>
+
+<p>Acima destaquei os principais pontos, não esqueça de pegar o trecho e executar localmente e entender ou rever mais nuances aqui existentes neta tela.</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Upload Fotos Produto (captura de tela: tela upload)" src="resources/.----images----tela-upload.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>A tela ainda possui um trecho onde exibimos as imagens, se existirem, para o produto escolhido. Vamos ao trecho:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="k">if</code><code class="p">(</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">photos</code><code class="o">-&gt;</code><code class="n">count</code><code class="p">())</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"grid grid-cols-5 gap-x-3 border-t border-gray-400 py-4"</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>        <code class="p">@</code><code class="n">foreach</code><code class="p">(</code><code class="n">$product</code><code class="o">-&gt;</code><code class="n">photos</code> <code class="n">as</code> <code class="n">$photo</code><code class="p">)</code>
+<code class="linenos"> 4 </code>            <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"relative group"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>                <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{route('photos.destroy', ['product' =&gt; $product-&gt;id, \</code>
+<code class="linenos"> 6 </code><code class="s">'photo' =&gt; $photo-&gt;id])}}"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"submitDestroy{{$photo-&gt;id}}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code><code class="p">@</code><code class="n">csrf</code> <code class="p">@</code><code class="n">met</code>\
+<code class="linenos"> 7 </code><code class="n">hod</code><code class="p">(</code><code class="err">'</code><code class="n">DELETE</code><code class="err">'</code><code class="p">)</code><code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>                <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"absolute top-1 right-1 text-white bg-red-700 p-2 roun\</code>
+<code class="linenos">10 </code><code class="s">ded cursor-pointer hidden group-hover:block"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"destroyPhoto"</code> <code class="n">data</code><code class="o">-</code><code class="n">photo</code><code class="o">=</code><code class="s">"{{$photo-\</code>
+<code class="linenos">11 </code><code class="s">&gt;id}}"</code><code class="o">&gt;</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>                    <code class="o">&lt;</code><code class="n">svg</code> <code class="n">xmlns</code><code class="o">=</code><code class="s">"http://www.w3.org/2000/svg"</code> <code class="n">fill</code><code class="o">=</code><code class="s">"none"</code> <code class="n">viewBox</code><code class="o">=</code><code class="s">"0 0\</code>
+<code class="linenos">14 </code><code class="s"> 24 24"</code> <code class="n">stroke</code><code class="o">-</code><code class="n">width</code><code class="o">=</code><code class="s">"1.5"</code> <code class="n">stroke</code><code class="o">=</code><code class="s">"currentColor"</code> <code class="k">class</code><code class="o">=</code><code class="s">"size-6"</code><code class="o">&gt;</code>
+<code class="linenos">15 </code>                        <code class="o">&lt;</code><code class="n">path</code> <code class="n">stroke</code><code class="o">-</code><code class="n">linecap</code><code class="o">=</code><code class="s">"round"</code> <code class="n">stroke</code><code class="o">-</code><code class="n">linejoin</code><code class="o">=</code><code class="s">"round"</code> <code class="n">d</code><code class="o">=</code><code class="s">"m14.\</code>
+<code class="linenos">16 </code><code class="s">74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 \</code>
+<code class="linenos">17 </code><code class="s">19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.4\</code>
+<code class="linenos">18 </code><code class="s">56 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 4\</code>
+<code class="linenos">19 </code><code class="s">8.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.\</code>
+<code class="linenos">20 </code><code class="s">32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"</code> <code class="o">/&gt;</code>
+<code class="linenos">21 </code>                        <code class="o">&lt;/</code><code class="n">svg</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>                <code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">24 </code>
+<code class="linenos">25 </code>                <code class="o">&lt;</code><code class="n">img</code> <code class="n">src</code><code class="o">=</code><code class="s">"{{asset('storage/' . $photo-&gt;photo)}}"</code> <code class="n">alt</code><code class="o">=</code><code class="s">""</code> <code class="k">class</code><code class="o">=</code><code class="s">"p-1 r\</code>
+<code class="linenos">26 </code><code class="s">ounded shadow bg-white"</code><code class="o">&gt;</code>
+<code class="linenos">27 </code>            <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">28 </code>        <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">29 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">30 </code><code class="p">@</code><code class="k">else</code>
+<code class="linenos">31 </code><code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-4 text-red-700"</code><code class="o">&gt;</code>
+<code class="linenos">32 </code>    <code class="n">Sem</code> <code class="n">fotos</code> <code class="n">para</code> <code class="n">este</code> <code class="n">produto</code><code class="o">!</code>
+<code class="linenos">33 </code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">34 </code><code class="p">@</code><code class="n">endif</code>
+</pre></div>
+
+</figure>
+
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Upload Fotos Produto (captura de tela: tela upload populada)" src="resources/.----images----tela-upload-populada.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Esse loop é codicional onde verifico via propriedade da ligação a existência de fotos na collection ligada a produtos. Seguindo aquela explicação sobre acessar como método de ligação e propriedade de ligação.</p>
+
+<p>Como nosso remover da imagem está via método <code>destroy</code>(que espera um DELETE), monto no loop formulários únicos para associá-los a cada button onde ao passar o mouse na imagem este button aparece com um ícone de lixeira (svg que peguei no site heroicons.com).</p>
+
+<p>Esse button ao ser clicado será interceptado por nosso javascript e assim realizaremo a submissão deste form para processar o remover da imagem escolhida.</p>
+
+<p>No button que está sob a imagem, via estilo, defino um atributo <code>dataset</code>(data-photo) para salvar a referência do id da imagem para via JS submeter o formulário associado ao button e a imagem.</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">&lt;button</code> <code class="na">class=</code><code class="s">"absolute top-1 right-1 text-white bg-red-700 p-2 rounded cursor-point\</code>
+<code class="linenos"> 2 </code><code class="s">er hidden group-hover:block"</code> <code class="na">id=</code><code class="s">"destroyPhoto"</code> <code class="na">data-photo=</code><code class="s">"</code><code class="cp">{{</code><code class="err">$</code><code class="nv">photo-</code><code class="o">&gt;</code><code class="nv">id</code><code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>    <code class="nt">&lt;svg</code> <code class="na">xmlns=</code><code class="s">"http://www.w3.org/2000/svg"</code> <code class="na">fill=</code><code class="s">"none"</code> <code class="na">viewBox=</code><code class="s">"0 0 24 24"</code> <code class="err">stroke-w\</code>
+<code class="linenos"> 5 </code><code class="na">idth=</code><code class="s">"1.5"</code> <code class="na">stroke=</code><code class="s">"currentColor"</code> <code class="na">class=</code><code class="s">"size-6"</code><code class="nt">&gt;</code>
+<code class="linenos"> 6 </code>        <code class="nt">&lt;path</code> <code class="na">stroke-linecap=</code><code class="s">"round"</code> <code class="na">stroke-linejoin=</code><code class="s">"round"</code> <code class="na">d=</code><code class="s">"m14.74 9-.346 9m-4.7\</code>
+<code class="linenos"> 7 </code><code class="s">88 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25\</code>
+<code class="linenos"> 8 </code><code class="s"> 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.1\</code>
+<code class="linenos"> 9 </code><code class="s">08 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478\</code>
+<code class="linenos">10 </code><code class="s">-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2\</code>
+<code class="linenos">11 </code><code class="s">.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"</code> <code class="nt">/&gt;</code>
+<code class="linenos">12 </code>        <code class="nt">&lt;/svg&gt;</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code><code class="nt">&lt;/button&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba também que via javascript buscarei pelos ids do button e pelo id dos formulários.</p>
+
+<blockquote>
+  <p>Aqui teremos mais um ponto nesta tela referente a possibilidade do Blade. Utilizarei para organizar o javascript deste template e fazer com que ele exista no âmbito geral da página a diretiva <code>@push</code>.</p>
+
+  <p>O <code>@push</code> será adicionado no template principal onde existir a diretiva <code>@stack</code> no pensamente pilha de fato. Desta forma conseguimos enviar nossos códigos de scripts do contexto daquela view para o escopo geral da tela HTML. Poderia fazer isso com section também mas stack e push me ajudam neste ponto também.</p>
+</blockquote>
+
+<p>Abaixo segue o trecho do nosso javascript existente na tela:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="n">push</code><code class="p">(</code><code class="err">'</code><code class="n">scripts</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="o">&lt;</code><code class="n">script</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>    <code class="k">const</code> <code class="n">button</code> <code class="o">=</code> <code class="n">document</code><code class="p">.</code><code class="n">querySelectorAll</code><code class="p">(</code><code class="err">'</code><code class="n">button</code><code class="err">#</code><code class="n">destroyPhoto</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="n">button</code><code class="p">.</code><code class="n">forEach</code><code class="p">(</code><code class="n">el</code> <code class="o">=&gt;</code> <code class="p">{</code>
+<code class="linenos"> 6 </code>        <code class="n">console</code><code class="p">.</code><code class="n">log</code><code class="p">(</code><code class="n">el</code><code class="p">)</code>
+<code class="linenos"> 7 </code>        <code class="n">el</code><code class="p">.</code><code class="n">addEventListener</code><code class="p">(</code><code class="err">'</code><code class="n">click</code><code class="err">'</code><code class="p">,</code> <code class="n">e</code> <code class="o">=&gt;</code> <code class="p">{</code>
+<code class="linenos"> 8 </code>            <code class="n">e</code><code class="p">.</code><code class="n">preventDefault</code><code class="p">();</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code>            <code class="k">if</code><code class="p">(</code><code class="o">!</code><code class="n">confirm</code><code class="p">(</code><code class="err">'</code><code class="n">Deseja</code> <code class="n">mesmo</code> <code class="n">remover</code> <code class="n">a</code> <code class="n">foto</code><code class="o">?</code><code class="err">'</code><code class="p">))</code> <code class="k">return</code><code class="p">;</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code>            <code class="k">const</code> <code class="n">photoId</code> <code class="o">=</code> <code class="n">el</code><code class="p">.</code><code class="n">dataset</code><code class="p">.</code><code class="n">photo</code><code class="p">;</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code>            <code class="n">document</code><code class="p">.</code><code class="n">querySelector</code><code class="p">(</code><code class="err">`</code><code class="n">form</code><code class="err">#</code><code class="n">submitDestroy$</code><code class="p">{</code><code class="n">photoId</code><code class="p">}</code><code class="err">`</code><code class="p">).</code><code class="n">submit</code><code class="p">();</code>
+<code class="linenos">15 </code>        <code class="p">})</code>
+<code class="linenos">16 </code>    <code class="p">});</code>
+<code class="linenos">17 </code><code class="o">&lt;/</code><code class="n">script</code><code class="o">&gt;</code>
+<code class="linenos">18 </code><code class="p">@</code><code class="n">endpush</code>
+</pre></div>
+
+</figure>
+
+
+<p>Nomeei nossa stack como <code>scripts</code>, por esta razão chamamos o <code>@push('scripts')</code> para que este trecho de JS seja empilhado exatamente na definição da <code>@stack('scripts')</code>.</p>
+
+<p>Começo nosso script buscando pelo <code>button</code> de ID destroyPhoto:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="k">const</code> <code class="n">button</code> <code class="o">=</code> <code class="n">document</code><code class="o">.</code><code class="n">querySelectorAll</code><code class="p">(</code><code class="s1">'button#destroyPhoto'</code><code class="p">)</code>
+</pre></div>
+
+</figure>
+
+
+<p>Como teremos vários buttons mediante a quantidade de imagens, itero em cada um deles para adicionar para cada um de forma individual o escutar do evento de clique, com o método <code>addEventListener</code>.</p>
+
+<p>Ao o usuário clicar na imagem, ignore o comportamento padrão do elemento com o <code>e.preventDefault();</code>. Continuando, uso o <code>confirm</code>do js para exibir um pequeno popup de confirmação, se o usuário confirmar temos o true e se ele cancelar teremos o false. Negando o cancelar do usuário e condicionando isso, simplesmente ignoro o processo de remoção.</p>
+
+<p>Se o usuário confirmar que quer remover continuamos o script, onde pego o ID da foto a partir do dataset salvo na tag do elemento button e realizo a busca do formulário único e assim submeto ele para realizar o processo de remoção de fato da imagem.</p>
+
+<p>Pegando o ID da foto via dataset:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="k">const</code> <code class="n">photoId</code> <code class="o">=</code> <code class="n">el</code><code class="o">.</code><code class="n">dataset</code><code class="o">.</code><code class="n">photo</code><code class="p">;</code><code class="err">`</code>
+</pre></div>
+
+</figure>
+
+
+<p>E o trecho onde busco o form para realizar a submissão e concretizar a remoção da imagem.</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>document.querySelector(`form#submitDestroy<code class="cp">${</code><code class="n">photoId</code><code class="cp">}</code>`).submit();
+</pre></div>
+
+</figure>
+
+
+<p>Agora que destaquei os principais pontos desta tela, adicione no arquivo <code>app.blade.php</code> antes do fechamento da tag <code>body</code> o trecho abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nv">@stack</code><code class="p">(</code><code class="s1">'scripts'</code><code class="p">)</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que comecei a utilizar as mensagens de feedback do processo, jogando as mensagens na sessão flash. Crie o arquivo <code>messages.blade.php</code> na pasta <code>includes</code>(precisa ser criada também) dentro de views.</p>
+
+<p>Neste arquivo definiremos três blocos para mensagens de sucesso, erro e warning. Como o trecho é auto-explicativo e já falamos de sessão aqui nesta jornada. </p>
+
+<p>Deixo o código completo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="k">if</code><code class="p">(</code><code class="n">session</code><code class="p">(</code><code class="err">'</code><code class="n">success</code><code class="err">'</code><code class="p">))</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"my-10 p-5 rounded border-green-900 bg-green-400 text-green-900 font-\</code>
+<code class="linenos"> 3 </code><code class="s">bold"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">session</code><code class="p">(</code><code class="err">'</code><code class="n">success</code><code class="err">'</code><code class="p">)}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 4 </code><code class="p">@</code><code class="n">endif</code>
+<code class="linenos"> 5 </code>
+<code class="linenos"> 6 </code><code class="p">@</code><code class="k">if</code><code class="p">(</code><code class="n">session</code><code class="p">(</code><code class="err">'</code><code class="n">error</code><code class="err">'</code><code class="p">))</code>
+<code class="linenos"> 7 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"my-10 p-5 rounded border-green-900 bg-red-400 text-red-900 font-bold\</code>
+<code class="linenos"> 8 </code><code class="s">"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">session</code><code class="p">(</code><code class="err">'</code><code class="n">error</code><code class="err">'</code><code class="p">)}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code><code class="p">@</code><code class="n">endif</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code><code class="p">@</code><code class="k">if</code><code class="p">(</code><code class="n">session</code><code class="p">(</code><code class="err">'</code><code class="n">warning</code><code class="err">'</code><code class="p">))</code>
+<code class="linenos">12 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"my-10 p-5 rounded border-green-900 bg-yellow-400 text-yellow-900 fon\</code>
+<code class="linenos">13 </code><code class="s">t-bold"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">session</code><code class="p">(</code><code class="err">'</code><code class="n">warning</code><code class="err">'</code><code class="p">)}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">14 </code><code class="p">@</code><code class="n">endif</code>
+</pre></div>
+
+</figure>
+
+
+<p>Inclua este arquivo no seu <code>app.blade.php</code> acima do trecho do <code>yeld('content')</code>. Veja abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nv">@include</code><code class="p">(</code><code class="s1">'includes.messages'</code><code class="p">)</code><code class="w"></code>
+</pre></div>
+
+</figure>
+
+
+<p>A diretiva <code>@include</code> trabalha tal qual o include no PHP, com um adicional de você, se precisar, passar variáveis para este include via segundo parâmetro desta diretiva. Veja na íntegra como está nosso <code>app.blade.php</code> após as alterações:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;!doctype html&gt;</code>
+<code class="linenos"> 2 </code><code class="nt">&lt;html</code> <code class="na">lang=</code><code class="s">"en"</code><code class="nt">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code><code class="nt">&lt;head&gt;</code>
+<code class="linenos"> 5 </code>    <code class="nt">&lt;meta</code> <code class="na">charset=</code><code class="s">"UTF-8"</code><code class="nt">&gt;</code>
+<code class="linenos"> 6 </code>    <code class="nt">&lt;meta</code> <code class="na">name=</code><code class="s">"viewport"</code>
+<code class="linenos"> 7 </code>        <code class="na">content=</code><code class="s">"width=device-width, user-scalable=no, initial-scale=1.0, maximum-sc\</code>
+<code class="linenos"> 8 </code><code class="s">ale=1.0, minimum-scale=1.0"</code><code class="nt">&gt;</code>
+<code class="linenos"> 9 </code>    <code class="nt">&lt;meta</code> <code class="na">http-equiv=</code><code class="s">"X-UA-Compatible"</code> <code class="na">content=</code><code class="s">"ie=edge"</code><code class="nt">&gt;</code>
+<code class="linenos">10 </code>    <code class="nt">&lt;title&gt;</code>Loja - Code Experts<code class="nt">&lt;/title&gt;</code>
+<code class="linenos">11 </code>    <code class="nt">&lt;script</code> <code class="na">src=</code><code class="s">"https://cdn.tailwindcss.com"</code><code class="nt">&gt;&lt;/script&gt;</code>
+<code class="linenos">12 </code><code class="nt">&lt;/head&gt;</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code><code class="nt">&lt;body&gt;</code>
+<code class="linenos">15 </code>    <code class="nt">&lt;nav</code> <code class="na">class=</code><code class="s">"w-full mb-10 flex justify-between bg-gray-900 px-4"</code><code class="nt">&gt;</code>
+<code class="linenos">16 </code>        <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"/"</code> <code class="na">class=</code><code class="s">"text-white py-4"</code><code class="nt">&gt;</code>Experts Store 12<code class="nt">&lt;/a&gt;</code>
+<code class="linenos">17 </code>        <code class="nt">&lt;ul</code> <code class="na">class=</code><code class="s">"flex"</code><code class="nt">&gt;</code>
+<code class="linenos">18 </code>            <code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos">19 </code>                <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'products.index'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code>
+<code class="linenos">20 </code>                    <code class="na">class=</code><code class="s">"text-white px-6 py-4 hover:bg-purple-800 transition ease-\</code>
+<code class="linenos">21 </code><code class="s">in-out duration-300"</code><code class="nt">&gt;</code>Produtos<code class="nt">&lt;/a&gt;</code>
+<code class="linenos">22 </code>            <code class="nt">&lt;/li&gt;</code>
+<code class="linenos">23 </code>            <code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos">24 </code>                <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'categories.index'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code>
+<code class="linenos">25 </code>                    <code class="na">class=</code><code class="s">"text-white px-6 py-4 hover:bg-purple-800 transition ease-\</code>
+<code class="linenos">26 </code><code class="s">in-out duration-300"</code><code class="nt">&gt;</code>Categorias<code class="nt">&lt;/a&gt;</code>
+<code class="linenos">27 </code>            <code class="nt">&lt;/li&gt;</code>
+<code class="linenos">28 </code>            <code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos">29 </code>                <code class="nt">&lt;form</code> <code class="na">action=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'logout'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code> <code class="na">method=</code><code class="s">"post"</code> <code class="na">id=</code><code class="s">"logout"</code><code class="nt">&gt;</code>@csrf\
+<code class="linenos">30 </code><code class="nt">&lt;/form&gt;</code>
+<code class="linenos">31 </code>                <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"#"</code>
+<code class="linenos">32 </code>                    <code class="na">class=</code><code class="s">"px-6 py-4 bg-red-800 hover:bg-red-950 text-white transiti\</code>
+<code class="linenos">33 </code><code class="s">on ease-in-out duration-300"</code>
+<code class="linenos">34 </code>                    <code class="na">onclick=</code><code class="s">"event.preventDefault(); document.querySelector('form#lo\</code>
+<code class="linenos">35 </code><code class="s">gout').submit()"</code><code class="nt">&gt;</code>Sair<code class="nt">&lt;/a&gt;</code>
+<code class="linenos">36 </code>            <code class="nt">&lt;/li&gt;</code>
+<code class="linenos">37 </code>            <code class="nt">&lt;li</code> <code class="na">class=</code><code class="s">"py-4"</code><code class="nt">&gt;</code>
+<code class="linenos">38 </code>                <code class="nt">&lt;span</code> <code class="na">class=</code><code class="s">" font-thin ml-4 text-white"</code><code class="nt">&gt;</code>Olá, <code class="cp">{{</code> <code class="nv">str</code><code class="o">(</code><code class="nv">auth</code><code class="o">()-&gt;</code><code class="nv">user</code><code class="o">()-</code><code class="err">\</code>
+<code class="linenos">39 </code><code class="o">&gt;</code><code class="nv">name</code><code class="o">)-&gt;</code><code class="nv">explode</code><code class="o">(</code><code class="s1">' '</code><code class="o">)[</code><code class="m">0</code><code class="o">]</code> <code class="cp">}}</code><code class="nt">&lt;/span&gt;</code>
+<code class="linenos">40 </code>            <code class="nt">&lt;/li&gt;</code>
+<code class="linenos">41 </code>        <code class="nt">&lt;/ul&gt;</code>
+<code class="linenos">42 </code>    <code class="nt">&lt;/nav&gt;</code>
+<code class="linenos">43 </code>    <code class="nt">&lt;div</code> <code class="na">id=</code><code class="s">"container"</code> <code class="na">class=</code><code class="s">"max-w-7xl mx-auto p-6"</code><code class="nt">&gt;</code>
+<code class="linenos">44 </code>        @include('includes.messages')
+<code class="linenos">45 </code>
+<code class="linenos">46 </code>        @yield('content')
+<code class="linenos">47 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">48 </code>
+<code class="linenos">49 </code>    @stack('scripts')
+<code class="linenos">50 </code><code class="nt">&lt;/body&gt;</code>
+<code class="linenos">51 </code>
+<code class="linenos">52 </code><code class="nt">&lt;/html&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Eu adicionei também na tela da edição do Produto o link para a tela de upload de fotos. Adicione acima do seu form de edição de produto o trecho abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-10 flex justify-end"</code><code class="nt">&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'photos.index'</code><code class="o">,</code> <code class="o">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="nv">product-</code><code class="o">&gt;</code><code class="nv">id</code><code class="o">])</code><code class="cp">}}</code><code class="s">"</code> <code class="na">class=</code><code class="s">"px-4 py-\</code>
+<code class="linenos">3 </code><code class="s">2 rounded bg-purple-600 border border-purple-900 text-white font-bold hover:bg-purpl\</code>
+<code class="linenos">4 </code><code class="s">e-900 transition duration-300 ease-in-out"</code><code class="nt">&gt;</code>Gerenciar Fotos<code class="nt">&lt;/a&gt;</code>
+<code class="linenos">5 </code><code class="nt">&lt;/div&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>E por fim, claro, as rotas para a tela e processos da área de uplaods:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">resource</code><code class="o">(</code><code class="s1">'products/{product}/photos'</code><code class="o">,</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Http</code><code class="err">\</code><code class="nt">Controllers</code><code class="err">\</code><code class="nt">Admin</code><code class="err">\</code><code class="nt">ProductPhot</code><code class="err">\</code>
+<code class="linenos">2 </code><code class="nt">oController</code><code class="p">::</code><code class="nd">class</code><code class="o">)</code>
+<code class="linenos">3 </code>          <code class="nt">-</code><code class="o">&gt;</code><code class="nt">only</code><code class="o">(</code><code class="cp">[</code><code class="s1">'index'</code><code class="p">,</code> <code class="s1">'store'</code><code class="p">,</code> <code class="s1">'destroy'</code><code class="cp">]</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Coloque a definição acima dentro do grupo do admin nas rotas do arquivo <code>web.php</code>.</p>
+
+<p>No trecho acima destaco o uso do método <code>only</code>, utilizei ele aqui para expor apenas as rotas para o index, store e destroy pois precisamos apenas destas três rotas.</p>
+
+<p>Com isso concluímos nossa área de upload de fotos.</p>
+
+<h2 id="leanpub-auto-concluses-10" class="section">Conclusões</h2>
+
+<p>Trabalhar com upload de arquivos no Laravel é algo íncrivel e simples no contexto geral. O Laravel já traz todo o arcabouço necessário para isso, inclusive se precisarmos subir os arquivos no S3 da Amazon, podemos realizar o processo sem muito esforço.</p>
+
+<p>Agora que temos nosso gerenciamento com muitas possibilidades, vamos partir para nosso Front e criar o processo público onde nossos usuários(clientes) poderão realizar suas compras e gerenciar seus pedidos.</p>
+
+<p>Vamos lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="validacao.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">10. Validação</span>
+  </a>
+  <a href="front-end-loja-blade-components.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">12. Criando Front da Experts Store</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

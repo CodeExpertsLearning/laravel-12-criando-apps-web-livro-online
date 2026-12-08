@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACL com Gates e Policies e Eventos no Laravel 12 | Livro Laravel 12</title>
+  <meta name="description" content="Controle de acesso (ACL) com Gates e Policies, eventos e Eloquent Casts no Laravel 12, aplicados ao estoque e ao cancelamento de pedidos.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/acl-e-eventos.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/service-container-e-checkout.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="ACL com Gates e Policies e Eventos no Laravel 12 | Livro Laravel 12">
+  <meta property="og:description" content="Controle de acesso (ACL) com Gates e Policies, eventos e Eloquent Casts no Laravel 12, aplicados ao estoque e ao cancelamento de pedidos.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/acl-e-eventos.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="ACL com Gates e Policies e Eventos no Laravel 12 | Livro Laravel 12">
+  <meta name="twitter:description" content="Controle de acesso (ACL) com Gates e Policies, eventos e Eloquent Casts no Laravel 12, aplicados ao estoque e ao cancelamento de pedidos.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ACL com Gates e Policies e Eventos no Laravel 12","name":"ACL & Eventos","description":"Controle de acesso (ACL) com Gates e Policies, eventos e Eloquent Casts no Laravel 12, aplicados ao estoque e ao cancelamento de pedidos.","url":"https://laravel.codeexperts.com.br/acl-e-eventos.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/acl-e-eventos.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":14,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 14: ACL & Eventos","item":"https://laravel.codeexperts.com.br/acl-e-eventos.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-laravel-autorizao'>Laravel: Autorização</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-como-vamos-controlar-nosso-acesso'>Como vamos controlar nosso acesso</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-eventos'>Eventos</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-cancelando-pedido-do-usurio'>Cancelando pedido do usuário</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-pra-finalizar'>Pra Finalizar</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-eloquent-casts'>Eloquent Casts</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-13'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 14</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-acl--eventos" class="chapter !mt-2">ACL &amp; Eventos</h1>
+
+<p>Neste capítulo vamos conhecer o Controle de Acesso no Laravel e também falarei sobre Eventos, inclusive aplicando eventos para gerenciar nosso estoque tanto durante a conclusão do pedido quanto na possibilidade do usuário cancelar. </p>
+
+<p>Primeiramente vamos começar pela parte de Controle de Acessos ou Autorização onde podemos utilizar para organizar acessos via papéis, entretanto, o Laravel não organiza a camada de autorização por papéis e etc mas podemos organizar estes papéis por fora e aplicá-los dentro do framework nos mecanismos disponibilizados para o controle de autorização dentro do sistema.</p>
+
+<h2 id="leanpub-auto-laravel-autorizao" class="section">Laravel: Autorização</h2>
+
+<p>Vamos começar esta parte falando dos principais pensamentos na camada de autorização do framework, a priore temos dois mecanismo: </p>
+
+<ul>
+  <li>Gates</li>
+  <li>Policies</li>
+</ul>
+
+<p><b>Gates</b>: Gates nos permitem organizar controles com pensamentos mais globais de teste, onde podemos definir a label da regra e mediante um callback criar a lógica de acesso baseada em retorno booleano. True para pode acessar e False para a não possibilidade, e claro, esse retorno booleano será baseado na sua regra de acesso para aquele regra ou ability(como o framework chama).</p>
+
+<p><b>Policie</b>: Policies também são pensadas de forma global mas existe uma diferença promordial em comparação a Gates. A diferença é que policies estão diretamente ligadas ao model e suas operações, onde você pode controlar e criar regras de acesso para cada operação que você pode fazer em cima de um dado que aquele model compete. Ações como listar todos, criar, atualizar, remover e etc. Policies são classes com as regras pelas operações via métodos.</p>
+
+<p>Um ponto bem importante em autorização no Laravel é que tanto o callback da Gate quanto o método da Policy receberão o usuário autenticado como primeiro parâmetro. Importante lembrar isso pois os controles serão feitos em cima do usuário autenticado.</p>
+
+<h3 id="leanpub-auto-gates-exemplo" class="subsection">Gates exemplo</h3>
+
+<p>Hoje o Laravel recomenda que coloquemos nossas definições de gates dentro do AppServiceProvider ou em um Provider criado por nós para este fim. Como já temos o AppServiceProvider, colocaremos neles nosso exemplo e posteriormente nosso controle para usuários clientes e usuários admin.</p>
+
+<p>A definição da gate pode ser feita via facade Gate:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>    <code class="err">\</code><code class="nt">Illuminate</code><code class="err">\</code><code class="nt">Support</code><code class="err">\</code><code class="nt">Facades</code><code class="err">\</code><code class="nt">Gate</code><code class="p">::</code><code class="nd">define</code><code class="o">(</code><code class="s1">'exemplo'</code><code class="o">,</code> <code class="nt">fn</code><code class="o">(</code><code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">User</code> <code class="o">$</code><code class="nt">user</code><code class="o">)</code> <code class="o">=</code><code class="err">\</code>
+<code class="linenos">2 </code><code class="o">&gt;</code> <code class="o">$</code><code class="nt">user-</code><code class="o">&gt;</code><code class="nt">isAdmin</code><code class="o">());</code>
+</pre></div>
+
+</figure>
+
+
+<p>O exemplo acima define uma gate com a ability(regra) chamada de exemplo e tem o teste baseado na verificação se usuário autenticado é admin ou não. Usei uma arrow function(PHP 7.4) para simplificar o callback e implicitamente sabemos que encapsulado no método <b>isAdmin</b> teríamos uma lógica para verificar se o usuário é admin ou não.</p>
+
+<p>Essa definição colocada no método <code>boot</code> do <code>AppServiceProvider</code> nos ajuda a termos o registro global dela por meio da Gate em nossa aplicação.</p>
+
+<p>Os testes baseadas nestes controles é basicamente o mesmo, tanto para Gate quanto para Policies, então vamos logo entender como definir Policies e posteriormente podemos conhecer algumas formas de verificar estas regras tanto em controllers como em views e rotas.</p>
+
+<blockquote>
+  <p>O termo Facade vêm de um padrão de projeto que o Laravel utiliza bastante e este padrão visa simplificar o acesso a interfaces de objetos complexos. O Laravel utiliza Facades para diversos componentes internos e você também pode criar Facades e compartilhar no framework de forma customizada.</p>
+</blockquote>
+
+<h3 id="leanpub-auto-policies-exemplo" class="subsection">Policies exemplo</h3>
+
+<p>Como as policies são classes, nós podemos gerar via artisan. Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:policie ProductPolicy
+</pre></div>
+
+</figure>
+
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Policies exemplo (captura de tela: policy)" src="resources/.----images----policy.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>A classe Policy é gerada na pasta app/Policies e normalmente está atrelada a um Model. Da forma que geramos, a clase vêm apenas com um construtor e você pode definir os métodos de forma mais livre, entretanto, podemos gerar ela já associada a um model diretamente informando o parâmetro <code>-m</code> e o nome do model.</p>
+
+<p>Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:policy ProductPolicy -m Product --force
+</pre></div>
+
+</figure>
+
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Policies exemplo (captura de tela: policy 2)" src="resources/.----images----policy-2.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<blockquote>
+  <p>O parâmetro –force aqui é pra sobscrevermos a policy gerada anteriormente, se a policy for nova não precisa informá-lo e inclusive verifique se a policy que existe não possui conteúdo, pois o parâmetro –force pode ser destrutivo quando pensar em usar no dia a dia este parâmetro no comando.</p>
+</blockquote>
+
+<p>Desta forma nossa policy já virá populada com os métodos para controle baseados na operação. Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Policies</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="k">use</code> <code class="nx">App\Models\Product</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="k">use</code> <code class="nx">App\Models\User</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="k">use</code> <code class="nx">Illuminate\Auth\Access\Response</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="nc">ProductPolicy</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="sd">/**</code>
+<code class="linenos">12 </code><code class="sd">     * Determine whether the user can view any models.</code>
+<code class="linenos">13 </code><code class="sd">     */</code>
+<code class="linenos">14 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">viewAny</code><code class="p">(</code><code class="nx">User</code> <code class="nv">$user</code><code class="p">)</code><code class="o">:</code> <code class="nx">bool</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>        <code class="k">return</code> <code class="k">false</code><code class="p">;</code>
+<code class="linenos">17 </code>    <code class="p">}</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="sd">/**</code>
+<code class="linenos">20 </code><code class="sd">     * Determine whether the user can view the model.</code>
+<code class="linenos">21 </code><code class="sd">     */</code>
+<code class="linenos">22 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">view</code><code class="p">(</code><code class="nx">User</code> <code class="nv">$user</code><code class="p">,</code> <code class="nx">Product</code> <code class="nv">$product</code><code class="p">)</code><code class="o">:</code> <code class="nx">bool</code>
+<code class="linenos">23 </code>    <code class="p">{</code>
+<code class="linenos">24 </code>        <code class="k">return</code> <code class="k">false</code><code class="p">;</code>
+<code class="linenos">25 </code>    <code class="p">}</code>
+<code class="linenos">26 </code>
+<code class="linenos">27 </code>    <code class="sd">/**</code>
+<code class="linenos">28 </code><code class="sd">     * Determine whether the user can create models.</code>
+<code class="linenos">29 </code><code class="sd">     */</code>
+<code class="linenos">30 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">create</code><code class="p">(</code><code class="nx">User</code> <code class="nv">$user</code><code class="p">)</code><code class="o">:</code> <code class="nx">bool</code>
+<code class="linenos">31 </code>    <code class="p">{</code>
+<code class="linenos">32 </code>        <code class="k">return</code> <code class="k">false</code><code class="p">;</code>
+<code class="linenos">33 </code>    <code class="p">}</code>
+<code class="linenos">34 </code>
+<code class="linenos">35 </code>    <code class="sd">/**</code>
+<code class="linenos">36 </code><code class="sd">     * Determine whether the user can update the model.</code>
+<code class="linenos">37 </code><code class="sd">     */</code>
+<code class="linenos">38 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">update</code><code class="p">(</code><code class="nx">User</code> <code class="nv">$user</code><code class="p">,</code> <code class="nx">Product</code> <code class="nv">$product</code><code class="p">)</code><code class="o">:</code> <code class="nx">bool</code>
+<code class="linenos">39 </code>    <code class="p">{</code>
+<code class="linenos">40 </code>        <code class="k">return</code> <code class="k">false</code><code class="p">;</code>
+<code class="linenos">41 </code>    <code class="p">}</code>
+<code class="linenos">42 </code>
+<code class="linenos">43 </code>    <code class="sd">/**</code>
+<code class="linenos">44 </code><code class="sd">     * Determine whether the user can delete the model.</code>
+<code class="linenos">45 </code><code class="sd">     */</code>
+<code class="linenos">46 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">delete</code><code class="p">(</code><code class="nx">User</code> <code class="nv">$user</code><code class="p">,</code> <code class="nx">Product</code> <code class="nv">$product</code><code class="p">)</code><code class="o">:</code> <code class="nx">bool</code>
+<code class="linenos">47 </code>    <code class="p">{</code>
+<code class="linenos">48 </code>        <code class="k">return</code> <code class="k">false</code><code class="p">;</code>
+<code class="linenos">49 </code>    <code class="p">}</code>
+<code class="linenos">50 </code>
+<code class="linenos">51 </code>    <code class="sd">/**</code>
+<code class="linenos">52 </code><code class="sd">     * Determine whether the user can restore the model.</code>
+<code class="linenos">53 </code><code class="sd">     */</code>
+<code class="linenos">54 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">restore</code><code class="p">(</code><code class="nx">User</code> <code class="nv">$user</code><code class="p">,</code> <code class="nx">Product</code> <code class="nv">$product</code><code class="p">)</code><code class="o">:</code> <code class="nx">bool</code>
+<code class="linenos">55 </code>    <code class="p">{</code>
+<code class="linenos">56 </code>        <code class="k">return</code> <code class="k">false</code><code class="p">;</code>
+<code class="linenos">57 </code>    <code class="p">}</code>
+<code class="linenos">58 </code>
+<code class="linenos">59 </code>    <code class="sd">/**</code>
+<code class="linenos">60 </code><code class="sd">     * Determine whether the user can permanently delete the model.</code>
+<code class="linenos">61 </code><code class="sd">     */</code>
+<code class="linenos">62 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">forceDelete</code><code class="p">(</code><code class="nx">User</code> <code class="nv">$user</code><code class="p">,</code> <code class="nx">Product</code> <code class="nv">$product</code><code class="p">)</code><code class="o">:</code> <code class="nx">bool</code>
+<code class="linenos">63 </code>    <code class="p">{</code>
+<code class="linenos">64 </code>        <code class="k">return</code> <code class="k">false</code><code class="p">;</code>
+<code class="linenos">65 </code>    <code class="p">}</code>
+<code class="linenos">66 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Olhando a Policy fica simples entendermos os pontos de controle nas operações. Exemplo:</p>
+
+<p>(Pode/Não pode)</p>
+<ul>
+  <li>viewAny: Visualizar todos os dados;</li>
+  <li>view: Visualizar um dado;</li>
+  <li>create: Criar um dado;</li>
+  <li>update: Atualizar um dado;</li>
+  <li>delete: Remover um dado;</li>
+  <li>restore: Restaurar um dado apagado via Soft Deletes</li>
+  <li>forceDelete: Remover, de fato, um dado removido via Soft Deletes</li>
+</ul>
+
+<blockquote>
+  <p>Abrindo aqui uma explicação, pois não abordei aqui, para a parte de Soft Deletes. Soft Deletes nos permitem remover um dado de forma lógica, este dado não é removido da base apenas recebe uma data de remoção via nova coluna adicionada na tabela do model em questão. Coluna esta chamada de <code>deleted_at</code> que é preenchida pelo próprio Laravel ao removermos o dado normalmente. </p>
+
+  <p>O model deve ser configurado como tendo Soft Deletes e a coluna mencionada deve ser adicionada a sua tabela via migration. O processo de apagar continua o mesmo, inclusive os dados com a flag do soft delete é ignorado pelo model, podendo ser recuperados por métodos específicos do Eloquent, facilitando a listagem de dados em Lixeira por exemplo.</p>
+</blockquote>
+
+<p>Perceba que como a policy está associada diretamente a um model, cada método recebe tanto a instância do usuário autenticado quanto a instância do model associado. Os testes serão efetuados em cima dos dados daquele gerenciamento pelo model.</p>
+
+<p>Lembrando que os métodos da policy devem retornar booleano baseado no teste do poder ou não poder acessar determinado conteúdo. Por exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="p">...</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">update</code><code class="p">(</code><code class="n">User</code> <code class="err">$</code><code class="n">user</code><code class="p">,</code> <code class="n">Product</code> <code class="err">$</code><code class="n">product</code><code class="p">)</code><code class="o">:</code> <code class="n">bool</code>
+<code class="linenos">4 </code><code class="p">{</code>
+<code class="linenos">5 </code>    <code class="kr">return</code> <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">user_id</code> <code class="o">===</code> <code class="err">$</code><code class="n">user</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">;</code>
+<code class="linenos">6 </code><code class="p">}</code>
+<code class="linenos">7 </code><code class="p">...</code>
+</pre></div>
+
+</figure>
+
+
+<p>O exemplo acima verifica se o produto a ser alterado pertence ao usuário autenticado. Se o teste retornar verdadeiro, ele poderá atualizar o produto, caso falso não poderá alterá. </p>
+
+<p>Acima é apenas um exemplo mas acredito que dá pra você ter ideias do que controlar.</p>
+
+<blockquote>
+  <p>Lembrando também que nos form requests temos o método authorize que pode ser usado para controle de criação e atualização de dados também.</p>
+</blockquote>
+
+<h3 id="leanpub-auto-usando-controle-permisses-abilities-como-quiser-chamar" class="subsection">Usando controle, permissões, abilities como quiser chamar!</h3>
+
+<p>Exsitem diversas formas de utilizar as permissões nas aplicações Laravel. Podemos usar nos controllers por meio da facade gate, podemos usar nas rotas por meio do método <code>can</code> e podemos utilizar nas views via diretiva <code>@can</code>.</p>
+
+<h4 id="leanpub-auto-controllers-1" class="subsubsection">Controllers</h4>
+
+<p>Caso queira testar os acessos no seu controller nos métodos específicos, pode usar os métodos <b>denies</b> ou <b>allows</b> via <code>Gate</code>. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">\</code><code class="nt">Illuminate</code><code class="err">\</code><code class="nt">Support</code><code class="err">\</code><code class="nt">Facades</code><code class="err">\</code><code class="nt">Gate</code><code class="p">::</code><code class="nd">allows</code><code class="o">(</code><code class="s1">'exemplo'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">\</code><code class="nt">Illuminate</code><code class="err">\</code><code class="nt">Support</code><code class="err">\</code><code class="nt">Facades</code><code class="err">\</code><code class="nt">Gate</code><code class="p">::</code><code class="nd">denies</code><code class="o">(</code><code class="s1">'exemplo'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima teremos o retorno verdadeiro no método <code>allows</code> se a permissão <code>exemplo</code>, definida via Gate, retornar verdadeiro indicando que o usuário pode fazer a ação. Temos o <code>denies</code> que terá o verdadeiro invertido, ou seja, o denies é verdadeiro se a permissão retornar falso pro teste da ação.</p>
+
+<p>As policies também podem ser testadas via Gate e tanto a policy quanto as regras via gate não precisam receber a instância do usuário autenticado pois o Laravel já resolve.</p>
+
+<p>Testando a policy, lembre do nome do método e da instância do model a ser validada. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>\Illuminate\Support\Facades\Gate::allows('update', Product::find(2))
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Em ações de policies que envolvem um dado específico, como atualizar, remover e visualizar um é necessário lembra de passar a instância com os dados do model a ser validado. Lembra do pequeno trecho do update na policy de produto.</p>
+
+<p>O Laravel normalmente possui diversos caminhos para testar e fazer as coisas. Podemos inclusive através do usuário autenticado validar as permissões por meio dos métodos <code>can</code>(similar ao allows) e <code>cannot</code>(similar ao denies).</p>
+
+<p>Os métodos allows e denies retornam booleano e podem ser combinados com controles condicionais. Se você quiser ser mais simplista pode usar o método <b>authorize</b> da facade Gate, que disparará uma exception quando o usuário não puder realizar a ação. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Gate</code><code class="p">::</code><code class="nd">authorize</code><code class="o">(</code><code class="s1">'update'</code><code class="o">,</code> <code class="nt">Product</code><code class="p">::</code><code class="nd">find</code><code class="o">(</code><code class="nt">2</code><code class="o">));</code>
+</pre></div>
+
+</figure>
+
+
+<p>A exception lançada é do tipo: <code>Illuminate\Auth\Access\AuthorizationException</code>.</p>
+
+<blockquote>
+  <p>O método authorize por já lançar uma exceção não precisa ser combinada com condicionais e pode está apenas como linha já no inicio do método que receberá o check.</p>
+</blockquote>
+
+<h4 id="leanpub-auto-blade" class="subsubsection">Blade</h4>
+
+<p>Nas views podemos utilizar a diretiva <code>@can</code> ou <code>@cannot</code>, imagino que você já entendeu como funcionam. Existem o pensamento aqui de o que o usuário não pode fazer é bom que não seja exibido, então estas diretivas são bem úteis para este fim.</p>
+
+<p>Você pode ocultar o botão de editar por exemplo se o usuário pode/ou não pode atualizar um dado. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="p">@</code><code class="n">can</code><code class="p">(</code><code class="err">'</code><code class="n">update</code><code class="err">'</code><code class="p">,</code> <code class="n">$product</code><code class="p">)</code>
+<code class="linenos">2 </code>    <code class="o">&lt;</code><code class="n">button</code><code class="o">&gt;</code><code class="n">Editar</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">3 </code><code class="p">@</code><code class="n">endcan</code>
+</pre></div>
+
+</figure>
+
+
+<p>Lembrando que acima o $product virá da linha do loop na tabela html por exemplo ou se fosse um dado single ` $product` já seria populada com o model pro teste, e por aí vai.</p>
+
+<h4 id="leanpub-auto-rotas-1" class="subsubsection">Rotas</h4>
+
+<p>Nas rotas podemos utilizar o método <b>can</b> como método aninhado na config da rota para validar policies. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">Route</code><code class="o">::</code><code class="n">get</code><code class="p">(</code><code class="s">'products/{product}'</code><code class="p">,</code> <code class="n">ProductController</code><code class="o">::</code><code class="n">class</code><code class="p">,</code> <code class="s">'update'</code><code class="p">)</code>
+<code class="linenos">2 </code>    <code class="o">-&gt;</code><code class="n">can</code><code class="p">(</code><code class="s">'update'</code><code class="p">,</code> <code class="s">'product'</code><code class="p">)</code>
+</pre></div>
+
+</figure>
+
+
+<p>ou</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">Route</code><code class="o">::</code><code class="n">get</code><code class="p">(</code><code class="s">'products/{product}'</code><code class="p">,</code> <code class="n">ProductController</code><code class="o">::</code><code class="n">class</code><code class="p">,</code> <code class="s">'update'</code><code class="p">)</code>
+<code class="linenos">2 </code>    <code class="o">-&gt;</code><code class="n">can</code><code class="p">(</code><code class="s">'update'</code><code class="p">,</code> <code class="n">Product</code><code class="o">::</code><code class="n">class</code><code class="p">)</code>
+</pre></div>
+
+</figure>
+
+
+<p>O Laravel injeta no teste do can o que é necessário pro teste baseado no dados vindo no parâmetro dinâmico da rota. O controle aqui é feito com a ideia de middleware. Inclusive temos middleware para testar também. Exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'products/{product}'</code><code class="o">,</code> <code class="nt">ProductController</code><code class="p">::</code><code class="nd">class</code><code class="o">,</code> <code class="s1">'update'</code><code class="o">)</code>
+<code class="linenos">2 </code>    <code class="nt">-</code><code class="o">&gt;</code><code class="nt">middleware</code><code class="o">(</code><code class="s1">'can:update,product'</code><code class="o">);</code>
+<code class="linenos">3 </code>
+<code class="linenos">4 </code><code class="o">//</code><code class="nt">ou</code>
+<code class="linenos">5 </code>
+<code class="linenos">6 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'products/{product}'</code><code class="o">,</code> <code class="nt">ProductController</code><code class="p">::</code><code class="nd">class</code><code class="o">,</code> <code class="s1">'update'</code><code class="o">)</code>
+<code class="linenos">7 </code>    <code class="nt">-</code><code class="o">&gt;</code><code class="nt">middleware</code><code class="o">(</code><code class="s1">'can:update,\App\Models\Product'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>Pode confundir mas o can chamado como middleware também aceita as abilities ou permissões feitas via Gate.</p>
+</blockquote>
+
+<p>Perceba que temos diversos caminhos para teste das permissões definidas via Gate e Policies. Reforçando que o teste é válido se o usuário estiver logado, caso o contrário sempre será falso. O usuário logado é resolvido automaticamente pelo Laravel.</p>
+
+<h2 id="leanpub-auto-como-vamos-controlar-nosso-acesso" class="section">Como vamos controlar nosso acesso</h2>
+
+<p>Agora que conhecemos bastante da área de autorização do Laravel, vamos criar um controle até que simples mas pro nosso app será o suficiente pro momento. Primeiramente vamos adicionar na tabela de usuários(users) a coluna <code>role</code> com o valor defualt: <code>ROLE_CUSTOMER</code>.</p>
+
+<p>Utilizarei aqui labels para indicar os papéis puxando a ideia do Symfony Security nestas nomeclaturas.</p>
+
+<p>Vamos gerar nossa migration para esta adição:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:migration alter_users_table_add_role_column --table=users
+</pre></div>
+
+</figure>
+
+
+<p>Veja os métodos up e down da migration:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">up</code><code class="o">():</code> <code class="nt">void</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="n">Schema</code><code class="p">:</code><code class="o">:</code><code class="nf">table</code><code class="p">(</code><code class="s1">'users'</code><code class="p">,</code> <code class="n">function</code> <code class="err">(</code><code class="n">Blueprint</code> <code class="err">$</code><code class="kc">table</code><code class="p">)</code> <code class="err">{</code>
+<code class="linenos"> 4 </code>        <code class="err">$</code><code class="kc">table</code><code class="o">-&gt;</code><code class="nf">string</code><code class="p">(</code><code class="s1">'role'</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">default</code><code class="p">(</code><code class="s1">'ROLE_CUSTOMER'</code><code class="p">);</code>
+<code class="linenos"> 5 </code>    <code class="p">}</code><code class="o">);</code>
+<code class="linenos"> 6 </code><code class="err">}</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">down</code><code class="o">():</code> <code class="nt">void</code>
+<code class="linenos"> 9 </code><code class="p">{</code>
+<code class="linenos">10 </code>    <code class="n">Schema</code><code class="p">:</code><code class="o">:</code><code class="nf">table</code><code class="p">(</code><code class="s1">'users'</code><code class="p">,</code> <code class="n">function</code> <code class="err">(</code><code class="n">Blueprint</code> <code class="err">$</code><code class="kc">table</code><code class="p">)</code> <code class="err">{</code>
+<code class="linenos">11 </code>        <code class="err">$</code><code class="kc">table</code><code class="o">-&gt;</code><code class="nf">dropColumn</code><code class="p">(</code><code class="s1">'role'</code><code class="p">);</code>
+<code class="linenos">12 </code>    <code class="p">}</code><code class="o">);</code>
+<code class="linenos">13 </code><code class="err">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Não esqueça de executar a migração:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate
+</pre></div>
+
+</figure>
+
+
+<p>Vamos controlar nosso acesso ao painel admin. Vamos criar o check no model User, o método <code>hasRole</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">hasRole</code><code class="p">(</code><code class="kt">string</code> <code class="err">$</code><code class="n">role</code><code class="p">)</code><code class="o">:</code> <code class="n">bool</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="kr">return</code> <code class="err">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">role</code> <code class="o">===</code> <code class="err">$</code><code class="n">role</code><code class="p">;</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Desta forma fica mais maleável, apesar de simples, o controle pelo papél desejado. Lembrando que o método acima está no model User.</p>
+
+<p>Agora podemos checkar via Gate se o usuário têm o papel admin para acessar nosso painel. Adicione a verificação lá no método <code>boot</code> do <code>AppServiceProvider</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Gate</code><code class="p">::</code><code class="nd">define</code><code class="o">(</code><code class="s1">'can_access_manager'</code><code class="o">,</code> <code class="nt">fn</code><code class="o">(</code><code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">User</code> <code class="o">$</code><code class="nt">user</code><code class="o">)</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="nt">user-</code><code class="o">&gt;</code><code class="nt">hasRole</code><code class="o">(</code><code class="s1">'ROL\</code>
+<code class="linenos">2 </code><code class="s1">E_ADMIN'</code><code class="o">));</code>
+</pre></div>
+
+</figure>
+
+
+<p>Uma vez definido a permissão podemos utilizar o método middleware no grupo de rotas do nosso admin, para adicionar o check do papél, lá no arquivo <b>web.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">-&gt;</code><code class="n">middleware</code><code class="p">(</code><code class="s">'auth'</code><code class="p">,</code> <code class="s">'can:can_access_manager'</code><code class="p">)</code>
+</pre></div>
+
+</figure>
+
+
+<p>Veja o grupo do admin completo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">prefix</code><code class="o">(</code><code class="s1">'admin'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">middleware</code><code class="o">(</code><code class="s1">'auth'</code><code class="o">,</code> <code class="s1">'can:can_access_manager'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">function</code><code class="err">\</code>
+<code class="linenos"> 2 </code> <code class="o">()</code> <code class="p">{</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">resource</code><code class="p">(</code><code class="s1">'products'</code><code class="p">,</code> <code class="err">\</code><code class="n">App</code><code class="err">\</code><code class="n">Http</code><code class="err">\</code><code class="n">Controllers</code><code class="err">\</code><code class="n">Admin</code><code class="err">\</code><code class="n">ProductController</code><code class="err">::</code><code class="n">class</code><code class="err">\</code>
+<code class="linenos"> 5 </code><code class="p">);</code>
+<code class="linenos"> 6 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">resource</code><code class="p">(</code><code class="s1">'categories'</code><code class="p">,</code> <code class="err">\</code><code class="n">App</code><code class="err">\</code><code class="n">Http</code><code class="err">\</code><code class="n">Controllers</code><code class="err">\</code><code class="n">Admin</code><code class="err">\</code><code class="n">CategoryController</code><code class="err">::</code><code class="n">cl</code><code class="err">\</code>
+<code class="linenos"> 7 </code><code class="n">ass</code><code class="p">);</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">resource</code><code class="p">(</code><code class="s1">'products/{product}/photos'</code><code class="p">,</code> <code class="err">\</code><code class="n">App</code><code class="err">\</code><code class="n">Http</code><code class="err">\</code><code class="n">Controllers</code><code class="err">\</code><code class="n">Admin</code><code class="err">\</code><code class="n">Product</code><code class="err">\</code>
+<code class="linenos">10 </code><code class="n">PhotoController</code><code class="err">::</code><code class="n">class</code><code class="p">)</code>
+<code class="linenos">11 </code>          <code class="o">-&gt;</code><code class="nf">only</code><code class="p">(</code><code class="cp">[</code><code class="s1">'index'</code><code class="p">,</code> <code class="s1">'store'</code><code class="p">,</code> <code class="s1">'destroy'</code><code class="cp">]</code><code class="p">);</code>
+<code class="linenos">12 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Como nossos usuários todos estão como clientes(ROLE_CUSTOMER), ao logarmos e tentarmos acessar o gerenciador receberemos um <code>403 -  This action is unauthorized.</code>:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Como vamos controlar nosso acesso (captura de tela: acl)" src="resources/.----images----acl.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Teste modificar o papél do usuário autenticado para <code>ROLE_ADMIN</code> e tente acessar o paínel novamente. Tudo deve fluir corretamente conforme o controle global.</p>
+
+<p>Aqui fizemos um controle simples mas já dá pra você ter uma excelente ideia de como trabalhar com autorização dentro do Laravel.</p>
+
+<p>Num futuro você pode dinamizar mais as coisas associando papéis via tabela a recursos baseados nas rotas do sistema e ligar papéis e recursos em muitos pra muitos para facilitar a criação de papéis com acessos específicos.</p>
+
+<p>Esses recursos, baseados nas rotas podem se torar as permissões e a geração das gates pode ser dinamizado via ServiceProvider. Associando o papél a um usuário ele poderá acessar o que o papél dele têm de abilities.</p>
+
+<p>Aqui foi um rascunho rápido do que pode ser feito, inclusive tenho um curso no portal da Code Experts (codeexeperts.com.br) sobre isso, e caso queira mais facilidade, existe um pacote chamada de Spatie/Permissions que também implementa este pensamento de forma mais simples sem necessidade de criar todo o arcabouço para tal. Recomendo dá uma olhada depois.</p>
+
+<p>Com este controle feito, vamos a mais um conhecimento dentro do framework. </p>
+
+<p>Eventos!</p>
+
+<h2 id="leanpub-auto-eventos" class="section">Eventos</h2>
+
+<p>O conceito dentro do sistema de eventos é algo que particularmente é simples de entender. Muita das vezes o que pode confundir é como aplicar e neste ponto iremos realizar as explicações e usar dentro do nosso sistema.</p>
+
+<p>Sistemas de Eventos normalmente são utilizados para um processo desacoplado, onde pontos do sistema podem reagir a execução de outros sem que estejam acoplados e seus contextos sejam diferentes.</p>
+
+<p>Por exemplo, quando o usuário loga no sistema ou se registra emitimos um evento específico daquele processo que pode ser ouvido por outros participantes e assim estes participantes(outros objetos) podem realizar processos baseados neste evento.</p>
+
+<p>Imagine que centralizamos um log, e este log irá registrar quando o usuário logou, se cadastrou, dentre outra coisas. Posso trabalhar estes processos via eventos fazendo com que o log escute eventos específicos para salvar aquela ação do usuário. Sempre teremos em um sistema de eventos o emissor e os escutadores (Emmiters &amp; Listeners).</p>
+
+<p>Emissor é a classe que disparará o evento, e Escutador(Listener) é quem ecustará o evento. Podemos propagar diversos eventos e termos diversos Listeners(gosto mais do termo em eng rs!) que irão reagir mediante o evento propagado.</p>
+
+<p>Irei aplicar eventos aqui para gerenciarmos nosso estoque, onde adicionarei a possibilidade do usuário cancelar o pedido retornando os produtos pro estoque via evento e adicionaremos no momento do checkout a remoção dos itens do estoque também lançando um evento para isso.</p>
+
+<p>Aqui irei focar nos pontos principais de alteração, comentários de adição de link em menu de layout e outros pontos deixo pra você adicionar ou consultar nosso github tudo bem?</p>
+
+<h3 id="leanpub-auto-criando-eventos" class="subsection">Criando eventos</h3>
+
+<p>Podemos gerar eventos e listeners via artisan com os comandos respectivos: <b>make:event</b> &amp; <b>make:listener</b>.</p>
+
+<p>Vamos entender quais os pontos que iremos gerar para termos o panorama mais de cima e depois vamos as gerações e o restante dos processos. Você deve lembrar também que temos um estoque dentro da tabela de produtos, e por meio destes eventos vamos retirar ou retornar os produtos do estoque.</p>
+
+<p>O cenário de eventos e listeners será o seguinte (colocarei em termos pt_BR mas gerarei os participantes em inglês):</p>
+
+<ul>
+  <li>Evento: UsuarioPediuProdutos
+    <ul>
+      <li>Listener: RetireProdutosDoEstoque</li>
+    </ul>
+  </li>
+  <li>Evento: UsuarioCancelouPedido
+    <ul>
+      <li>Listener: ColoqueProdutosDeVoltaNoEstoque</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Estes eventos são o suficiente para que possamos entender o processo envolvendo o gerenciamento do estoque também.</p>
+
+<p>Vamos gerar nossos dois eventos:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:event UserOrderedProductsEvent
+<code class="linenos">2 </code>
+<code class="linenos">3 </code>php artisan make:event UserCancelledOrderEvent
+</pre></div>
+
+</figure>
+
+
+<p>Na geração dos listeners, além de escolhermos os nomes iremos associar o listener ao evento que desejamos escutar. Veja os comandos de geração abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:listener GetProductsFromStockListener -e UserOrderedProductsEvent
+<code class="linenos">2 </code>
+<code class="linenos">3 </code>php artisan make:listener PutProductsBackOnStockListener -e UserCancelledOrderEvent
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que criamos os listeners associados aos eventos anterioremente criados. Um ponto importante de comentar aqui, é como o Laravel mapeia de forma automática estes eventos e listeners.</p>
+
+<p>Se você perceber seu listener, a classe, você perceberá que temos um método handle que recebe a injeção do evento associado. O que o Laravel fará é criar um mapeamento interno onde lerá a assinatura deste método handle e mapeará o evento tipado no parâmetro para o listener em questão.</p>
+
+<p>Não abordarei aqui mas existem formas de mapear manualmente estes eventos e listeners e recomendo que busque mais sobre e se aprofunde nesse cenário. Um ponto importante também é que sempre que você fizer deploy gere cache desses eventos.</p>
+
+<p>Podemos gerar o cache e remover com os comando respectivos: <code>event:cache</code> &amp; <code>event:clear</code> via artisan, ou opte pelo <code>optimize</code> que dentre outros caches cria o cache dos eventos também o clear do optimize é <code>optimize:clear</code>.</p>
+
+<p>Antes de criarmos os conteúdos dos eventos e listeners vamos criar nosso serviço para o gerenciamento básico do estoque.</p>
+
+<p>Veja o serviço abaixo, criado na pasta <code>app/Services</code>:</p>
+
+<p><b>StockManagerService</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code><code class="k">namespace</code> <code class="nx">App\Services</code><code class="p">;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code><code class="k">use</code> <code class="nx">App\Models\Order</code><code class="p">;</code>
+<code class="linenos"> 5 </code><code class="k">use</code> <code class="nx">App\Models\Product</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="nc">StockManagerService</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="k">public</code> <code class="k">function</code> <code class="fm">__construct</code><code class="p">(</code><code class="k">private</code> <code class="nx">Order</code> <code class="nv">$order</code><code class="p">)</code>
+<code class="linenos">10 </code>    <code class="p">{</code>
+<code class="linenos">11 </code>    <code class="p">}</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">removeProductFromStock</code><code class="p">()</code>
+<code class="linenos">14 </code>    <code class="p">{</code>
+<code class="linenos">15 </code>        <code class="k">foreach</code> <code class="p">(</code><code class="nv">$this</code><code class="o">-&gt;</code><code class="na">order</code><code class="o">-&gt;</code><code class="na">items</code> <code class="k">as</code> <code class="nv">$item</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">16 </code>            <code class="nx">Product</code><code class="o">::</code><code class="na">find</code><code class="p">(</code><code class="nv">$item</code><code class="o">-&gt;</code><code class="na">product_id</code><code class="p">)</code><code class="o">-&gt;</code><code class="na">decrement</code><code class="p">(</code><code class="s1">'in_stock'</code><code class="p">,</code> <code class="nv">$item</code><code class="o">-&gt;</code><code class="na">quantity</code><code class="p">);</code>
+<code class="linenos">17 </code>        <code class="p">}</code>
+<code class="linenos">18 </code>    <code class="p">}</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">addingProductInStock</code><code class="p">()</code>
+<code class="linenos">21 </code>    <code class="p">{</code>
+<code class="linenos">22 </code>        <code class="k">foreach</code> <code class="p">(</code><code class="nv">$this</code><code class="o">-&gt;</code><code class="na">order</code><code class="o">-&gt;</code><code class="na">items</code> <code class="k">as</code> <code class="nv">$item</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">23 </code>            <code class="nx">Product</code><code class="o">::</code><code class="na">find</code><code class="p">(</code><code class="nv">$item</code><code class="o">-&gt;</code><code class="na">product_id</code><code class="p">)</code><code class="o">-&gt;</code><code class="na">increment</code><code class="p">(</code><code class="s1">'in_stock'</code><code class="p">,</code> <code class="nv">$item</code><code class="o">-&gt;</code><code class="na">quantity</code><code class="p">);</code>
+<code class="linenos">24 </code>        <code class="p">}</code>
+<code class="linenos">25 </code>    <code class="p">}</code>
+<code class="linenos">26 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O serviço é bem tranquilo e uma rápida leitura você conseguirá entender, um ponto que saliento é que estamos, em cada método, iterando sobre os itens do pedido passado pro serviço.</p>
+
+<p>Vamos focar no evento que gerará a retirada dos itens do estoque e depois eu apenas coloco o evento e listener do cancelar, uma vez que é bem semelhante as explicações.</p>
+
+<p>Veja nossa classe evento <b>UserOrderedProductsEvent</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Events</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="k">use</code> <code class="nx">App\Models\Order</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="k">use</code> <code class="nx">Illuminate\Broadcasting\Channel</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="k">use</code> <code class="nx">Illuminate\Broadcasting\InteractsWithSockets</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="k">use</code> <code class="nx">Illuminate\Broadcasting\PresenceChannel</code><code class="p">;</code>
+<code class="linenos"> 9 </code><code class="k">use</code> <code class="nx">Illuminate\Broadcasting\PrivateChannel</code><code class="p">;</code>
+<code class="linenos">10 </code><code class="k">use</code> <code class="nx">Illuminate\Contracts\Broadcasting\ShouldBroadcast</code><code class="p">;</code>
+<code class="linenos">11 </code><code class="k">use</code> <code class="nx">Illuminate\Foundation\Events\Dispatchable</code><code class="p">;</code>
+<code class="linenos">12 </code><code class="k">use</code> <code class="nx">Illuminate\Queue\SerializesModels</code><code class="p">;</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code><code class="k">class</code> <code class="nc">UserOrderedProductsEvent</code>
+<code class="linenos">15 </code><code class="p">{</code>
+<code class="linenos">16 </code>    <code class="k">use</code> <code class="nx">Dispatchable</code><code class="p">,</code> <code class="nx">InteractsWithSockets</code><code class="p">,</code> <code class="nx">SerializesModels</code><code class="p">;</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>    <code class="sd">/**</code>
+<code class="linenos">19 </code><code class="sd">     * Create a new event instance.</code>
+<code class="linenos">20 </code><code class="sd">     */</code>
+<code class="linenos">21 </code>    <code class="k">public</code> <code class="k">function</code> <code class="fm">__construct</code><code class="p">(</code><code class="k">public</code> <code class="nx">Order</code> <code class="nv">$order</code><code class="p">)</code>
+<code class="linenos">22 </code>    <code class="p">{</code>
+<code class="linenos">23 </code>        <code class="c1">//</code>
+<code class="linenos">24 </code>    <code class="p">}</code>
+<code class="linenos">25 </code>
+<code class="linenos">26 </code>    <code class="sd">/**</code>
+<code class="linenos">27 </code><code class="sd">     * Get the channels the event should broadcast on.</code>
+<code class="linenos">28 </code><code class="sd">     *</code>
+<code class="linenos">29 </code><code class="sd">     * @return array&lt;int, \Illuminate\Broadcasting\Channel&gt;</code>
+<code class="linenos">30 </code><code class="sd">     */</code>
+<code class="linenos">31 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">broadcastOn</code><code class="p">()</code><code class="o">:</code> <code class="k">array</code>
+<code class="linenos">32 </code>    <code class="p">{</code>
+<code class="linenos">33 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">34 </code>            <code class="k">new</code> <code class="nx">PrivateChannel</code><code class="p">(</code><code class="s1">'channel-name'</code><code class="p">),</code>
+<code class="linenos">35 </code>        <code class="p">];</code>
+<code class="linenos">36 </code>    <code class="p">}</code>
+<code class="linenos">37 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>A classe evento acima está com a mínima alteração em relação ao que foi gerado, apenas adicionei um parâmetro ao construtor que poderá ser acessado quando o listener for invocado.</p>
+
+<p>Pra te dá um panorama sobre o método <code>broadcastOn</code>, mesmo que não vamos usar aqui. Ele permite que propaguemos este evento via canal broadcast no Laravel que está associado a conversas em tempo real e mais uma vez recomendo a busca de materiais desta parte do framework, inclusive podemos enfileirar estes eventos via workers.</p>
+
+<p>O listener associado a este evento <b>GetProductsFromStockListener</b>, está abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Listeners</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="k">use</code> <code class="nx">App\Events\UserOrderedProductsEvent</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="k">use</code> <code class="nx">App\Models\Order</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="k">use</code> <code class="nx">Illuminate\Contracts\Queue\ShouldQueue</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="k">use</code> <code class="nx">Illuminate\Queue\InteractsWithQueue</code><code class="p">;</code>
+<code class="linenos"> 9 </code><code class="k">use</code> <code class="nx">App\Services\StockManagerService</code><code class="p">;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code><code class="k">class</code> <code class="nc">GetProductsFromStockListener</code>
+<code class="linenos">12 </code><code class="p">{</code>
+<code class="linenos">13 </code>    <code class="sd">/**</code>
+<code class="linenos">14 </code><code class="sd">     * Create the event listener.</code>
+<code class="linenos">15 </code><code class="sd">     */</code>
+<code class="linenos">16 </code>    <code class="k">public</code> <code class="k">function</code> <code class="fm">__construct</code><code class="p">()</code>
+<code class="linenos">17 </code>    <code class="p">{</code>
+<code class="linenos">18 </code>        <code class="c1">//</code>
+<code class="linenos">19 </code>    <code class="p">}</code>
+<code class="linenos">20 </code>
+<code class="linenos">21 </code>    <code class="sd">/**</code>
+<code class="linenos">22 </code><code class="sd">     * Handle the event.</code>
+<code class="linenos">23 </code><code class="sd">     */</code>
+<code class="linenos">24 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">handle</code><code class="p">(</code><code class="nx">UserOrderedProductsEvent</code> <code class="nv">$event</code><code class="p">)</code><code class="o">:</code> <code class="nx">void</code>
+<code class="linenos">25 </code>    <code class="p">{</code>
+<code class="linenos">26 </code>        <code class="p">(</code><code class="k">new</code> <code class="nx">StockManagerService</code><code class="p">(</code><code class="nv">$event</code><code class="o">-&gt;</code><code class="na">order</code><code class="p">))</code><code class="o">-&gt;</code><code class="na">removeProductFromStock</code><code class="p">();</code>
+<code class="linenos">27 </code>    <code class="p">}</code>
+<code class="linenos">28 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que, quando o evento <b>UserOrderedProductsEvent</b> for disparado o listener associado <b>GetProductsFromStockListener</b> será acionado e o método, deste listener, handle será executado. É aí que usamos nosso serviço para fazer a retirada do itens do estoque.</p>
+
+<p>Este evento pode ser disparado da seguinte forma:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">//</code><code class="nt">via</code> <code class="nt">helper</code>
+<code class="linenos">2 </code><code class="nt">event</code><code class="o">(</code><code class="nt">new</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Events</code><code class="err">\</code><code class="nt">UserOrderedProductsEvent</code><code class="o">($</code><code class="nt">order</code><code class="o">));</code>
+<code class="linenos">3 </code>
+<code class="linenos">4 </code><code class="o">//</code> <code class="nt">via</code> <code class="nt">método</code> <code class="nt">dispatch</code>
+<code class="linenos">5 </code><code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Events</code><code class="err">\</code><code class="nt">UserOrderedProductsEvent</code><code class="p">::</code><code class="nd">dispatch</code><code class="o">($</code><code class="nt">order</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Para utilizarmos dentro do projeto, vamos adicinar a linha do helper lá no <b>CheckoutController</b> no método <b>process</b>. Coloque após a linha do update do código do gateway:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>event(new \App\Events\UserOrderedProductsEvent($order));
+</pre></div>
+
+</figure>
+
+
+<p>método completo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">process</code><code class="o">(</code><code class="nt">PaymentInterface</code> <code class="o">$</code><code class="nt">payment</code><code class="o">,</code> <code class="nt">CartService</code> <code class="o">$</code><code class="nt">cart</code><code class="o">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">if(!$cart-&gt;count())</code> <code class="err">{</code>
+<code class="linenos"> 4 </code>        <code class="err">session()-&gt;flash('warning',</code> <code class="err">'Sem</code> <code class="err">Itens</code> <code class="err">para</code> <code class="err">Processar</code> <code class="err">Checkout!')</code><code class="p">;</code>
+<code class="linenos"> 5 </code>        <code class="err">return</code> <code class="err">redirect()-&gt;route('site.home')</code><code class="p">;</code>
+<code class="linenos"> 6 </code>    <code class="p">}</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code>    <code class="o">$</code><code class="nt">customer</code> <code class="o">=</code> <code class="nt">auth</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">user</code><code class="o">();</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code>    <code class="o">$</code><code class="nt">order</code> <code class="o">=</code> <code class="o">$</code><code class="nt">this-</code><code class="o">&gt;</code><code class="nt">modelOrder-</code><code class="o">&gt;</code><code class="nt">create</code><code class="o">(</code><code class="cp">[</code>
+<code class="linenos">11 </code>        <code class="s1">'code'</code> <code class="o">=&gt;</code> <code class="nx">Str</code><code class="nl">::uuid</code><code class="p">(),</code>
+<code class="linenos">12 </code>        <code class="s1">'user_id'</code> <code class="o">=&gt;</code> <code class="nv">$customer</code><code class="o">-&gt;</code><code class="nb">id</code>
+<code class="linenos">13 </code>    <code class="cp">]</code><code class="o">);</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>    <code class="o">$</code><code class="nt">saveOrderItems</code> <code class="o">=</code> <code class="cp">[]</code><code class="o">;</code>
+<code class="linenos">16 </code>    <code class="nt">foreach</code><code class="o">($</code><code class="nt">cart-</code><code class="o">&gt;</code><code class="nt">all</code><code class="o">()</code> <code class="nt">as</code> <code class="o">$</code><code class="nt">item</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">17 </code>        <code class="err">$saveOrderItems</code><code class="cp">[]</code> <code class="err">=</code> <code class="cp">[</code>
+<code class="linenos">18 </code>            <code class="s1">'quantity'</code> <code class="o">=&gt;</code> <code class="nv">$item</code><code class="err">[</code><code class="s1">'quantity'</code><code class="cp">]</code><code class="err">,</code>
+<code class="linenos">19 </code>            <code class="err">'product_id'</code> <code class="err">=&gt;</code> <code class="err">$item</code><code class="cp">[</code><code class="s1">'id'</code><code class="cp">]</code><code class="err">,</code>
+<code class="linenos">20 </code>        <code class="err">]</code><code class="p">;</code>
+<code class="linenos">21 </code>    <code class="p">}</code>
+<code class="linenos">22 </code>    <code class="o">$</code><code class="nt">order-</code><code class="o">&gt;</code><code class="nt">items</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">createMany</code><code class="o">($</code><code class="nt">saveOrderItems</code><code class="o">);</code>
+<code class="linenos">23 </code>
+<code class="linenos">24 </code>    <code class="o">$</code><code class="nt">gatewayCode</code> <code class="o">=</code> <code class="o">$</code><code class="nt">payment-</code><code class="o">&gt;</code><code class="nt">doPayment</code><code class="o">(</code><code class="cp">[</code>
+<code class="linenos">25 </code>        <code class="s1">'our_code'</code> <code class="o">=&gt;</code> <code class="nv">$order</code><code class="o">-&gt;</code><code class="nb">id</code><code class="p">,</code>
+<code class="linenos">26 </code>        <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="nv">$customer</code><code class="o">-&gt;</code><code class="nb">name</code><code class="p">,</code>
+<code class="linenos">27 </code>        <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="nv">$customer</code><code class="o">-&gt;</code><code class="nx nx-Member">email</code><code class="p">,</code>
+<code class="linenos">28 </code>        <code class="s1">'cardToken'</code> <code class="o">=&gt;</code> <code class="s1">'XYZ'</code><code class="p">,</code>
+<code class="linenos">29 </code>        <code class="s1">'paymentMethod'</code> <code class="o">=&gt;</code> <code class="s1">'CREDIT_CARD'</code>
+<code class="linenos">30 </code>    <code class="cp">]</code><code class="o">)</code><code class="cp">[</code><code class="s1">'gateway_code'</code><code class="cp">]</code><code class="o">;</code>
+<code class="linenos">31 </code>
+<code class="linenos">32 </code>
+<code class="linenos">33 </code>    <code class="o">$</code><code class="nt">order-</code><code class="o">&gt;</code><code class="nt">update</code><code class="o">(</code><code class="cp">[</code><code class="s1">'gateway_code'</code> <code class="o">=&gt;</code> <code class="nv">$gatewayCode</code><code class="cp">]</code><code class="o">);</code>
+<code class="linenos">34 </code>
+<code class="linenos">35 </code>    <code class="nt">event</code><code class="o">(</code><code class="nt">new</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Events</code><code class="err">\</code><code class="nt">UserOrderedProductsEvent</code><code class="o">($</code><code class="nt">order</code><code class="o">));</code>
+<code class="linenos">36 </code>
+<code class="linenos">37 </code>    <code class="nt">session</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">forget</code><code class="o">(</code><code class="nt">CartService</code><code class="p">::</code><code class="nd">SESSION_KEY</code><code class="o">);</code>
+<code class="linenos">38 </code>
+<code class="linenos">39 </code>    <code class="nt">return</code> <code class="nt">redirect</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">route</code><code class="o">(</code><code class="s1">'site.checkout.thanks'</code><code class="o">,</code> <code class="o">$</code><code class="nt">order</code><code class="o">);</code>
+<code class="linenos">40 </code><code class="err">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Abaixo segue o evento de Cancelamento e seu Listener; onde vamos usar, veremos no próximo bloco:</p>
+
+<p><b>UserCancelledOrderEvent</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Events</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="k">use</code> <code class="nx">App\Models\Order</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="k">use</code> <code class="nx">Illuminate\Broadcasting\Channel</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="k">use</code> <code class="nx">Illuminate\Broadcasting\InteractsWithSockets</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="k">use</code> <code class="nx">Illuminate\Broadcasting\PresenceChannel</code><code class="p">;</code>
+<code class="linenos"> 9 </code><code class="k">use</code> <code class="nx">Illuminate\Broadcasting\PrivateChannel</code><code class="p">;</code>
+<code class="linenos">10 </code><code class="k">use</code> <code class="nx">Illuminate\Contracts\Broadcasting\ShouldBroadcast</code><code class="p">;</code>
+<code class="linenos">11 </code><code class="k">use</code> <code class="nx">Illuminate\Foundation\Events\Dispatchable</code><code class="p">;</code>
+<code class="linenos">12 </code><code class="k">use</code> <code class="nx">Illuminate\Queue\SerializesModels</code><code class="p">;</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code><code class="k">class</code> <code class="nc">UserCancelledOrderEvent</code>
+<code class="linenos">15 </code><code class="p">{</code>
+<code class="linenos">16 </code>    <code class="k">use</code> <code class="nx">Dispatchable</code><code class="p">,</code> <code class="nx">InteractsWithSockets</code><code class="p">,</code> <code class="nx">SerializesModels</code><code class="p">;</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>    <code class="sd">/**</code>
+<code class="linenos">19 </code><code class="sd">     * Create a new event instance.</code>
+<code class="linenos">20 </code><code class="sd">     */</code>
+<code class="linenos">21 </code>    <code class="k">public</code> <code class="k">function</code> <code class="fm">__construct</code><code class="p">(</code><code class="k">public</code> <code class="nx">Order</code> <code class="nv">$order</code><code class="p">)</code>
+<code class="linenos">22 </code>    <code class="p">{</code>
+<code class="linenos">23 </code>        <code class="c1">//</code>
+<code class="linenos">24 </code>    <code class="p">}</code>
+<code class="linenos">25 </code>
+<code class="linenos">26 </code>    <code class="sd">/**</code>
+<code class="linenos">27 </code><code class="sd">     * Get the channels the event should broadcast on.</code>
+<code class="linenos">28 </code><code class="sd">     *</code>
+<code class="linenos">29 </code><code class="sd">     * @return array&lt;int, \Illuminate\Broadcasting\Channel&gt;</code>
+<code class="linenos">30 </code><code class="sd">     */</code>
+<code class="linenos">31 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">broadcastOn</code><code class="p">()</code><code class="o">:</code> <code class="k">array</code>
+<code class="linenos">32 </code>    <code class="p">{</code>
+<code class="linenos">33 </code>        <code class="k">return</code> <code class="p">[</code>
+<code class="linenos">34 </code>            <code class="k">new</code> <code class="nx">PrivateChannel</code><code class="p">(</code><code class="s1">'channel-name'</code><code class="p">),</code>
+<code class="linenos">35 </code>        <code class="p">];</code>
+<code class="linenos">36 </code>    <code class="p">}</code>
+<code class="linenos">37 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>PutProductsBackOnStockListener</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Listeners</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="k">use</code> <code class="nx">App\Events\UserCancelledOrderEvent</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="k">use</code> <code class="nx">Illuminate\Contracts\Queue\ShouldQueue</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="k">use</code> <code class="nx">Illuminate\Queue\InteractsWithQueue</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="k">use</code> <code class="nx">App\Services\StockManagerService</code><code class="p">;</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code><code class="k">class</code> <code class="nc">PutProductsBackOnStockListener</code>
+<code class="linenos">11 </code><code class="p">{</code>
+<code class="linenos">12 </code>    <code class="sd">/**</code>
+<code class="linenos">13 </code><code class="sd">     * Create the event listener.</code>
+<code class="linenos">14 </code><code class="sd">     */</code>
+<code class="linenos">15 </code>    <code class="k">public</code> <code class="k">function</code> <code class="fm">__construct</code><code class="p">()</code>
+<code class="linenos">16 </code>    <code class="p">{</code>
+<code class="linenos">17 </code>        <code class="c1">//</code>
+<code class="linenos">18 </code>    <code class="p">}</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>    <code class="sd">/**</code>
+<code class="linenos">21 </code><code class="sd">     * Handle the event.</code>
+<code class="linenos">22 </code><code class="sd">     */</code>
+<code class="linenos">23 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">handle</code><code class="p">(</code><code class="nx">UserCancelledOrderEvent</code> <code class="nv">$event</code><code class="p">)</code><code class="o">:</code> <code class="nx">void</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="p">(</code><code class="k">new</code> <code class="nx">StockManagerService</code><code class="p">(</code><code class="nv">$event</code><code class="o">-&gt;</code><code class="na">order</code><code class="p">))</code><code class="o">-&gt;</code><code class="na">addingProductInStock</code><code class="p">();</code>
+<code class="linenos">26 </code>    <code class="p">}</code>
+<code class="linenos">27 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<h2 id="leanpub-auto-cancelando-pedido-do-usurio" class="section">Cancelando pedido do usuário</h2>
+
+<p>Vamos adicionar uma ação de cancelamento na tela de pedidos do usuário. Desta forma podemos adicionar o uso prático do cancelar e seus eventos.</p>
+
+<p>Vamos adicionar o método que compete a ação do cancelar lá no <b>MyOrdersController</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">cancelOrder</code><code class="p">(</code><code class="n">Order</code> <code class="err">$</code><code class="n">order</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="nf">if</code><code class="p">(</code><code class="err">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">status</code> <code class="o">===</code> <code class="s">'CUSTOMER_CANCELLED'</code><code class="p">)</code> <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">back</code><code class="p">();</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="err">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">([</code><code class="s">'status'</code> <code class="o">=&gt;</code> <code class="s">'CUSTOMER_CANCELLED'</code><code class="p">]);</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="nf">event</code><code class="p">(</code><code class="n">new</code> <code class="n">UserCancelledOrderEvent</code><code class="p">(</code><code class="err">$</code><code class="n">order</code><code class="p">));</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>    <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'customers.my-orders'</code><code class="p">);</code>
+<code class="linenos">10 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O método acima está dentro do que já conhecemos até o momento. Um ponto que verifico aqui é: se o pedido já foi cancelado, nós impedimos o processar do cancelamento novamente.</p>
+
+<p>Para controlar a autorização a esta ação, vamos gerar uma policy para controlar que somente o usuário que for dono do pedido pode cancelar seu próprio pedido. Algo que já vimos também e que é bem interessante aplicarmos aqui:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:policy OrderPolicy
+</pre></div>
+
+</figure>
+
+
+<p>Segue a policy na íntegra e somente com o que precisamos:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Policies</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="k">use</code> <code class="nx">App\Models\Order</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="k">use</code> <code class="nx">App\Models\User</code><code class="p">;</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code><code class="k">class</code> <code class="nc">OrderPolicy</code>
+<code class="linenos"> 9 </code><code class="p">{</code>
+<code class="linenos">10 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">update</code><code class="p">(</code><code class="nx">User</code> <code class="nv">$user</code><code class="p">,</code> <code class="nx">Order</code> <code class="nv">$order</code><code class="p">)</code><code class="o">:</code> <code class="nx">bool</code>
+<code class="linenos">11 </code>    <code class="p">{</code>
+<code class="linenos">12 </code>        <code class="k">return</code> <code class="nv">$user</code><code class="o">-&gt;</code><code class="na">id</code> <code class="o">===</code> <code class="nv">$order</code><code class="o">-&gt;</code><code class="na">user_id</code><code class="p">;</code>
+<code class="linenos">13 </code>    <code class="p">}</code>
+<code class="linenos">14 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Lá no grupo de rotas da área de meus pedidos, adicione no grupo do customer o trecho de rota abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="nt">Route</code><code class="p">::</code><code class="nd">put</code><code class="o">(</code><code class="s1">'my-orders/cancel/{order}'</code><code class="o">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Customer</code><code class="o">\</code><code class="nx">MyOrdersCont</code><code class="o">\</code>
+<code class="linenos">2 </code><code class="nx">roller</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'cancelOrder'</code><code class="cp">]</code><code class="o">)</code>
+<code class="linenos">3 </code>    <code class="nt">-</code><code class="o">&gt;</code><code class="nt">can</code><code class="o">(</code><code class="s1">'update'</code><code class="o">,</code> <code class="s1">'order'</code><code class="o">)</code>
+<code class="linenos">4 </code>    <code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'my-orders.cancel'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>A rota já conta com o controle de acesso pela policy de Order pra permissão(ability) update. Desta forma controlamos que somente o dono do pedido é que pode cancelar este pedido.</p>
+
+<p>Por fim coloquei após a linha do total do pedido o trecho do form que irá executar a ação  de cancelar, isso na tela <b>my-orders.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="nt">&lt;p</code> <code class="na">class=</code><code class="s">"flex justify-start items-start"</code><code class="nt">&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;form</code> <code class="na">action=</code><code class="s">"</code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'customers.my-orders.cancel'</code><code class="o">,</code> <code class="err">$</code><code class="nv">order</code><code class="o">)</code><code class="cp">}}</code><code class="s">"</code> <code class="na">method=</code><code class="s">"POST"</code><code class="nt">&gt;</code>
+<code class="linenos">3 </code>        @method('PUT')
+<code class="linenos">4 </code>        @csrf
+<code class="linenos">5 </code>        <code class="nt">&lt;button</code> <code class="na">class=</code><code class="s">"px-4 py-2 rounded border border-red-900 bg-red-500 text-white\</code>
+<code class="linenos">6 </code><code class="s">"</code><code class="nt">&gt;</code>CANCELAR<code class="nt">&lt;/button&gt;</code>
+<code class="linenos">7 </code>    <code class="nt">&lt;/form&gt;</code>
+<code class="linenos">8 </code><code class="nt">&lt;/p&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora o usuário pode cancelar seus pedidos e assim temos um uso prático do processo do evento que retorna os itens pro estoque.</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Cancelando pedido do usuário (captura de tela: tela pedidos button cancelar)" src="resources/.----images----tela-pedidos-button-cancelar.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<h2 id="leanpub-auto-pra-finalizar" class="section">Pra Finalizar</h2>
+
+<p>Pra finalizarmos estes pontos vamos gerar um enumerator, vindo no PHP 8 e que você provavelmente já conhece. Apesar de podermos criar livremente um enumerator, temos um comando gerador para eles também dentro do framework.</p>
+
+<p>Pra isso execute o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">php</code> <code class="n">artisan</code> <code class="n">make</code><code class="p">:</code><code class="k">enum</code> <code class="n">Enums</code><code class="o">/</code><code class="n">OrderStatusEnum</code>
+</pre></div>
+
+</figure>
+
+
+<p>Gerei nosso enumerator na pasta(namespace) <code>Enums</code>. Segue o conteúdo abaixo na íntegra de como nosso Enum deve ficar:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Enums</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="nx">enum</code> <code class="nx">OrderStatusEnum</code>
+<code class="linenos"> 6 </code><code class="p">{</code>
+<code class="linenos"> 7 </code>    <code class="k">case</code> <code class="nx">WAITING_PAYMENT</code><code class="p">;</code>
+<code class="linenos"> 8 </code>    <code class="k">case</code> <code class="nx">CUSTOMER_CANCELLED</code><code class="p">;</code>
+<code class="linenos"> 9 </code>    <code class="k">case</code> <code class="nx">PAYMENT_CONFIRMED</code><code class="p">;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">color</code><code class="p">()</code><code class="o">:</code> <code class="nx">string</code>
+<code class="linenos">12 </code>    <code class="p">{</code>
+<code class="linenos">13 </code>        <code class="k">return</code> <code class="nx">match</code><code class="p">(</code><code class="nv">$this</code><code class="p">)</code>
+<code class="linenos">14 </code>        <code class="p">{</code>
+<code class="linenos">15 </code>            <code class="nx">self</code><code class="o">::</code><code class="na">WAITING_PAYMENT</code> <code class="o">=&gt;</code> <code class="s1">'blue'</code><code class="p">,</code>
+<code class="linenos">16 </code>            <code class="nx">self</code><code class="o">::</code><code class="na">CUSTOMER_CANCELLED</code> <code class="o">=&gt;</code> <code class="s1">'red'</code><code class="p">,</code>
+<code class="linenos">17 </code>            <code class="nx">self</code><code class="o">::</code><code class="na">PAYMENT_CONFIRMED</code>  <code class="o">=&gt;</code> <code class="s1">'green'</code>
+<code class="linenos">18 </code>        <code class="p">};</code>
+<code class="linenos">19 </code>    <code class="p">}</code>
+<code class="linenos">20 </code>
+<code class="linenos">21 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">status</code><code class="p">()</code><code class="o">:</code> <code class="nx">string</code>
+<code class="linenos">22 </code>    <code class="p">{</code>
+<code class="linenos">23 </code>        <code class="k">return</code> <code class="nx">match</code><code class="p">(</code><code class="nv">$this</code><code class="p">)</code>
+<code class="linenos">24 </code>        <code class="p">{</code>
+<code class="linenos">25 </code>            <code class="nx">self</code><code class="o">::</code><code class="na">WAITING_PAYMENT</code> <code class="o">=&gt;</code> <code class="s1">'Aguardando Pagamento'</code><code class="p">,</code>
+<code class="linenos">26 </code>            <code class="nx">self</code><code class="o">::</code><code class="na">CUSTOMER_CANCELLED</code> <code class="o">=&gt;</code> <code class="s1">'Cancelado pelo Cliente'</code><code class="p">,</code>
+<code class="linenos">27 </code>            <code class="nx">self</code><code class="o">::</code><code class="na">PAYMENT_CONFIRMED</code>  <code class="o">=&gt;</code> <code class="s1">'Pagamento Confirmado'</code>
+<code class="linenos">28 </code>        <code class="p">};</code>
+<code class="linenos">29 </code>    <code class="p">}</code>
+<code class="linenos">30 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Resolvi usar esta estrutura para organizarmos nossos status do pedido e assim termos um ponto central para ser utilizado ao querermos exibir o status, com cor específica e etc.</p>
+
+<h2 id="leanpub-auto-eloquent-casts" class="section">Eloquent Casts</h2>
+
+<p>Dentro do model com Eloquent podemos utilizar um mecanismo chamado de model casts, estes casts nos ajudam a padronizarmos dados baseado nas colunas da tabela que o model gerencia, ao indicarmos a transformação do tipo ou formato do dado desta coluna.</p>
+
+<p>Neste ponto quero apenas fazer o cast da coluna status com nosso enumerator, pra isso adicione o método abaixo no model <b>Order</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">protected</code> <code class="nt">function</code> <code class="nt">casts</code><code class="o">():</code> <code class="nt">array</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">return</code> <code class="cp">[</code>
+<code class="linenos">4 </code>        <code class="s1">'status'</code> <code class="o">=&gt;</code> <code class="nx">OrderStatusEnum</code><code class="nl">::class</code><code class="p">,</code>
+<code class="linenos">5 </code>    <code class="cp">]</code><code class="p">;</code>
+<code class="linenos">6 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Não esqueça do import:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>use App\Enums\OrderStatusEnum;
+</pre></div>
+
+</figure>
+
+
+<p>Desta forma ao acessarmos os dados do pedido via model, a coluna status será o enumerator e não mais apenas uma string. Desta forma posso usar o valor real do status via <code>$order-&gt;status-&gt;name</code> ou mesmo pegar a cor desejada via <code>$order-&gt;status-&gt;color()</code> ou mesmo o nome pt_BR <code>$order-&gt;status-&gt;status()</code>.</p>
+
+<p>Vamos alterar e adicionar alguns pontos baseados neste cast por Enum. Primeiro vamos adicionar a exibição do status na listagem de pedidos, coloquei o trecho abaixo logo após a exibição do código do pedido na view <b>my-orders.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="nt">&lt;p&gt;</code>
+<code class="linenos">2 </code>    <code class="nt">&lt;strong</code> <code class="na">class=</code><code class="s">"text-purple-900"</code><code class="nt">&gt;</code>Status: <code class="nt">&lt;span</code> <code class="na">class=</code><code class="s">"text-</code><code class="cp">{{</code><code class="err">$</code><code class="nv">order-</code><code class="o">&gt;</code><code class="nv">status-</code><code class="o">&gt;</code><code class="nv">colo</code><code class="err">\</code>
+<code class="linenos">3 </code><code class="nv">r</code><code class="o">()</code><code class="cp">}}</code><code class="s">-800"</code><code class="nt">&gt;</code><code class="cp">{{</code><code class="err">$</code><code class="nv">order-</code><code class="o">&gt;</code><code class="nv">status-</code><code class="o">&gt;</code><code class="nv">status</code><code class="o">()</code><code class="cp">}}</code><code class="nt">&lt;/span&gt;&lt;/strong&gt;</code>
+<code class="linenos">4 </code><code class="nt">&lt;/p&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Outra alteração nesta tela também é: ocultar a exibição do botão de cancelar se o pedido já foi cancelado. Segue o trecho completo com a condicional:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="p">@</code><code class="k">if</code><code class="p">(</code><code class="n">$order</code><code class="o">-&gt;</code><code class="n">status</code><code class="o">-&gt;</code><code class="n">name</code> <code class="o">!==</code> <code class="err">'</code><code class="n">CUSTOMER_CANCELLED</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="o">&lt;</code><code class="n">p</code> <code class="k">class</code><code class="o">=</code><code class="s">"flex justify-start items-start"</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>    <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{route('customers.my-orders.cancel', $order)}}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"POST"</code><code class="o">&gt;</code>
+<code class="linenos"> 4 </code>        <code class="p">@</code><code class="n">method</code><code class="p">(</code><code class="err">'</code><code class="n">PUT</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos"> 5 </code>        <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos"> 6 </code>        <code class="o">&lt;</code><code class="n">button</code> <code class="k">class</code><code class="o">=</code><code class="s">"px-4 py-2 rounded border border-red-900 bg-red-500 text-white\</code>
+<code class="linenos"> 7 </code><code class="s">"</code><code class="o">&gt;</code><code class="n">CANCELAR</code><code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>    <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos"> 9 </code><code class="o">&lt;/</code><code class="n">p</code><code class="o">&gt;</code>
+<code class="linenos">10 </code><code class="p">@</code><code class="n">endif</code>
+</pre></div>
+
+</figure>
+
+
+<p>Por fim, como temos um enumerator ao acessarmos o status, vamos só alterar nossa condicional no método de cancelar pedido lá do <code>MyOrdersController</code>:</p>
+
+<p>O que está assim:</p>
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">status</code> <code class="o">===</code> <code class="s">'CUSTOMER_CANCELLED'</code>
+</pre></div>
+
+</figure>
+
+
+<p>fica assim:</p>
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">status</code><code class="o">-&gt;</code><code class="n">name</code> <code class="o">===</code> <code class="s">'CUSTOMER_CANCELLED'</code>
+</pre></div>
+
+</figure>
+
+
+<p>método na íntegra:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">cancelOrder</code><code class="p">(</code><code class="n">Order</code> <code class="err">$</code><code class="n">order</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="nf">if</code><code class="p">(</code><code class="err">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">status</code><code class="o">-&gt;</code><code class="n">name</code> <code class="o">===</code> <code class="s">'CUSTOMER_CANCELLED'</code><code class="p">)</code> <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">back</code><code class="p">();</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="err">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">([</code><code class="s">'status'</code> <code class="o">=&gt;</code> <code class="s">'CUSTOMER_CANCELLED'</code><code class="p">]);</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="nf">event</code><code class="p">(</code><code class="n">new</code> <code class="n">UserCancelledOrderEvent</code><code class="p">(</code><code class="err">$</code><code class="n">order</code><code class="p">));</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>    <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'customers.my-orders'</code><code class="p">);</code>
+<code class="linenos">10 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Eloquent Casts (captura de tela: pedidos pos enum)" src="resources/.----images----pedidos-pos-enum.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<h2 id="leanpub-auto-concluses-13" class="section">Conclusões</h2>
+
+<p>Assim concluímos nossa jornada aqui neste projeto!</p>
+
+<p>Espero de coração que você tenha aproveitado bastante e espero ter te dado um excelente visão, desde o ínicio, do trabalho com framework Laravel e também na prática que eu tenha conseguido te passar a visão de negócio baseada no projeto!</p>
+
+<p>Claro que o projeto aqui não é algo pra se descartar mas também está longe de ser uma loja com toda a infra a lá Amazon por exemplo mas o que vimos aqui já te ajudará a entender a lógica central de sistemas como esse e claro, continue sua jornada pois o framework ainda pode te proporcionar muita produtividade em áreas como Filas, Websocket, Cache e muito mais!</p>
+
+<p>Desejo muito sucesso e até mais!!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="service-container-e-checkout.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">13. Container de Serviços Laravel</span>
+  </a>
+  <span></span>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eloquent ORM: Trabalhando com Models no Laravel 12 | Livro Laravel 12</title>
+  <meta name="description" content="Trabalhe com models e o ORM Eloquent no Laravel 12: buscas, inserções, atualizações, remoções e proteção contra mass assignment.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/eloquent-models.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/migrations-seeds-e-factories.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/blade-template-engine.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Eloquent ORM: Trabalhando com Models no Laravel 12 | Livro Laravel 12">
+  <meta property="og:description" content="Trabalhe com models e o ORM Eloquent no Laravel 12: buscas, inserções, atualizações, remoções e proteção contra mass assignment.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/eloquent-models.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Eloquent ORM: Trabalhando com Models no Laravel 12 | Livro Laravel 12">
+  <meta name="twitter:description" content="Trabalhe com models e o ORM Eloquent no Laravel 12: buscas, inserções, atualizações, remoções e proteção contra mass assignment.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Eloquent ORM: Trabalhando com Models no Laravel 12","name":"Eloquent, trabalhando com Models","description":"Trabalhe com models e o ORM Eloquent no Laravel 12: buscas, inserções, atualizações, remoções e proteção contra mass assignment.","url":"https://laravel.codeexperts.com.br/eloquent-models.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/eloquent-models.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":6,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 6: Eloquent, trabalhando com Models","item":"https://laravel.codeexperts.com.br/eloquent-models.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-os-models'>Os Models!</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-eloquent'>Eloquent?</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-eloquent-na-prtica'>Eloquent na prática</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-inserindo-dados-com-eloquent'>Inserindo dados com Eloquent</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-mass-assignment'>Mass Assignment</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-5'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 6</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-eloquent-trabalhando-com-models" class="chapter !mt-2">Eloquent, trabalhando com Models</h1>
+
+<p>Continuando nosso trabalho com a camada de dados e persitência, vamos subir o nível, conhecendo a camada dos models e como podemos trabalhar buscas, inserções, atualizações, remoções via objetos.</p>
+
+<p>Vamos começar primeiro pelas queries e ir crescendo nosso conhecimento no decorrer deste capítulo. Para isto vamos usar nosso controller <code>ProductController</code> que se encontra dentro da pasta <code>Admin</code> em controllers.</p>
+
+<p>Mas antes…</p>
+
+<h2 id="leanpub-auto-os-models" class="section">Os Models!</h2>
+
+<p>No Laravel, os models são a representação, do ponto de vista de objetos, das tabelas do nosso banco de dados.</p>
+
+<p>Por exemplo, por convenção do framework, se eu tenho uma tabela chamada <code>products</code> na base, a representação em model desta tabela será uma classe chamada de <code>Product</code>. Se eu tenho uma tabela <code>users</code>, sua representação via model será uma classe chamada de <code>User</code>.</p>
+
+<p>O Laravel automaticamente tentará, por convenção, resolver sua tabela no plural por ter o pensamento, na base, de uma coleção de dados, ou seja, se tenho um model Product e como comentado, o Laravel tentará buscar os dados da tabela products.</p>
+
+<p>É possível mudar essa mágica do framework, sobscrevendo a propriedade protegida <code>$table</code> dentro do model que deseja mudar, colocando o nome da sua tabela caso ela não siga a convenção do plural resolvida pelo Laravel.</p>
+
+<p>Vamos começar a entender como interagir com os dados.</p>
+
+<p>Por exemplo, como posso pegar todos as postagens via Model? Para isto temos um método chamada de <code>all</code> que faz este trabalho para nós.</p>
+
+<p>Por exemplo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">return</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">Product</code><code class="p">::</code><code class="nd">all</code><code class="o">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>O resultado do método acima se fossemos pensar em uma query na base, seria uma sql como esta:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>select * from products
+</pre></div>
+
+</figure>
+
+
+<p>Lembrando que ainda não criamos nosso primeiro model, então vamos a esta tarefa. Execute na raiz do projeto o seguinte comando gerador:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:model Product
+</pre></div>
+
+</figure>
+
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Os Models! (captura de tela: criando primeiro model)" src="resources/.----images----criando-primeiro-model.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Veja o conteúdo do model abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Models</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Model</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">Product</code> <code class="k">extends</code> <code class="n">Model</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">//</code>
+<code class="linenos">10 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Veja nosso model acima, bem simples inclusive, basicamente todo o processo para manipular o banco é herdado da classe Model, do Eloquent que é o ORM responsável por trabalhar esta camada de Objeto para o Relacional do Banco de Dados. </p>
+
+<p>Neste model, caso tivessemos gerado a factory junto, ele viria com a trait para manipulação das factories, factories essas que vimos anteriormente aqui na jornada.</p>
+
+<p>Se, por ventura, você quiser utilizar um nome de tabela de sua escolha e não quiser que o Laravel resolva o nome dela de forma mágica, você pode sobscrever o atributo <code>$table</code> dentro do seu model como mostrado no conteúdo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Models</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Model</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">Product</code> <code class="k">extends</code> <code class="n">Model</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="n">protected</code> <code class="o">$</code><code class="n">table</code> <code class="o">=</code> <code class="s1">'nome_da_sua_tabela'</code><code class="p">;</code>
+<code class="linenos">10 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima ao invés do Laravel tentar encontrar a tabela no plural ele pegará o valor do atributo <code>$table</code>.</p>
+
+<p>Deixarei o conteúdo acima para exemplo mas utilizarei a convenção em nossos models sem a utilização do atributo <code>$table</code>.  </p>
+
+<p>Certo mas então o que é o Eloquent?</p>
+
+<h2 id="leanpub-auto-eloquent" class="section">Eloquent?</h2>
+
+<p>O Eloquent é o ORM padrão do Laravel, é a camada, via objetos, para manipulação dos dados de seu banco. O ORM é a camada que traduz sua estrutura de objetos, Models, para a camada relacional do seu banco de dados.</p>
+
+<p>Veja um exemplo de inserção de um produto utilizando o Eloquent:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="c1">//O códiga poderia está em um método do controller</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="err">$</code><code class="n">product</code> <code class="o">=</code> <code class="n">new</code> <code class="err">\</code><code class="n">App</code><code class="err">\</code><code class="n">Models</code><code class="err">\</code><code class="n">Product</code><code class="p">();</code>
+<code class="linenos"> 4 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">name</code>       <code class="o">=</code> <code class="s">'Product salvo com eloquent e active record'</code><code class="p">;</code>
+<code class="linenos"> 5 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">description</code> <code class="o">=</code> <code class="s">'Descrição product'</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">body</code>     <code class="o">=</code> <code class="s">'Conteúdo do product'</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">slug</code>        <code class="o">=</code> <code class="s">'product-salvo-com-eloquent-e-active-record'</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">in_stock</code>    <code class="o">=</code> <code class="mi">30</code><code class="p">;</code>
+<code class="linenos"> 9 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code>       <code class="o">=</code> <code class="p">(</code><code class="mf">299.90</code> <code class="o">*</code> <code class="mi">100</code><code class="p">);</code>
+<code class="linenos">10 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">is_active</code>   <code class="o">=</code> <code class="kr">true</code><code class="p">;</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code><code class="c1">//Aqui a inserção do produto é , de fato, realizado na tabela.</code>
+<code class="linenos">13 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">save</code><code class="p">();</code> 
+</pre></div>
+
+</figure>
+
+
+<p>Veja como é simples, dou inicio uma nova instância de <code>Product</code> , chamo as colunas como atributos do objeto e por fim para salvar os dados atribuídos a cada um dos atributos, utilizo o método <code>save</code> do model para realizar a operação de criação do nosso produto.</p>
+
+<p>Aqui no livro vou abordar mais conceitos do Eloquent de forma prática e pontuando os comportamentos. Me utilizarei, para salvar e atualizar os dados, do conceito de <b>Mass Assignment</b> que explicarei mais a frente.</p>
+
+<blockquote>
+  <p>PS.: Antes de prosseguirmos, recomendo fortemente a leitura sobre <b>Active Record</b> caso queira conhecer esse padrão, o modelo de inserção apresentado acima se utiliza deste padrão. Padrão este que têm muitos contras por parte da comunidade mas vale o conhecimento toda via.</p>
+</blockquote>
+
+<h2 id="leanpub-auto-eloquent-na-prtica" class="section">Eloquent na prática</h2>
+
+<p>Lembra que já temos um controller para utilização e criação de um CRUD para produtos? </p>
+
+<p>Por meio deste CRUD vamos focar nos pontos mais cruciais para você conhecer o trabalho do Eloquent em nossas aplicações. Nosso controller encontra-se na pasta dos controllers, dentro da pasta <code>Admin</code> e o controller <code>ProductController</code>.</p>
+
+<p>Primeiramente vamos definir nosso método index. Trabalhando do ponto de vista dos models eu consigo realizar operações de busca dos dados em minhas tabelas, como mostrado anteriormente posso buscar todos os registros do banco de dados por meio do método <code>all</code>. </p>
+
+<p>Trecho abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">return</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Models</code><code class="err">\</code><code class="nt">Product</code><code class="p">::</code><code class="nd">all</code><code class="o">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ou posso retornar os dados paginados, para exibição em uma tabela html na view. Então vamos começar a implementar o método index no controller <code>ProductController</code> que está na pasta <code>Admin</code>. </p>
+
+<p>Veja o conteúdo dele abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">index</code><code class="o">()</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>	<code class="err">$products</code> <code class="err">=</code> <code class="n">Post</code><code class="p">:</code><code class="o">:</code><code class="nf">paginate</code><code class="p">(</code><code class="mi">15</code><code class="p">);</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code>	<code class="err">dd($products)</code><code class="p">;</code> <code class="err">//no</code> <code class="err">próximo</code> <code class="err">capítulo</code> <code class="err">vamos</code> <code class="err">mandar</code> <code class="err">para</code> <code class="err">view...</code>
+<code class="linenos">6 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Veja o código acima, por enquanto, ainda não vamos utilizar a view, retornaremos a ela e os pontos do Blade no próximo capítulo. Voltando ao código acima, perceba que chamei o <code>Product::paginate</code>, informando que quero <i>15</i> produtos, neste caso, os dados vão vir do banco paginados e teremos os <i>15</i> produtos por cada tela da paginação.</p>
+
+<p>Não esqueça de importar o Model Product em seu controller:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>use App\Models\Product;
+</pre></div>
+
+</figure>
+
+
+<p>Agora, vamos lá no arquivo de rotas e realizar uma pequena alteração no que já havíamos feito, para o conjunto de rotas de produto, então, o que está assim:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">prefix</code><code class="o">(</code><code class="s1">'admin'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">function</code> <code class="o">()</code> <code class="p">{</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">prefix</code><code class="p">(</code><code class="s1">'products'</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'products.'</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">group</code><code class="p">(</code><code class="n">function</code> <code class="err">(</code><code class="p">)</code> <code class="err">{</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>        <code class="n">Route</code><code class="o">::</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/create'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Admin</code><code class="o">\</code><code class="nx">ProductController</code><code class="nl">::class</code><code class="p">,</code><code class="o">\</code>
+<code class="linenos"> 6 </code> <code class="s1">'create'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'create'</code><code class="p">);</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code>        <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">post</code><code class="p">(</code><code class="s1">'/store'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Admin</code><code class="o">\</code><code class="nx">ProductController</code><code class="nl">::class</code><code class="p">,</code><code class="o">\</code>
+<code class="linenos"> 9 </code> <code class="s1">'store'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'store'</code><code class="p">);</code>
+<code class="linenos">10 </code>    <code class="p">}</code><code class="o">);</code>
+<code class="linenos">11 </code><code class="err">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Vamos atualizar para a chamada do controller como recurso, ficando como vemos abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">prefix</code><code class="o">(</code><code class="s1">'admin'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">function</code><code class="o">()</code><code class="p">{</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code>	<code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">resource</code><code class="p">(</code><code class="s1">'products'</code><code class="p">,</code> <code class="err">\</code><code class="n">App</code><code class="err">\</code><code class="n">Http</code><code class="err">\</code><code class="n">Controllers</code><code class="err">\</code><code class="n">Admin</code><code class="err">\</code><code class="n">ProductController</code><code class="err">::</code><code class="n">class</code><code class="p">);</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba, que agora simplificamos mais ainda nossas rotas dentro do grupo para o admin. Quando trabalhamos no capítulo sobre request e response, os métodos <code>create</code> e <code>store</code>, que já existem no controller, foram pensados já para deixá-los no pensamento do método <code>resource</code> e os controllers como recurso.</p>
+
+<p>Se você for ao seu browser agora e acessar <code>http://127.0.0.1:8000/admin/products</code> você verá o resultado abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Eloquent na prática (captura de tela: paginate)" src="resources/.----images----paginate.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Veja que expandi o atributo <code>items</code> e seu nivel a dentro, onde temos a coleção de dados retornada. Veja que tivemos <i>1</i> item retornado, em nosso caso o produto criado durante o aprendizado de seeds. </p>
+
+<p>Quandos se trata de navegação nos dados paginados o passo é bem simples, basta informarmos na url o parâmetro <code>page=&lt;pagina-que-queremos&gt;</code> (como querystring) por exemplo.</p>
+
+<p>O retorno do método <code>paginate</code> do eloquent, e como podemos ver na imagem anterior, é um objeto do tipo <code>Illuminate\Pagination\LengthAwarePaginator</code> que dentre muitos detalhes possui também o método para exibir a paginação em nossas telas na camada de views.</p>
+
+<p>Quando formos trabalhar com as views e o Blade, veremos uma forma simples de criar a páginação no frontend, simplificando esta navegação.</p>
+
+<h3 id="leanpub-auto-buscando-apenas-um-produto" class="subsection">Buscando apenas um produto</h3>
+
+<p>Para buscarmos dados específicos,  podemos trabalhar com diversos métodos. Por exemplo, se você quiser buscar um produto pelo id dele, você pode usar o método <code>find</code>. </p>
+
+<p>Veja:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Product</code><code class="p">::</code><code class="nd">find</code><code class="o">(</code><code class="nt">1</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Ou ainda, buscando pelo id, você pode usar o método <code>findOrFail</code>, que caso o Eloquent não encontre o produto em questão, irá lançar uma Exception causando um <code>404 NOT Found</code>. Podemos usar desta maneira:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Product</code><code class="p">::</code><code class="nd">findOrFail</code><code class="o">(</code><code class="nt">1</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Vamos criar agora o método em nosso controller <code>ProductController</code> para recuperação de um produto, para nossa tela de edição. Veja o conteúdo do método <code>edit</code> e já adicione ele em seu controler:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">edit</code><code class="o">($</code><code class="nt">product</code><code class="o">)</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>	<code class="err">$product</code> <code class="err">=</code> <code class="n">Product</code><code class="p">:</code><code class="o">:</code><code class="nf">findOrFail</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="p">);</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code>	<code class="err">dd($product)</code><code class="p">;</code> <code class="err">//em</code> <code class="err">breve</code> <code class="err">mandaremos</code> <code class="err">pra</code> <code class="err">view</code>
+<code class="linenos">6 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Usarei o <code>findOrFail</code> para termos o melhor controle para quando o produto não for encontrado, comportamento mencionado anteriormente. Já aproveite e adicione o método <code>show</code> no controller e nele apenas vamos redirecionar para a tela de edição uma vez que não teremos uma tela de visualização de um produto específico.</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">show</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="kr">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s">'products.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s">'product'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="n">product</code><code class="p">]);</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Abaixo eu destaco só o atributo <code>original</code> que traz o dados retornados do método <code>findOrFail</code>, visualizamos acessando <code>http://127.0.0.1:8000/admin/products/1/edit</code>:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Buscando apenas um produto (captura de tela: find)" src="resources/.----images----find.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Nosso controller até o momento está abaixo, com os dois métodos criados no capítulo sobre requests e junto do <code>index</code>, <code>edit</code> e o <code>show</code> criados agora. </p>
+
+<p>Veja na íntegra:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Admin</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">Product</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="n">ProductController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">12 </code>    <code class="p">{</code>
+<code class="linenos">13 </code>        <code class="o">$</code><code class="n">products</code> <code class="o">=</code> <code class="n">Product</code><code class="p">::</code><code class="n">paginate</code><code class="p">(</code><code class="mi">15</code><code class="p">);</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>        <code class="n">dd</code><code class="p">(</code><code class="o">$</code><code class="n">products</code><code class="p">);</code> <code class="o">//</code><code class="n">no</code> <code class="n">próximo</code> <code class="n">capítulo</code> <code class="n">vamos</code> <code class="n">mandar</code> <code class="n">para</code> <code class="n">view</code><code class="o">...</code>
+<code class="linenos">16 </code>    <code class="p">}</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">create</code><code class="p">()</code>
+<code class="linenos">19 </code>    <code class="p">{</code>
+<code class="linenos">20 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'products.create'</code><code class="p">);</code>
+<code class="linenos">21 </code>    <code class="p">}</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">store</code><code class="p">(</code><code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="n">dd</code><code class="p">(</code><code class="o">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">());</code>
+<code class="linenos">26 </code>    <code class="p">}</code>
+<code class="linenos">27 </code>
+<code class="linenos">28 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">show</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">29 </code>    <code class="p">{</code>
+<code class="linenos">30 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'products.edit'</code><code class="p">,</code> <code class="p">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">product</code><code class="p">]);</code>
+<code class="linenos">31 </code>    <code class="p">}</code>
+<code class="linenos">32 </code>
+<code class="linenos">33 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">edit</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">)</code>
+<code class="linenos">34 </code>    <code class="p">{</code>
+<code class="linenos">35 </code>        <code class="o">$</code><code class="n">product</code> <code class="o">=</code> <code class="n">Product</code><code class="p">::</code><code class="n">findOrFail</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">);</code>
+<code class="linenos">36 </code>
+<code class="linenos">37 </code>        <code class="n">dd</code><code class="p">(</code><code class="o">$</code><code class="n">product</code><code class="p">);</code> <code class="o">//</code><code class="n">em</code> <code class="n">breve</code> <code class="n">mandaremos</code> <code class="n">pra</code> <code class="n">view</code>
+<code class="linenos">38 </code>    <code class="p">}</code>
+<code class="linenos">39 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora vamos ao método <code>store</code> pois nele vamos trabalhar a inserção de dados propriamente dita!</p>
+
+<h2 id="leanpub-auto-inserindo-dados-com-eloquent" class="section">Inserindo dados com Eloquent</h2>
+
+<p>Como mencionei anteriormente, poderíamos utilizar a criação de dados usando <b>Active Record</b>, por meio da referência dos atributos dinâmicos, baseado nas colunas do banco para aquela tabela (produtos) e por meio do método <code>save</code> criar um dado.</p>
+
+<p>Como estamos tratando aqui de criação, vou mostrar a título de conhecimento o salvar dos dados usando Active Record dentro de nosso método, veja como ficaria.</p>
+
+<p>Altere o conteúdo do método <code>store</code>, já existente, para o conteúdo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="kr">function</code> <code class="kr">store</code><code class="p">(</code><code class="n">Request</code> <code class="err">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">$</code><code class="kt">data</code> <code class="o">=</code> <code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="kr">all</code><code class="p">();</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="cm">/**</code>
+<code class="linenos"> 6 </code><code class="cm">    Preço recebido, exe.: 19,99 -&gt; passa pelo replace -&gt; 19.99 e salvamos ele como i\</code>
+<code class="linenos"> 7 </code><code class="cm">nteiro multiplicando por 100 jogando as casa decimais 2 casas para direita.</code>
+<code class="linenos"> 8 </code><code class="cm">    */</code>
+<code class="linenos"> 9 </code>    <code class="err">$</code><code class="n">price</code> <code class="o">=</code> <code class="p">(</code><code class="n">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="s">'.'</code><code class="p">,</code> <code class="s">','</code><code class="p">],</code> <code class="p">[</code><code class="s">''</code><code class="p">,</code> <code class="s">'.'</code><code class="p">],</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'price'</code><code class="p">]);</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="err">$</code><code class="n">product</code> <code class="o">=</code> <code class="n">new</code> <code class="n">Product</code><code class="p">();</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">name</code>        <code class="o">=</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'name'</code><code class="p">];</code>
+<code class="linenos">14 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">description</code> <code class="o">=</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'description'</code><code class="p">];</code>
+<code class="linenos">15 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">body</code>        <code class="o">=</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'body'</code><code class="p">];</code>
+<code class="linenos">16 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">in_stock</code>    <code class="o">=</code> <code class="mi">48</code><code class="p">;</code> <code class="c1">//está fixo mas vamos adiciona-lo no formulário ainda</code>
+<code class="linenos">17 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code>       <code class="o">=</code> <code class="err">$</code><code class="n">price</code> <code class="o">*</code> <code class="mi">100</code><code class="p">;</code>
+<code class="linenos">18 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">slug</code>        <code class="o">=</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'slug'</code><code class="p">];</code>
+<code class="linenos">19 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">is_active</code>   <code class="o">=</code> <code class="kr">true</code><code class="p">;</code>
+<code class="linenos">20 </code>
+<code class="linenos">21 </code>    <code class="n">dd</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">save</code><code class="p">());</code> <code class="c1">//veja o resultado no browser</code>
+<code class="linenos">22 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Veja que agora pego os dados de cada campo a partir da request, vindas do formulário, e repasso para cada atributo de nosso model e na chamada do método <code>save</code> nós criamos este produto na base.</p>
+
+<blockquote>
+  <p>PS.: Aqui no ebook irei trabalhar o preço dos produtos como inteiro para termos mais precisão nas ações de lidar com as manipulações em produtos, por isso faço o replace que seria feito de fato para salvar o dado como float mas aqui estamos trabalhando com inteiro, então, multiplicamos por 100 esse preço ao salvar o dado, movendo a virgula duas casa para a direita deixando nosso preço como inteiro.</p>
+
+  <p>PS2.: Em breve vamos delegar estas manipulações para nosso model para limpar melhor nossos controllers e ao recuperar o dado vamos trabalhar ele de forma flutuante com precisão 2, para isso vamos dividir o preço por 100 trazendo a vírgula 2 casa para esquerda. </p>
+</blockquote>
+
+<p>Para testarmos, vamos ao nosso link <code>http://127.0.0.1/admin/products/create</code> e envie os dados via form. Veja o resultado na imagem abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Inserindo dados com Eloquent (captura de tela: inserindo post ar)" src="resources/.----images----inserindo-post-ar.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Perceba que o resultado do método <code>save</code> foi o valor boleano <code>true</code>, confirmando assim a criação do registro em nossa base. Se você quiser atualizar um registro usando Active Record, basta, ao invés de instanciar um model post, passar o resultado de um find por exemplo ou um dado buscado na base:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">$</code><code class="nt">price</code> <code class="o">=</code> <code class="o">(</code><code class="nt">float</code><code class="o">)</code> <code class="nt">str_replace</code><code class="o">(</code><code class="cp">[</code><code class="s1">'.'</code><code class="p">,</code> <code class="s1">','</code><code class="cp">]</code><code class="o">,</code> <code class="cp">[</code><code class="s1">''</code><code class="p">,</code> <code class="s1">'.'</code><code class="cp">]</code><code class="o">,</code> <code class="o">$</code><code class="nt">data</code><code class="cp">[</code><code class="s1">'price'</code><code class="cp">]</code><code class="o">);</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="o">$</code><code class="nt">product</code> <code class="o">=</code> <code class="nt">Product</code><code class="p">::</code><code class="nd">findOrFail</code><code class="o">(</code><code class="nt">1</code><code class="o">);</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">name</code>        <code class="o">=</code> <code class="o">$</code><code class="nt">data</code><code class="cp">[</code><code class="s1">'name'</code><code class="cp">]</code><code class="o">;</code>
+<code class="linenos"> 6 </code><code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">description</code> <code class="o">=</code> <code class="o">$</code><code class="nt">data</code><code class="cp">[</code><code class="s1">'description'</code><code class="cp">]</code><code class="o">;</code>
+<code class="linenos"> 7 </code><code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">body</code>        <code class="o">=</code> <code class="o">$</code><code class="nt">data</code><code class="cp">[</code><code class="s1">'body'</code><code class="cp">]</code><code class="o">;</code>
+<code class="linenos"> 8 </code><code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">in_stock</code>    <code class="o">=</code> <code class="nt">48</code><code class="o">;</code> 
+<code class="linenos"> 9 </code><code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">price</code>       <code class="o">=</code> <code class="o">$</code><code class="nt">price</code> <code class="o">*</code> <code class="nt">100</code><code class="o">;</code>
+<code class="linenos">10 </code><code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">slug</code>        <code class="o">=</code> <code class="o">$</code><code class="nt">data</code><code class="cp">[</code><code class="s1">'slug'</code><code class="cp">]</code><code class="o">;</code>
+<code class="linenos">11 </code><code class="o">$</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">is_active</code>   <code class="o">=</code> <code class="nt">true</code><code class="o">;</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code><code class="nt">dd</code><code class="o">($</code><code class="nt">product-</code><code class="o">&gt;</code><code class="nt">save</code><code class="o">());</code> <code class="o">//</code><code class="nt">aqui</code> <code class="nt">ele</code> <code class="nt">vai</code> <code class="nt">atualizar</code>
+</pre></div>
+
+</figure>
+
+
+<p>Como temos a referência na variável <code>$product</code> de um dado recém-buscado na base, ao chamarmos o método <code>save</code> o Eloquent irá atualizar este registro ao invés de criar um novo. </p>
+
+<blockquote>
+  <p>Lembrando que você, ao atualizar, pode chamar apenas as colunas que deseja atualizar o dado de fato.</p>
+</blockquote>
+
+<p>Este trecho foi um rápido desmontrativo do <b>Active Record</b> no Eloquent, quero te mostrar uma técnica mais direta e que é mais utilizada hoje em dia dentro do Laravel, via Eloquent. Esta técnica é o que chamamos de <code>Mass Assignment</code> ou <code>Atribuição em Massa</code>.</p>
+
+<p>Vamos conhecer esta técnica.</p>
+
+<h2 id="leanpub-auto-mass-assignment" class="section">Mass Assignment</h2>
+
+<p>Mass Assignment ou Atribuição em Massa é uma forma de inserir ou atualizar os dados por meio de uma única chamada e de uma vez só quando necessitamos de realizar estas operações.</p>
+
+<p>Por exemplo, eu poderia passar todo o array vindo da request e já salvar isso direto no banco por meio de um método do <code>Eloquent</code>, o método <code>create</code>.</p>
+
+<p>Então vamos a alteração, mais uma vez, do nosso método <code>store</code>, que está assim:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="kr">function</code> <code class="kr">store</code><code class="p">(</code><code class="n">Request</code> <code class="err">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">$</code><code class="kt">data</code> <code class="o">=</code> <code class="err">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="kr">all</code><code class="p">();</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="err">$</code><code class="n">price</code> <code class="o">=</code> <code class="p">(</code><code class="n">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="s">'.'</code><code class="p">,</code> <code class="s">','</code><code class="p">],</code> <code class="p">[</code><code class="s">''</code><code class="p">,</code> <code class="s">'.'</code><code class="p">],</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'price'</code><code class="p">]);</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="err">$</code><code class="n">product</code> <code class="o">=</code> <code class="n">new</code> <code class="n">Product</code><code class="p">();</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">name</code>        <code class="o">=</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'name'</code><code class="p">];</code>
+<code class="linenos">10 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">description</code> <code class="o">=</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'description'</code><code class="p">];</code>
+<code class="linenos">11 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">body</code>        <code class="o">=</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'body'</code><code class="p">];</code>
+<code class="linenos">12 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">in_stock</code>    <code class="o">=</code> <code class="mi">48</code><code class="p">;</code> <code class="c1">//está fixo mas vamos adiciona-lo no formulário ainda</code>
+<code class="linenos">13 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code>       <code class="o">=</code> <code class="err">$</code><code class="n">price</code> <code class="o">*</code> <code class="mi">100</code><code class="p">;</code>
+<code class="linenos">14 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">slug</code>        <code class="o">=</code> <code class="err">$</code><code class="n">data</code><code class="p">[</code><code class="s">'slug'</code><code class="p">];</code>
+<code class="linenos">15 </code>    <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">is_active</code>   <code class="o">=</code> <code class="kr">true</code><code class="p">;</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="n">dd</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">save</code><code class="p">());</code> <code class="c1">//veja o resultado no browser</code>
+<code class="linenos">18 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora, passará a ficar assim:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">store</code><code class="o">(</code><code class="nt">Request</code> <code class="o">$</code><code class="nt">request</code><code class="o">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">$data</code> <code class="err">=</code> <code class="err">$request-&gt;all()</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="err">$price</code> <code class="err">=</code> <code class="err">(float)</code> <code class="err">str_replace(</code><code class="cp">[</code><code class="s1">'.'</code><code class="p">,</code> <code class="s1">','</code><code class="cp">]</code><code class="err">,</code> <code class="cp">[</code><code class="s1">''</code><code class="p">,</code> <code class="s1">'.'</code><code class="cp">]</code><code class="err">,</code> <code class="err">$data</code><code class="cp">[</code><code class="s1">'price'</code><code class="cp">]</code><code class="err">)</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="err">$data</code><code class="cp">[</code><code class="s1">'in_stock'</code><code class="cp">]</code>   <code class="err">=</code> <code class="err">48</code><code class="p">;</code>
+<code class="linenos"> 8 </code>    <code class="err">$data</code><code class="cp">[</code><code class="s1">'price'</code><code class="cp">]</code>      <code class="err">=</code> <code class="err">$price</code> <code class="err">*</code> <code class="err">100</code><code class="p">;</code>
+<code class="linenos"> 9 </code>    <code class="err">$data</code><code class="cp">[</code><code class="s1">'is_active'</code><code class="cp">]</code>  <code class="err">=</code> <code class="err">true</code><code class="p">;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="err">dd(</code><code class="n">Product</code><code class="p">:</code><code class="o">:</code><code class="nf">create</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">));</code> <code class="err">//veja</code> <code class="err">o</code> <code class="err">resultado</code> <code class="err">no</code> <code class="err">browser</code>
+<code class="linenos">12 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba a redução acima, ao invés de chamarmos cada atributo baseado na coluna de nossa tabela, chamamos apenas o método <code>create</code> passando para ele nosso array recuperado da request, lembrando que este array associativo respeita chave(coluna da tabela) e valor desta chave, o valor a ser inserido.</p>
+
+<p>Se você for ao browser e testar isso enviando os dados do formulário, perceberá que teremos uma exception sobre a adição de um campo na propriedade <code>$fillable</code> do model, aqui entra um ponto importante.</p>
+
+<p>Antes de comentar o erro, você pode está se perguntando: Esta atribuição em massa não pode ser problemática, já que ela pelo visto aceita tudo?!</p>
+
+<p>Veja a exception lançada:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Mass Assignment (captura de tela: exception mass)" src="resources/.----images----exception-mass.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Para resolver a exception lançada acima, sobre o atributo <code>$fillable</code> e o seu questionamento ao mesmo tempo, nós precisamos de fato definir este bendito atributo <code>$fillable</code> lá no model, o model do momento <code>Product</code>.</p>
+
+<p>Agora para que serve este atributo? Tecnicamente ele é bem simples.</p>
+
+<p>Como estamos passando esta atribuição de uma vez só, precisamos indicar para o Model/Eloquent que ao salvarmos ou atualizarmos os dados usando a atribuição em massa quais são os atributos que ele deve permitir o passar dos valores a serem salvos na tabela representada pelo Model. </p>
+
+<p>Não esqueça que o array associativo, passado ao métodos create, deve respeitar as colunas da tabela como chave de cada linha do array a ser inserido. No model definimos uma lista com as colunas/atributos permitdos na Atribuição em Massa, definindo a propriedade <code>$fillable</code> e apenas aqueles campos listado neste atributo é que receberão o valor a ser inserido.</p>
+
+<p>Então vamos adicionar ele em nosso model <code>Product</code> e logo após comentarmos mais um pouco sobre este detalhe. </p>
+
+<p>Veja a alteração em <code>Product.php</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Models</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Factories</code>\<code class="n">HasFactory</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Model</code><code class="p">;</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code><code class="k">class</code> <code class="n">Product</code> <code class="k">extends</code> <code class="n">Model</code>
+<code class="linenos"> 9 </code><code class="p">{</code>
+<code class="linenos">10 </code>    <code class="n">protected</code> <code class="o">$</code><code class="n">fillable</code> <code class="o">=</code> <code class="p">[</code>
+<code class="linenos">11 </code>		<code class="s1">'name'</code><code class="p">,</code>
+<code class="linenos">12 </code>	    <code class="s1">'description'</code><code class="p">,</code>
+<code class="linenos">13 </code>	    <code class="s1">'body'</code><code class="p">,</code>
+<code class="linenos">14 </code>	    <code class="s1">'slug'</code><code class="p">,</code>
+<code class="linenos">15 </code>	    <code class="s1">'is_active'</code><code class="p">,</code>
+<code class="linenos">16 </code>	    <code class="s1">'in_stock'</code><code class="p">,</code>
+<code class="linenos">17 </code>        <code class="s1">'price'</code>
+<code class="linenos">18 </code>    <code class="p">];</code>
+<code class="linenos">19 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+<p class="fake-para">Agora com os campos adicionados no atributo <code>$fillable</code> vamos enviar os dados novamente e atualizando o link com o erro anterior e clicando em reenviar no browser.</p>
+
+<p>Veja o resultado do dd, vindo do método <code>create</code> do Eloquent, em nossa tela: </p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Mass Assignment (captura de tela: resultado create)" src="resources/.----images----resultado-create.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>O método <code>create</code> ao criar um dado, retorna este dado criado junto com seu id na base como resultado populado no model em questão, aqui o model Product. Veja o conteúdo da informação abrindo a propriedade <code>original</code>.</p>
+
+<p>A segurança do método <code>create</code>, usando a atribuição em massa, se dá pela propriedade <code>$fillable</code> no model que uma vez definida e tendo as colunas permitidas, só teremos o preechimento das informações para a coluna mapeada nesta propriedade.</p>
+
+<p>Agora como fazemos a atualização do dados massa?</p>
+
+<p>Vamos lá.</p>
+
+<h3 id="leanpub-auto-atualizando-dados-em-massa" class="subsection">Atualizando Dados em Massa</h3>
+
+<p>Para atualizarmos os dados, vamos trabalhar aqui com nossa view de edição e conhecer mais alguns detalhes do Laravel, crie lá dentro da pasta <code>resources/views/products</code> o arquivo <code>edit.blade.php</code> e adicione o conteúdo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">&lt;form</code> <code class="na">action=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'products.update'</code><code class="o">,</code> <code class="o">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="nv">product-</code><code class="o">&gt;</code><code class="nv">id</code><code class="o">])</code> <code class="cp">}}</code><code class="s">"</code> <code class="na">method=</code><code class="s">"p\</code>
+<code class="linenos"> 2 </code><code class="s">ost"</code><code class="nt">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>    @csrf
+<code class="linenos"> 5 </code>    @method('PUT')
+<code class="linenos"> 6 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos"> 7 </code>        <code class="nt">&lt;label</code> <code class="na">class=</code><code class="s">"block mb-2"</code><code class="nt">&gt;</code>Nome<code class="nt">&lt;/label&gt;</code>
+<code class="linenos"> 8 </code>        <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"name"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded"</code> <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="err">$</code><code class="nv">product</code><code class="err">\</code>
+<code class="linenos"> 9 </code><code class="o">-&gt;</code><code class="nv">name</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos">10 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos">13 </code>        <code class="nt">&lt;label&gt;</code>Descrição<code class="nt">&lt;/label&gt;</code>
+<code class="linenos">14 </code>        <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"description"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded"</code> <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="err">$\</code>
+<code class="linenos">15 </code><code class="nv">product-</code><code class="o">&gt;</code><code class="nv">description</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos">16 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos">19 </code>        <code class="nt">&lt;label&gt;</code>Conteúdo<code class="nt">&lt;/label&gt;</code>
+<code class="linenos">20 </code>        <code class="nt">&lt;textarea</code> <code class="na">name=</code><code class="s">"body"</code> <code class="na">id=</code><code class="s">""</code> <code class="na">cols=</code><code class="s">"30"</code> <code class="na">rows=</code><code class="s">"10"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded"</code><code class="nt">&gt;</code>{\
+<code class="linenos">21 </code>{ $product-&gt;body }}<code class="nt">&lt;/textarea&gt;</code>
+<code class="linenos">22 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">23 </code>
+<code class="linenos">24 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos">25 </code>        <code class="nt">&lt;label&gt;</code>Preço<code class="nt">&lt;/label&gt;</code>
+<code class="linenos">26 </code>        <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"price"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded"</code> <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="nv">number_</code><code class="err">\</code>
+<code class="linenos">27 </code><code class="nv">format</code><code class="o">(</code><code class="err">$</code><code class="nv">product-</code><code class="o">&gt;</code><code class="nv">price</code><code class="o">,</code> <code class="m">2</code><code class="o">,</code> <code class="s1">','</code><code class="o">,</code> <code class="s1">'.'</code><code class="o">)</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos">28 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">29 </code>
+<code class="linenos">30 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos">31 </code>        <code class="nt">&lt;label&gt;</code>Slug<code class="nt">&lt;/label&gt;</code>
+<code class="linenos">32 </code>        <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"slug"</code> <code class="na">class=</code><code class="s">"w-full p-2 rounded"</code> <code class="na">value=</code><code class="s">"</code><code class="cp">{{</code> <code class="err">$</code><code class="nv">product</code><code class="err">\</code>
+<code class="linenos">33 </code><code class="o">-&gt;</code><code class="nv">slug</code> <code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>
+<code class="linenos">34 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">35 </code>
+<code class="linenos">36 </code>    <code class="nt">&lt;button</code> <code class="na">class=</code><code class="s">"px-4 py-2 bg-green-700 border border-green-900 rounded text-white\</code>
+<code class="linenos">37 </code><code class="s"> font-thin"</code><code class="nt">&gt;</code>Atualizar
+<code class="linenos">38 </code>        Produto<code class="nt">&lt;/button&gt;</code>
+<code class="linenos">39 </code><code class="nt">&lt;/form&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora, lá no método <code>edit</code> do <code>ProductController</code> substitua a linha do <code>dd</code> pelo trecho abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code> <code class="o">=</code> <code class="err">$</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code> <code class="o">/</code> <code class="mi">100</code><code class="p">;</code> <code class="c1">//voltando pro ponto flutuante</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="kr">return</code> <code class="n">view</code><code class="p">(</code><code class="s">'products.edit'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s">'product'</code><code class="p">));</code>
+</pre></div>
+
+</figure>
+
+
+<p>Se você acessar o link <code>http://127.0.0.1:8000/admin/products/1/edit</code> você obterá o resultado abaixo:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Atualizando Dados em Massa (captura de tela: edit)" src="resources/.----images----edit.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Veja nosso formulário de edição acima já preenchido com os valores pegos do banco pelo Eloquent e enviados para a view.</p>
+
+<p>Agora vamos entender os códigos do formulário de edição acima. Vamos lá.</p>
+
+<p>Primeiramente atente a chamada da rota na action do formulário: </p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="x">&lt;form action="</code><code class="cp">{{</code> <code class="nv">route</code><code class="o">(</code><code class="s1">'products.update'</code><code class="o">,</code> <code class="o">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="nv">product-</code><code class="o">&gt;</code><code class="nv">id</code><code class="o">])</code> <code class="cp">}}</code><code class="x">" method="p\</code>
+<code class="linenos">2 </code><code class="x">ost"&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Enviaremos nossos dados para a rota de apelido <code>products.update</code> atribuída pelo método <code>resource</code> do <code>Route</code>, informamos o nome do parâmetro dinâmico da rota no array do segundo parâmetro da função helper <code>route</code> que será o id do produto, estes dados serão enviados para o método <code>update</code> lá do <code>ProductController</code>, que vamos criar ainda.</p>
+
+<p>Temos agora mais uma alteração/novidade, a chamada da diretiva <code>@method</code>. Vamos entender ela:</p>
+
+<p>Sabemos que os formulários html só suportam os verbos http: <code>post</code> e <code>get</code>. Por meio da diretiva <code>@method</code> fazemos o Laravel interpretar o formulário em questão com o verbo definido na diretiva, ou seja, como usei o valor <code>PUT</code> este formulário será interpretado pelo Laravel como sendo enviado via verbo <b>PUT</b> e cairá para a execução do método <code>update</code> do controller, que é o método que recebe as solicitações quando usamos o verbo <code>PUT</code> ou <code>PATCH</code> em nossa requisição.</p>
+
+<blockquote>
+  <p>Caso você ainda não tenha ouvido falar deste verbos HTTP além do GET e POST, basicamente o HTTP permite que realizemos requisições com mais contexto do que simplesmente recuperar(GET) e salvar (POST). Temos verbos HTTP para o pensamento de cada operação de manipulação de um dado, que normalmente chamamos de Recurso no âmbito da requisição. Os verbos HTTP mais conhecidos são:</p>
+
+  <ul>
+    <li>
+<b>GET</b>: traz o pensamento de recuperar um dado, basicamente sempre que acessamos um link na web usamos este verbo;</li>
+    <li>
+<b>POST</b>: traz o pensamento de criação de um novo dado;</li>
+    <li>
+<b>PUT</b>: traz o pensamento de atualizar um dado por completo;</li>
+    <li>
+<b>PATCH</b>: traz o pensamento de atualizar partes de um dado;</li>
+    <li>
+<b>DELETE</b>: o nome é intuitivo, traz o pensamento de remover um dado;</li>
+    <li>
+<b>OPTIONS</b>: retorna os verbos aceitos em um determinado endpoint;</li>
+  </ul>
+</blockquote>
+
+<p>Continuando, agora em nossos inputs recebemos os valores vindos lá do controller e adicionado no atributo value de cada input. Quando fazemos uma busca pela postagem desejada, ele retorna um objeto populado com os dados desta postagem, o que nos resta é acessarmos eles respeitando os nomes das colunas mas chamando como atributos do objeto e isto pode ser visto em cada atributo <code>value</code> dos inputs do nosso formulário de edição.</p>
+
+<p>Agora precisamos definir o método para manipulação dos dados enviados do formulário de edição, para isso crie um método chamado de <code>update</code> em seu controller com o conteúdo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="n">public</code> <code class="k">function</code> <code class="n">update</code><code class="p">(</code><code class="n">$product</code><code class="p">,</code> <code class="n">Request</code> <code class="n">$request</code><code class="p">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="c1">//Atualizando com mass assignment</code>
+<code class="linenos"> 4 </code>    <code class="n">$data</code> <code class="o">=</code> <code class="n">$request</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">();</code>
+<code class="linenos"> 5 </code>    <code class="n">$price</code> <code class="o">=</code> <code class="p">(</code><code class="n">float</code><code class="p">)</code> <code class="n">str_replace</code><code class="p">([</code><code class="sc">'.'</code><code class="p">,</code> <code class="sc">','</code><code class="p">],</code> <code class="p">['',</code> <code class="sc">'.'</code><code class="p">],</code> <code class="n">$data</code><code class="p">['</code><code class="n">price</code><code class="p">']);</code>
+<code class="linenos"> 6 </code>    <code class="n">$data</code><code class="p">['</code><code class="n">price</code><code class="p">']</code> <code class="o">=</code> <code class="n">$price</code> <code class="o">*</code> <code class="mh">100</code><code class="p">;</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code>    <code class="n">$product</code> <code class="o">=</code> <code class="n">Product</code><code class="o">::</code><code class="n">findOrFail</code><code class="p">(</code><code class="n">$product</code><code class="p">);</code>
+<code class="linenos"> 9 </code>    <code class="n">$product</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">(</code><code class="n">$data</code><code class="p">);</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">('</code><code class="n">products</code><code class="p">.</code><code class="n">edit</code><code class="p">',</code> <code class="p">['</code><code class="n">product</code><code class="p">'</code> <code class="o">=&gt;</code> <code class="n">$product</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">]);</code>
+<code class="linenos">12 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que busquei o produto usando o método <code>findOrFail</code> e passando o id vindo da <code>url</code>, no parâmetro dinâmico. Neste caso, como quero atualizar, o método para este processo em massa, é o método do eloquent chamado de <code>update</code>, que me retorna um booleano para o sucesso ou falha desta execução.</p>
+
+<p>Você pode testar sua edição acessando <code>http://127.0.0.1:8000/admin/products/&lt;id-produto&gt;/edit</code>, o sucesso da atualização é o redirecionamento para a tela de edição então verifique se o dado que você atualizou persistiu atualizando a própria página do browser na tela de edição após submeter o formulário e ele redirecionar para a edição novamente.</p>
+
+<p>Vamos ao passo final do CRUD, a remoção de um dado com Eloquent.</p>
+
+<h3 id="leanpub-auto-deletando-registros" class="subsection">Deletando Registros</h3>
+
+<p>Bom, agora para completarmos nosso ciclo de CRUD, vamos deletar produtos de nossa base. Isso será realizado pelo método <code>delete</code> do <code>Eloquent</code>. </p>
+
+<p>Veja o método abaixo a ser adicionado no <code>ProductController</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">destroy</code><code class="o">($</code><code class="nt">product</code><code class="o">)</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">$product</code> <code class="err">=</code> <code class="n">Product</code><code class="p">:</code><code class="o">:</code><code class="nf">findOrFail</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="p">);</code>
+<code class="linenos">4 </code>    
+<code class="linenos">5 </code>    <code class="err">dd($product-&gt;delete())</code><code class="p">;</code>
+<code class="linenos">6 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O método do controller como recurso que responde a chamada para remoção de um dado é o <code>destroy</code>, entretanto, o método do <code>Eloquent</code> que irá remover um dado é o <code>delete</code> que retorna um boleano para o caso de sucesso ou falha da operação de remoção do dado na base. </p>
+
+<p>Perceba que, como queremos remover uma postagem, precisamos buscar por ela via <code>Eloquent</code> para então removermos.</p>
+
+<p>Agora precisamos adicionar o botão de remoção lá na tela de edição, neste caso como precisamos simular o envio do verbo http <b>DELETE</b>, vou precisar usar um form para o botão de remoção. </p>
+
+<p>Adicione o form abaixo, após o formulário de edição:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;form</code> <code class="na">action=</code><code class="s">"</code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'products.destroy'</code><code class="o">,</code> <code class="o">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="err">$</code><code class="nv">product-</code><code class="o">&gt;</code><code class="nv">id</code><code class="o">])</code><code class="cp">}}</code><code class="s">"</code> <code class="na">method=</code><code class="s">"po\</code>
+<code class="linenos">2 </code><code class="s">st"</code><code class="nt">&gt;</code>
+<code class="linenos">3 </code>    @csrf
+<code class="linenos">4 </code>    @method('DELETE')
+<code class="linenos">5 </code>    <code class="nt">&lt;button</code> <code class="na">type=</code><code class="s">"submit"</code><code class="nt">&gt;</code>Remover Produto<code class="nt">&lt;/button&gt;</code>
+<code class="linenos">6 </code><code class="nt">&lt;/form&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba também que temos adicionado o controle <b>csrf</b> para esta operação, além da definição da diretiva @method com o verbo http <code>DELETE</code>. </p>
+
+<p>A tela de edição fica assim:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Deletando Registros (captura de tela: removendo coisas)" src="resources/.----images----removendo-coisas.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Ao clicar no botão remover, você verá o resultado na tela, <b>true</b> para sucesso na remoção ou <b>false</b> para o caso de falha. Após removido se tentarmos acessar a mesma postagem teremos uma tela de 404 em nossa cara:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Deletando Registros (captura de tela: post nao encontrado)" src="resources/.----images----post-nao-encontrado.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Um pequeno e último detalhe ao invés de realizarmos um dd após o processo de remoção vamos redirecionar para a listagem de produtos. Veja o método <code>destroy</code> agora:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">destroy</code><code class="o">($</code><code class="nt">product</code><code class="o">)</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">$product</code> <code class="err">=</code> <code class="n">Product</code><code class="p">:</code><code class="o">:</code><code class="nf">findOrFail</code><code class="p">(</code><code class="err">$</code><code class="n">product</code><code class="p">);</code>
+<code class="linenos">4 </code>    <code class="err">$product-&gt;delete()</code><code class="p">;</code>
+<code class="linenos">5 </code>
+<code class="linenos">6 </code>    <code class="err">return</code> <code class="err">redirect()-&gt;route('products.index')</code><code class="p">;</code>
+<code class="linenos">7 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Façamos o mesmo no método store, como retorno do método <code>store</code> coloque o redirect para a tela de edição do produto recém criado, como mostrado no método completo abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">store</code><code class="o">(</code><code class="nt">Request</code> <code class="o">$</code><code class="nt">request</code><code class="o">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">$data</code> <code class="err">=</code> <code class="err">$request-&gt;all()</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>    <code class="err">$price</code> <code class="err">=</code> <code class="err">(float)</code> <code class="err">str_replace(</code><code class="cp">[</code><code class="s1">'.'</code><code class="p">,</code> <code class="s1">','</code><code class="cp">]</code><code class="err">,</code> <code class="cp">[</code><code class="s1">''</code><code class="p">,</code> <code class="s1">'.'</code><code class="cp">]</code><code class="err">,</code> <code class="err">$data</code><code class="cp">[</code><code class="s1">'price'</code><code class="cp">]</code><code class="err">)</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>    <code class="err">$data</code><code class="cp">[</code><code class="s1">'in_stock'</code><code class="cp">]</code>    <code class="err">=</code> <code class="err">48</code><code class="p">;</code> <code class="err">//está</code> <code class="err">fixo</code> <code class="err">mas</code> <code class="err">vamos</code> <code class="err">adiciona-lo</code> <code class="err">no</code> <code class="err">formulário</code> <code class="err">ainda</code>
+<code class="linenos"> 8 </code>    <code class="err">$data</code><code class="cp">[</code><code class="s1">'price'</code><code class="cp">]</code>       <code class="err">=</code> <code class="err">$price</code> <code class="err">*</code> <code class="err">100</code><code class="p">;</code>
+<code class="linenos"> 9 </code>    <code class="err">$data</code><code class="cp">[</code><code class="s1">'is_active'</code><code class="cp">]</code>      <code class="err">=</code> <code class="err">true</code><code class="p">;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="err">$product</code> <code class="err">=</code> <code class="n">Product</code><code class="p">:</code><code class="o">:</code><code class="nf">create</code><code class="p">(</code><code class="err">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos">12 </code>
+<code class="linenos">13 </code>    <code class="err">return</code> <code class="err">redirect()-&gt;route('products.edit',</code> <code class="cp">[</code><code class="s1">'product'</code> <code class="o">=&gt;</code> <code class="nv">$product</code><code class="o">-&gt;</code><code class="nb">id</code><code class="cp">]</code><code class="err">)</code><code class="p">;</code>
+<code class="linenos">14 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora completamos as 4 etapas de um CRUD utilizando o Eloquent, que nos permite trabalhar com o banco pela visão de objetos.</p>
+
+<h2 id="leanpub-auto-concluses-5" class="section">Conclusões</h2>
+
+<p>Neste capítulo conhecemos diversas possibilidades usando o Eloquent, o ORM padrão do Laravel. Com isso realizamos a criação de um CRUD completo usando nosso Model <code>Product</code> por meio dos métodos disponíveis e herdados do <code>Model</code> do Eloquent, que nos permitiu realizar estas operações: seleção, criação, atualização e ainda remoção de produto no banco de dados.</p>
+
+<p>Para completarmos o ciclo e deixarmos as coisas mais dinâmicas e integradas, precisamos conhecer o <b>Blade</b>, o famoso <i>template engine</i> do Laravel e que nos permite escrever views de forma mais dinâmica e rápida.</p>
+
+<p>Conheceremos o Blade no próximo capítulo. Até lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="migrations-seeds-e-factories.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">5. Database: Migrations, Seeds &amp; Factories</span>
+  </a>
+  <a href="blade-template-engine.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">7. Blade, Template Engine do Laravel</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Container, Injeção de Dependências e Checkout | Livro Laravel 12</title>
+  <meta name="description" content="Entenda injeção de dependências, o Service Container e os Service Providers do Laravel 12 criando o checkout e os pedidos da loja.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/service-container-e-checkout.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/front-end-loja-blade-components.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/acl-e-eventos.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Service Container, Injeção de Dependências e Checkout | Livro Laravel 12">
+  <meta property="og:description" content="Entenda injeção de dependências, o Service Container e os Service Providers do Laravel 12 criando o checkout e os pedidos da loja.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/service-container-e-checkout.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Service Container, Injeção de Dependências e Checkout | Livro Laravel 12">
+  <meta name="twitter:description" content="Entenda injeção de dependências, o Service Container e os Service Providers do Laravel 12 criando o checkout e os pedidos da loja.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Service Container, Injeção de Dependências e Checkout","name":"Container de Serviços Laravel","description":"Entenda injeção de dependências, o Service Container e os Service Providers do Laravel 12 criando o checkout e os pedidos da loja.","url":"https://laravel.codeexperts.com.br/service-container-e-checkout.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/service-container-e-checkout.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":13,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 13: Container de Serviços Laravel","item":"https://laravel.codeexperts.com.br/service-container-e-checkout.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-di-injeo-de-dependncias'>DI (Injeção de Dependências)</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-container-de-servios'>Container de Serviços</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-laravel-service-providers'>Laravel Service Providers</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-checkout-finalizando-compra'>Checkout, finalizando compra</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-rotas-e-views-checkout'>Rotas e Views Checkout</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-cadastro-cliente--concluindo-processo-de-checkout'>Cadastro cliente &amp; Concluindo Processo de Checkout</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-prosseguindo-pra-finalizao-do-checkout'>Prosseguindo pra Finalização do Checkout</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-pedidos-orders-do-cliente'>Pedidos (Orders) do Cliente</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-12'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 13</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-container-de-servios-laravel" class="chapter !mt-2">Container de Serviços Laravel</h1>
+
+<p>Neste capítulos vamos criar um mock para simular o processo de pagamentos em nosso site, utilizaremos aqui uma pequena ideia abordada em Arquitetura Limpa onde criaremos uma espécie de contrato para que os serviços de pagamento respeitem caso queiram ser utilizados como opção de pagamento.</p>
+
+<p>Falei aqui de um jeito bem formal mas basicamente seria um contrato que eu devo segui para que eu integre um PagSeguro, PagarMe e outros gateways conhecidos. Isso vai me ajudar a ter menos motivos para modificar a lógica de pagamentos sempre que precisar de um gateway novo e claro que, como disse, aqui é um conceito bem pontual abordado em Clean Architecture (Arquitetura Limpa) e o conceito em si vai muito além do que o que eu mostro aqui.</p>
+
+<p>Vamos compartilhar este serviço de pagamento via Container de Serviços do Laravel e com isso tenho oportunidade de trazer pra você os conceitos desta camada do framework.</p>
+
+<h2 id="leanpub-auto-di-injeo-de-dependncias" class="section">DI (Injeção de Dependências)</h2>
+
+<p>No mundo da Orientação a Objetos temos diversos conceitos que visam facilitar as conversa e relacionamento dos objetos, além de irmos para conceitos mais abstratos buscando essa melhor organização e design.</p>
+
+<p>Começo abordando aqui o pensamento de Injeção de Dependências como forma de chegarmos ao Container de Serviços que também é chamado de Container DI (Dependencie Injection Container ou Container de Injeção de Dependência). </p>
+
+<p>Existem diversos cenários no mundo OO em que criamos diversos acoplamentos entre nossas classes, tornando determinado Objeto dependente e responsável pela instância de outro a qual este objeto necessita para realizar alguma operação.</p>
+
+<p>Este cenário de dependência e responsabilidade pela instância de outro, conforme o tempo passa fica bem dificil de gerenciar, manter e no fim acaba tornando o crescimento truncado ainda mais se pensarmos nas diversas possíveis dependências que um determinado Objeto possa ter. Nesse cenário existe uma forma de relacionar o objeto de forma a não deixar este objeto responsável, ainda que dependente, da instância de outro objeto. Podemos recorrer a associação, onde um Objeto, pode existir sem a existência de outro dependente.</p>
+
+<p>O mecanismo utilizado neste contexto, e ao retirarmos a responsabilidade da instância, é a Injeção da Dependência. Onde fora da classe dependente criamos a instância da sua dependência e a injetamos no objeto que espera aquela instância.</p>
+
+<p>Pense num exemplo simples onde temos um objeto Query que depende de uma conexão com o BD e fora do objeto Query podemos criar a instância da conexão com BD e injetar essa instância no objeto Query para que ele possa trabalhar corretamente.</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="err">$</code><code class="n">connection</code> <code class="o">=</code> <code class="n">new</code> <code class="n">MySQLConnector</code><code class="p">(...);</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code><code class="err">$</code><code class="n">queryBuilder</code> <code class="o">=</code> <code class="n">new</code> <code class="n">QueryBuilder</code><code class="p">(</code><code class="err">$</code><code class="n">connection</code><code class="p">);</code>
+<code class="linenos">4 </code>
+<code class="linenos">5 </code><code class="kr">return</code> <code class="err">$</code><code class="n">queryBuilder</code><code class="o">-&gt;</code><code class="n">where</code><code class="p">(...)</code><code class="o">-&gt;</code><code class="n">orderBy</code><code class="p">(...)</code><code class="o">-&gt;</code><code class="n">get</code><code class="p">();</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que queryBuilder não precisa saber quem é a conexão e apenas precisa receber sua dependência requerida para trabalhar, ele(Query) também não precisa carregar a responsabilidade da instância da conexão e se formos mais abstratos ainda, pode inclusive tornar Query dependente de uma interface Connection, deixando a injeção da dependência da conexao mais maleável a quem respeitar a interface esperada.</p>
+
+<p>Em cenários como este é normal termos algumas, não muitas, dependências e gerenciar isso manualmente pode ser um problema e é nesse ponto que automatizar e gerenciar de forma centralizada estas injeções faz sentido o uso de um Container de Serviços ou Container de Injeção de Dependências.</p>
+
+<h2 id="leanpub-auto-container-de-servios" class="section">Container de Serviços</h2>
+
+<p>O Container de Serviços contêm as instâncias a serem compartilhadas no contexto global da aplicação, em um framework como o Laravel é uma parte crucial do ciclo de vida da aplicação pois compartilha diversos componentes a serem utilizados internamente no funcionamento das diversas parte do framerwork. Neste container você também pode e deve compartilhar seus serviços para que possam ser consumidos na sua aplicação, ao criar pacotes é possível compartilhar seus serviços para serem chamados via container sem problemas.</p>
+
+<p>Inclusive você pode simplemente usar o utilitário do container apenas para instanciar seu objeto, além de poder fazer binds de interface e utilizar a instância Singleton do seu serviço, onde independentemente da chamada o container sempre entregará a mesma instância no ciclo de vida do momento da execução.</p>
+
+<p>O laravel sempre compartilha em seus providers uma instância do container de serviços mas você pode invocar utilizado o helper <code>app()</code> se assim desejar utilizar em outros momentos. Como comentei, iremos utilizar o container para compartilhar nosso serviço de Pagamento como bind de Interface, para isto criei na pasta <code>app\Services</code> o namespace <code>Payments</code> onde teremos nossa interface e uma classe concreta baseada nesta interface para exemplo.</p>
+
+<p>Na pasta crie primeiro a interface:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="cp">&lt;?php</code>
+<code class="linenos">2 </code><code class="k">namespace</code> <code class="nx">App\Services\Payments</code><code class="p">;</code>
+<code class="linenos">3 </code>
+<code class="linenos">4 </code><code class="k">interface</code> <code class="nx">PaymentInterface</code>
+<code class="linenos">5 </code><code class="p">{</code>
+<code class="linenos">6 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">doPayment</code><code class="p">(</code><code class="k">array</code> <code class="nv">$data</code><code class="p">)</code><code class="o">:</code> <code class="k">array</code><code class="p">;</code>
+<code class="linenos">7 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que a priore obrigaremos aos participantes apenas a implementação do método <code>doPayment</code> e sua assinatura, onde esperamos os dados para passar pro gateway de escolha. A classe concreta que criei se chama <code>PayHappyService</code>(rs) e como comentei não teremos lógica nenhuma de pagamento aqui mas na maioria dos gateways que já usei essa interface pode resolver bem suas classes concretas.</p>
+
+<p>Segue abaixo o conteúdo da classe <code>PayHappyService</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="cp">&lt;?php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="k">namespace</code> <code class="nx">App\Services\Payments</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="k">class</code> <code class="nc">PayHappyService</code> <code class="k">implements</code> <code class="nx">PaymentInterface</code>
+<code class="linenos"> 6 </code><code class="p">{</code>
+<code class="linenos"> 7 </code>    <code class="k">public</code> <code class="k">function</code> <code class="nf">doPayment</code><code class="p">(</code><code class="k">array</code> <code class="nv">$data</code><code class="p">)</code><code class="o">:</code> <code class="k">array</code>
+<code class="linenos"> 8 </code>    <code class="p">{</code>
+<code class="linenos"> 9 </code>        <code class="c1">//payment Algorithm</code>
+<code class="linenos">10 </code>        <code class="k">return</code> <code class="p">[</code><code class="s1">'gateway_code'</code> <code class="o">=&gt;</code> <code class="nx">str</code><code class="p">()</code><code class="o">-&gt;</code><code class="na">uuid</code><code class="p">()];</code>
+<code class="linenos">11 </code>    <code class="p">}</code>
+<code class="linenos">12 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Nossa interface aqui funcionará com um contrato de fato, onde dependeremos de um concreto que seja do tipo da interface <code>PaymentInterface</code>, com isso não dependeremos de um concreto e se precisarmos num futuro, poderemos trocar a instância da classe concreta sem muita dor de cabeça, perceba que não estou falando dor de cabeça zero mas o mínimo atrito na mudança é esperado.</p>
+
+<p>Para definirmos no container de serviços do Laravel o bind da nossa interface e já pontuarmos uma classe concreta para satisfazer essa dependência vamos ao provider AppServiceProvider mas antes deixa eu esclarecer rapidamente o que são os providers no Laravel!</p>
+
+<h2 id="leanpub-auto-laravel-service-providers" class="section">Laravel Service Providers</h2>
+
+<p>No ciclo de vida de sua aplicação Laravel os Service Providers são outro ponto beeem importante pois são eles que configuram as diversas áreas do framework além de permitirem a criação e integração de pacotes de terceiros no framework. Estes pacotes podem inclusive se configurar totalmente via Service Providers.</p>
+
+<p>No Laravel 11 os Services Providers que ficavam explícitos na estrutura do framework agora fazem parte dos internos e suas configurações como pontos para a parte de Middlewares, Rotas, Error Handlers e outros podem ser efetuados no arquivo app na pasta <code>bootstrap</code>. Um provider inicialmente existe explicitamente na estrutura do projeto e esse provider é o <code>AppServiceProvider</code> que desde sempre nos permite configurarmos pontos que precisam ser globais em nossos projetos, o bind no container é um exemplo.</p>
+
+<p>Esses providers contam com dois métodos a serem explorados inicialmente, o boot e o register e inclusive foi nesse provider que colocamos as configs da diretiva customizada do Blade no capítulo anterior. Pontos de bind no container de serviço é recomendado colocar estas configurações no método <code>register</code>, outras configurações como a parte de diretivas customizadas e etc podem ser colocadas no método <code>boot</code>.</p>
+
+<p>Para realizarmos o bind por interface de nosso serviço de pagamentos podemos chamar o container via helper <code>app</code> e acionar o método <code>bind</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code> <code class="nt">app</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">bind</code><code class="o">(</code><code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Services</code><code class="err">\</code><code class="nt">Payments</code><code class="err">\</code><code class="nt">PaymentInterface</code><code class="p">::</code><code class="nd">class</code><code class="o">,</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Services</code><code class="err">\</code><code class="nt">Payments</code><code class="err">\\</code>
+<code class="linenos">2 </code><code class="nt">PayHappyService</code><code class="p">::</code><code class="nd">class</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>A linha acima é adicionada no método <code>register</code> do <code>AppServiceProvider</code>, veja na íntegra: </p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Providers</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">Facades</code>\<code class="n">Blade</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">ServiceProvider</code><code class="p">;</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code><code class="k">class</code> <code class="n">AppServiceProvider</code> <code class="k">extends</code> <code class="n">ServiceProvider</code>
+<code class="linenos"> 9 </code><code class="p">{</code>
+<code class="linenos">10 </code>    <code class="o">/**</code>
+<code class="linenos">11 </code>     <code class="o">*</code> <code class="n">Register</code> <code class="n">any</code> <code class="n">application</code> <code class="n">services</code><code class="o">.</code>
+<code class="linenos">12 </code>     <code class="o">*/</code>
+<code class="linenos">13 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">register</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">14 </code>    <code class="p">{</code>
+<code class="linenos">15 </code>        <code class="n">app</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">bind</code><code class="p">(</code>\<code class="n">App</code>\<code class="n">Services</code>\<code class="n">Payments</code>\<code class="n">PaymentInterface</code><code class="p">::</code><code class="k">class</code><code class="p">,</code> \<code class="n">App</code>\<code class="n">Services</code>\<code class="n">Pa</code>\
+<code class="linenos">16 </code><code class="n">yments</code>\<code class="n">PayHappyService</code><code class="p">::</code><code class="k">class</code><code class="p">);</code>
+<code class="linenos">17 </code>    <code class="p">}</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="o">/**</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="n">Bootstrap</code> <code class="n">any</code> <code class="n">application</code> <code class="n">services</code><code class="o">.</code>
+<code class="linenos">21 </code>     <code class="o">*/</code>
+<code class="linenos">22 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">boot</code><code class="p">():</code> <code class="n">void</code>
+<code class="linenos">23 </code>    <code class="p">{</code>
+<code class="linenos">24 </code>        <code class="n">Blade</code><code class="p">::</code><code class="n">directive</code><code class="p">(</code><code class="s1">'cartcount'</code><code class="p">,</code> <code class="n">function</code><code class="p">(</code><code class="n">string</code> <code class="o">$</code><code class="n">expression</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">25 </code>            <code class="k">return</code> <code class="s2">"&lt;?php if(count($expression)): ?&gt;"</code><code class="p">;</code>
+<code class="linenos">26 </code>        <code class="p">});</code>
+<code class="linenos">27 </code>
+<code class="linenos">28 </code>
+<code class="linenos">29 </code>        <code class="n">Blade</code><code class="p">::</code><code class="n">directive</code><code class="p">(</code><code class="s1">'endcartcount'</code><code class="p">,</code> <code class="n">function</code><code class="p">(</code><code class="n">string</code> <code class="o">$</code><code class="n">expression</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">30 </code>            <code class="k">return</code> <code class="s1">'&lt;?php endif; ?&gt;'</code><code class="p">;</code>
+<code class="linenos">31 </code>        <code class="p">});</code>
+<code class="linenos">32 </code>
+<code class="linenos">33 </code>    <code class="p">}</code>
+<code class="linenos">34 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>O bind a priore é bem simples e o poder que teremos no desacoplamento e futuras modificações com pouco atrito é o que brilha aqui com todo o conceito envolvido. Com este bind podemos agora utilizar a tipagem pela interface <code>PaymentInterface</code> e o container de serviços do Laravel já entregará nosso objeto concreto.</p>
+
+<p>Com este trabalho feito vamos ao nosso recurso de Checkout e tudo que engloba toda a parte de Pedido e utilização do que já bindamos aqui!</p>
+
+<h2 id="leanpub-auto-checkout-finalizando-compra" class="section">Checkout, finalizando compra</h2>
+
+<p>Vamos começar por nossa estrutura de pedidos, onde irei organizar da seguinte maneira:</p>
+
+<ul>
+  <li>Order (Pedido)
+    <ul>
+      <li>code</li>
+      <li>user_id</li>
+      <li>gateway_code</li>
+      <li>status</li>
+    </ul>
+  </li>
+  <li>OrderItem (Itens Pedido)
+    <ul>
+      <li>order_id</li>
+      <li>product_id</li>
+      <li>quantity</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Desta forma podemos ter os dados principais do pedido em sua tabela e os itens(produtos) ficam ligados na tabela itens do pedido. Para isso vamos gerar nossos models com suas respectivas migrations:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:model Order -m
+<code class="linenos">2 </code>
+<code class="linenos">3 </code>php artisan make:model OrderItem -m
+</pre></div>
+
+</figure>
+
+
+<p>Segue abaixo as colunas das tabelas para serem adicionadas nas migrações(migrations):</p>
+
+<p><b>migration: create_orders_table</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">foreignId</code><code class="p">(</code><code class="s1">'user_id'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">constrained</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">cascadeOnDelete</code><code class="p">();</code>
+<code class="linenos">2 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">uuid</code><code class="p">(</code><code class="s1">'code'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">unique</code><code class="p">();</code>
+<code class="linenos">3 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">uuid</code><code class="p">(</code><code class="s1">'gateway_code'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">nullable</code><code class="p">();</code>
+<code class="linenos">4 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">string</code><code class="p">(</code><code class="s1">'status'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">default</code><code class="p">(</code><code class="s1">'WAITING_PAYMENT'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>migration: create_order_items_table</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">foreignId</code><code class="p">(</code><code class="s1">'order_id'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">constrained</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">cascadeOnDelete</code><code class="p">();</code>
+<code class="linenos">2 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">foreignId</code><code class="p">(</code><code class="s1">'product_id'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">constrained</code><code class="p">();</code>
+<code class="linenos">3 </code><code class="o">$</code><code class="n">table</code><code class="o">-&gt;</code><code class="n">integer</code><code class="p">(</code><code class="s1">'quantity'</code><code class="p">);</code>
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>PS.: Apenas adicione as definições acima, coloquei entre os métodos id e timestamps</p>
+</blockquote>
+
+<p>Segue abaixo os models já com suas ligações, nesta altura imagino que a leitura do código abaixo seja o suficiente:</p>
+
+<p><b>Order</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Models</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Model</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Relations</code>\<code class="n">BelongsTo</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Relations</code>\<code class="n">HasMany</code><code class="p">;</code>
+<code class="linenos"> 8 </code>
+<code class="linenos"> 9 </code><code class="k">class</code> <code class="n">Order</code> <code class="k">extends</code> <code class="n">Model</code>
+<code class="linenos">10 </code><code class="p">{</code>
+<code class="linenos">11 </code>    <code class="n">protected</code> <code class="o">$</code><code class="n">fillable</code> <code class="o">=</code> <code class="p">[</code>
+<code class="linenos">12 </code>        <code class="s1">'user_id'</code><code class="p">,</code> <code class="s1">'code'</code><code class="p">,</code> <code class="s1">'status'</code><code class="p">,</code> <code class="s1">'gateway_code'</code>
+<code class="linenos">13 </code>    <code class="p">];</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">customer</code><code class="p">():</code><code class="n">BelongsTo</code>
+<code class="linenos">16 </code>    <code class="p">{</code>
+<code class="linenos">17 </code>        <code class="k">return</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">belongsTo</code><code class="p">(</code><code class="n">User</code><code class="p">::</code><code class="k">class</code><code class="p">,</code> <code class="s1">'user_id'</code><code class="p">);</code>
+<code class="linenos">18 </code>    <code class="p">}</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">items</code><code class="p">():</code> <code class="n">HasMany</code>
+<code class="linenos">21 </code>    <code class="p">{</code>
+<code class="linenos">22 </code>        <code class="k">return</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">hasMany</code><code class="p">(</code><code class="n">OrderItem</code><code class="p">::</code><code class="k">class</code><code class="p">);</code>
+<code class="linenos">23 </code>    <code class="p">}</code>
+<code class="linenos">24 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p><b>OrderItem</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Models</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Model</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Database</code>\<code class="n">Eloquent</code>\<code class="n">Relations</code>\<code class="n">BelongsTo</code><code class="p">;</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code><code class="k">class</code> <code class="n">OrderItem</code> <code class="k">extends</code> <code class="n">Model</code>
+<code class="linenos"> 9 </code><code class="p">{</code>
+<code class="linenos">10 </code>    <code class="n">protected</code> <code class="o">$</code><code class="n">fillable</code> <code class="o">=</code> <code class="p">[</code>
+<code class="linenos">11 </code>        <code class="s1">'product_id'</code><code class="p">,</code> <code class="s1">'quantity'</code>
+<code class="linenos">12 </code>    <code class="p">];</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">order</code><code class="p">():</code> <code class="n">BelongsTo</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>        <code class="k">return</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">belongsTo</code><code class="p">(</code><code class="n">Order</code><code class="p">::</code><code class="k">class</code><code class="p">);</code>
+<code class="linenos">17 </code>    <code class="p">}</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">product</code><code class="p">():</code> <code class="n">BelongsTo</code>
+<code class="linenos">20 </code>    <code class="p">{</code>
+<code class="linenos">21 </code>        <code class="k">return</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">belongsTo</code><code class="p">(</code><code class="n">Product</code><code class="p">::</code><code class="k">class</code><code class="p">);</code>
+<code class="linenos">22 </code>    <code class="p">}</code>
+<code class="linenos">23 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Definido nossas migrations e nossos models, não esqueça de executar estas migrações na base com o comando já conhecido:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan migrate
+</pre></div>
+
+</figure>
+
+
+<p>Vamos gerar nosso controller e suas definições e por fim partiremos para as views e rotas:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:controller Site/CheckoutController
+</pre></div>
+
+</figure>
+
+
+<p>Neste controller vamos ter três métodos a priore: um pra tela de pagamento, para o processamento e tela de obrigado. Veja o controller e depois focamos no método que processa o pagamento, que na minha visão é o que demanda mais da nossa atenção:</p>
+
+<p><b>Controller: CheckoutController</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Site</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">Order</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Services</code>\<code class="n">CartService</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Services</code>\<code class="n">Payments</code>\<code class="n">PaymentInterface</code><code class="p">;</code>
+<code class="linenos"> 9 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos">10 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Support</code>\<code class="n">Str</code><code class="p">;</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code><code class="k">class</code> <code class="n">CheckoutController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">13 </code><code class="p">{</code>
+<code class="linenos">14 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">__construct</code><code class="p">(</code><code class="n">private</code> <code class="n">Order</code> <code class="o">$</code><code class="n">modelOrder</code><code class="p">)</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>    <code class="p">}</code>
+<code class="linenos">17 </code>
+<code class="linenos">18 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">19 </code>    <code class="p">{</code>
+<code class="linenos">20 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'site.checkout'</code><code class="p">);</code>
+<code class="linenos">21 </code>    <code class="p">}</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">process</code><code class="p">(</code><code class="n">PaymentInterface</code> <code class="o">$</code><code class="n">payment</code><code class="p">,</code> <code class="n">CartService</code> <code class="o">$</code><code class="n">cart</code><code class="p">)</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="k">if</code><code class="p">(</code><code class="o">!$</code><code class="n">cart</code><code class="o">-&gt;</code><code class="n">count</code><code class="p">())</code> <code class="p">{</code>
+<code class="linenos">26 </code>            <code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">flash</code><code class="p">(</code><code class="s1">'warning'</code><code class="p">,</code> <code class="s1">'Sem Itens para Processar Checkout!'</code><code class="p">);</code>
+<code class="linenos">27 </code>            <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'site.home'</code><code class="p">);</code>
+<code class="linenos">28 </code>        <code class="p">}</code>
+<code class="linenos">29 </code>
+<code class="linenos">30 </code>        <code class="o">$</code><code class="n">customer</code> <code class="o">=</code> <code class="n">auth</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">user</code><code class="p">();</code>
+<code class="linenos">31 </code>
+<code class="linenos">32 </code>        <code class="o">$</code><code class="n">order</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">modelOrder</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">([</code>
+<code class="linenos">33 </code>            <code class="s1">'code'</code> <code class="o">=&gt;</code> <code class="n">Str</code><code class="p">::</code><code class="n">uuid</code><code class="p">(),</code>
+<code class="linenos">34 </code>            <code class="s1">'user_id'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">customer</code><code class="o">-&gt;</code><code class="n">id</code>
+<code class="linenos">35 </code>        <code class="p">]);</code>
+<code class="linenos">36 </code>
+<code class="linenos">37 </code>        <code class="o">$</code><code class="n">saveOrderItems</code> <code class="o">=</code> <code class="p">[];</code>
+<code class="linenos">38 </code>        <code class="n">foreach</code><code class="p">(</code><code class="o">$</code><code class="n">cart</code><code class="o">-&gt;</code><code class="n">all</code><code class="p">()</code> <code class="k">as</code> <code class="o">$</code><code class="n">item</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">39 </code>            <code class="o">$</code><code class="n">saveOrderItems</code><code class="p">[]</code> <code class="o">=</code> <code class="p">[</code>
+<code class="linenos">40 </code>                <code class="s1">'quantity'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">item</code><code class="p">[</code><code class="s1">'quantity'</code><code class="p">],</code>
+<code class="linenos">41 </code>                <code class="s1">'product_id'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">item</code><code class="p">[</code><code class="s1">'id'</code><code class="p">],</code>
+<code class="linenos">42 </code>            <code class="p">];</code>
+<code class="linenos">43 </code>        <code class="p">}</code>
+<code class="linenos">44 </code>        <code class="o">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">items</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">createMany</code><code class="p">(</code><code class="o">$</code><code class="n">saveOrderItems</code><code class="p">);</code>
+<code class="linenos">45 </code>
+<code class="linenos">46 </code>        <code class="o">$</code><code class="n">gatewayCode</code> <code class="o">=</code> <code class="o">$</code><code class="n">payment</code><code class="o">-&gt;</code><code class="n">doPayment</code><code class="p">([</code>
+<code class="linenos">47 </code>            <code class="s1">'our_code'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">id</code><code class="p">,</code>
+<code class="linenos">48 </code>            <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">customer</code><code class="o">-&gt;</code><code class="n">name</code><code class="p">,</code>
+<code class="linenos">49 </code>            <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">customer</code><code class="o">-&gt;</code><code class="n">email</code><code class="p">,</code>
+<code class="linenos">50 </code>            <code class="s1">'cardToken'</code> <code class="o">=&gt;</code> <code class="s1">'XYZ'</code><code class="p">,</code>
+<code class="linenos">51 </code>            <code class="s1">'paymentMethod'</code> <code class="o">=&gt;</code> <code class="s1">'CREDIT_CARD'</code>
+<code class="linenos">52 </code>        <code class="p">])[</code><code class="s1">'gateway_code'</code><code class="p">];</code>
+<code class="linenos">53 </code>
+<code class="linenos">54 </code>
+<code class="linenos">55 </code>        <code class="o">$</code><code class="n">order</code><code class="o">-&gt;</code><code class="n">update</code><code class="p">([</code><code class="s1">'gateway_code'</code> <code class="o">=&gt;</code> <code class="o">$</code><code class="n">gatewayCode</code><code class="p">]);</code>
+<code class="linenos">56 </code>
+<code class="linenos">57 </code>        <code class="n">session</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">forget</code><code class="p">(</code><code class="n">CartService</code><code class="p">::</code><code class="n">SESSION_KEY</code><code class="p">);</code>
+<code class="linenos">58 </code>
+<code class="linenos">59 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'site.checkout.thanks'</code><code class="p">,</code> <code class="o">$</code><code class="n">order</code><code class="p">);</code>
+<code class="linenos">60 </code>    <code class="p">}</code>
+<code class="linenos">61 </code>
+<code class="linenos">62 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">thanks</code><code class="p">(</code><code class="n">Order</code> <code class="o">$</code><code class="n">order</code><code class="p">)</code>
+<code class="linenos">63 </code>    <code class="p">{</code>
+<code class="linenos">64 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'site.thanks'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'order'</code><code class="p">));</code>
+<code class="linenos">65 </code>    <code class="p">}</code>
+<code class="linenos">66 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Vamos dá um zoom no método <code>process</code>: </p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">process</code><code class="o">(</code><code class="nt">PaymentInterface</code> <code class="o">$</code><code class="nt">payment</code><code class="o">,</code> <code class="nt">CartService</code> <code class="o">$</code><code class="nt">cart</code><code class="o">)</code>
+<code class="linenos"> 2 </code><code class="p">{</code>
+<code class="linenos"> 3 </code>    <code class="err">if(!$cart-&gt;count())</code> <code class="err">{</code>
+<code class="linenos"> 4 </code>        <code class="err">session()-&gt;flash('warning',</code> <code class="err">'Sem</code> <code class="err">Itens</code> <code class="err">para</code> <code class="err">Processar</code> <code class="err">Checkout!')</code><code class="p">;</code>
+<code class="linenos"> 5 </code>        <code class="err">return</code> <code class="err">redirect()-&gt;route('site.home')</code><code class="p">;</code>
+<code class="linenos"> 6 </code>    <code class="p">}</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code>    <code class="o">$</code><code class="nt">customer</code> <code class="o">=</code> <code class="nt">auth</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">user</code><code class="o">();</code>
+<code class="linenos"> 9 </code>
+<code class="linenos">10 </code>    <code class="o">$</code><code class="nt">order</code> <code class="o">=</code> <code class="o">$</code><code class="nt">this-</code><code class="o">&gt;</code><code class="nt">modelOrder-</code><code class="o">&gt;</code><code class="nt">create</code><code class="o">(</code><code class="cp">[</code>
+<code class="linenos">11 </code>        <code class="s1">'code'</code> <code class="o">=&gt;</code> <code class="nx">Str</code><code class="nl">::uuid</code><code class="p">(),</code>
+<code class="linenos">12 </code>        <code class="s1">'user_id'</code> <code class="o">=&gt;</code> <code class="nv">$customer</code><code class="o">-&gt;</code><code class="nb">id</code>
+<code class="linenos">13 </code>    <code class="cp">]</code><code class="o">);</code>
+<code class="linenos">14 </code>
+<code class="linenos">15 </code>    <code class="o">$</code><code class="nt">saveOrderItems</code> <code class="o">=</code> <code class="cp">[]</code><code class="o">;</code>
+<code class="linenos">16 </code>    <code class="nt">foreach</code><code class="o">($</code><code class="nt">cart-</code><code class="o">&gt;</code><code class="nt">all</code><code class="o">()</code> <code class="nt">as</code> <code class="o">$</code><code class="nt">item</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">17 </code>        <code class="err">$saveOrderItems</code><code class="cp">[]</code> <code class="err">=</code> <code class="cp">[</code>
+<code class="linenos">18 </code>            <code class="s1">'quantity'</code> <code class="o">=&gt;</code> <code class="nv">$item</code><code class="err">[</code><code class="s1">'quantity'</code><code class="cp">]</code><code class="err">,</code>
+<code class="linenos">19 </code>            <code class="err">'product_id'</code> <code class="err">=&gt;</code> <code class="err">$item</code><code class="cp">[</code><code class="s1">'id'</code><code class="cp">]</code><code class="err">,</code>
+<code class="linenos">20 </code>        <code class="err">]</code><code class="p">;</code>
+<code class="linenos">21 </code>    <code class="p">}</code>
+<code class="linenos">22 </code>    <code class="o">$</code><code class="nt">order-</code><code class="o">&gt;</code><code class="nt">items</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">createMany</code><code class="o">($</code><code class="nt">saveOrderItems</code><code class="o">);</code>
+<code class="linenos">23 </code>
+<code class="linenos">24 </code>    <code class="o">$</code><code class="nt">gatewayCode</code> <code class="o">=</code> <code class="o">$</code><code class="nt">payment-</code><code class="o">&gt;</code><code class="nt">doPayment</code><code class="o">(</code><code class="cp">[</code>
+<code class="linenos">25 </code>        <code class="s1">'our_code'</code> <code class="o">=&gt;</code> <code class="nv">$order</code><code class="o">-&gt;</code><code class="nb">id</code><code class="p">,</code>
+<code class="linenos">26 </code>        <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="nv">$customer</code><code class="o">-&gt;</code><code class="nb">name</code><code class="p">,</code>
+<code class="linenos">27 </code>        <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="nv">$customer</code><code class="o">-&gt;</code><code class="nx nx-Member">email</code><code class="p">,</code>
+<code class="linenos">28 </code>        <code class="s1">'cardToken'</code> <code class="o">=&gt;</code> <code class="s1">'XYZ'</code><code class="p">,</code>
+<code class="linenos">29 </code>        <code class="s1">'paymentMethod'</code> <code class="o">=&gt;</code> <code class="s1">'CREDIT_CARD'</code>
+<code class="linenos">30 </code>    <code class="cp">]</code><code class="o">)</code><code class="cp">[</code><code class="s1">'gateway_code'</code><code class="cp">]</code><code class="o">;</code>
+<code class="linenos">31 </code>
+<code class="linenos">32 </code>
+<code class="linenos">33 </code>    <code class="o">$</code><code class="nt">order-</code><code class="o">&gt;</code><code class="nt">update</code><code class="o">(</code><code class="cp">[</code><code class="s1">'gateway_code'</code> <code class="o">=&gt;</code> <code class="nv">$gatewayCode</code><code class="cp">]</code><code class="o">);</code>
+<code class="linenos">34 </code>
+<code class="linenos">35 </code>    <code class="nt">session</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">forget</code><code class="o">(</code><code class="nt">CartService</code><code class="p">::</code><code class="nd">SESSION_KEY</code><code class="o">);</code>
+<code class="linenos">36 </code>
+<code class="linenos">37 </code>    <code class="nt">return</code> <code class="nt">redirect</code><code class="o">()</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">route</code><code class="o">(</code><code class="s1">'site.checkout.thanks'</code><code class="o">,</code> <code class="o">$</code><code class="nt">order</code><code class="o">);</code>
+<code class="linenos">38 </code><code class="err">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que aqui explicito duas dependências, sendo uma delas nosso objeto de pagamento que deve ser do tipo <code>PaymentoInterface</code> e isso é possível, possível termos um concreto, por conta do bind no container de serviços do Laravel e deixando nosso controller livre da dependência de uma classe concreta o que nos ajudará muito na troca por outro gateway e claro que este ponto é só o ínicio do que você pode alcançar com este tipo de abstração.</p>
+
+<p>Um ponto que irei comentar aqui para este método será no que estou fazendo no todo dele e não em cada ponto linha a linha, tudo bem? Basicamente neste método pego os itens do carrinho, existindo eu gero uma coleção com estes produtos a serem salvos em massa através do método <code>createMany</code> via associação de Pedido(Order) com Itens Pedido(OrderItem).</p>
+
+<p>Após isso, todo o processo de pagamento é mocado(como se) mas deixei bem explícito alguns detalhes pra fins de visualização de como é o business. Perceba que passei os dados para nosso objeto de pagamento como se eu estivesse mesmo passando os dados para um serviço real(PagSeguro, PagarMe etc.) e é claro que estes dados vão ser diferentes dependendo do gateway utilizado, como comentei aqui é mais pra termos algo próximo do real para te dá a visão melhor do processo.</p>
+
+<p>O código do gateway que retornei do nosso HappyPaymentService seria algo retornado da API de um serviço real que sincronizaríamos em nossa base para futuras consultas, ao receber este código atualizo nosso Pedido(Order) com o código em questão, finalizando assim nosso processo de registro do pedido e pagamento.</p>
+
+<p>Por fim redireciono nosso cliente para a tela de obrigado com alguns dados do pedido.</p>
+
+<blockquote>
+  <p>O restante do controller de checkout é bem simples e não carece, ao meu ver, de explicações uma vez que temos apenas chamadas para views :D</p>
+</blockquote>
+
+<h2 id="leanpub-auto-rotas-e-views-checkout" class="section">Rotas e Views Checkout</h2>
+
+<p>Dentro da pasta de views, na pasta site, crie os arquivos <code>checkout.blade.php</code> e o <code>thanks.blade.php</code>. Segue os códigos abaixo:</p>
+
+<p><b>checkout.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">&lt;x-layouts.site&gt;</code>
+<code class="linenos"> 2 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"border-b border-gray-300 pb-4 flex justify-between items-center"</code><code class="nt">&gt;</code>
+<code class="linenos"> 3 </code>        <code class="nt">&lt;h1</code> <code class="na">class=</code><code class="s">"text-4xl font-thin text-white"</code><code class="nt">&gt;</code>
+<code class="linenos"> 4 </code>            <code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'site.home'</code><code class="o">)</code><code class="cp">}}</code><code class="s">"</code> <code class="na">class=</code><code class="s">"text-xl hover:underline hover:te\</code>
+<code class="linenos"> 5 </code><code class="s">xt-black transition duration-300 ease-in-out"</code><code class="nt">&gt;</code>Home<code class="nt">&lt;/a&gt;</code> <code class="nt">&lt;span</code> <code class="na">class=</code><code class="s">"text-xl"</code><code class="nt">&gt;</code><code class="ni">&amp;raquo;</code>\
+<code class="linenos"> 6 </code><code class="nt">&lt;/span&gt;</code> Checkout
+<code class="linenos"> 7 </code>        <code class="nt">&lt;/h1&gt;</code>
+<code class="linenos"> 8 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos"> 9 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full h-[480px] flex justify-center items-center"</code><code class="nt">&gt;</code>
+<code class="linenos">10 </code>        <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-[380px] rounded p-4"</code><code class="nt">&gt;</code>
+<code class="linenos">11 </code>            <code class="nt">&lt;form</code> <code class="na">action=</code><code class="s">"</code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'site.checkout.process'</code><code class="o">)</code><code class="cp">}}</code><code class="s">"</code> <code class="na">method=</code><code class="s">"POST"</code><code class="nt">&gt;</code>
+<code class="linenos">12 </code>                @csrf
+<code class="linenos">13 </code>                <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6"</code><code class="nt">&gt;</code>
+<code class="linenos">14 </code>                    <code class="nt">&lt;label</code> <code class="na">for=</code><code class="s">"card_number"</code> <code class="na">class=</code><code class="s">"text-white mb-2"</code><code class="nt">&gt;</code>Número Cartão<code class="err">&lt;</code>/\
+<code class="linenos">15 </code>label&gt;
+<code class="linenos">16 </code>                    <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"card_number"</code> <code class="na">id=</code><code class="s">"card_number"</code> <code class="err">placehold\</code>
+<code class="linenos">17 </code><code class="na">er=</code><code class="s">"Número Cartão..."</code> <code class="err">required</code>
+<code class="linenos">18 </code>                        <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray-900 bg-white"</code><code class="nt">&gt;</code>
+<code class="linenos">19 </code>                <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">20 </code>
+<code class="linenos">21 </code>                <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mb-6 flex gap-x-2"</code><code class="nt">&gt;</code>
+<code class="linenos">22 </code>                    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-1/2"</code><code class="nt">&gt;</code>
+<code class="linenos">23 </code>                        <code class="nt">&lt;label</code> <code class="na">for=</code><code class="s">"card_date"</code> <code class="na">class=</code><code class="s">"text-white mb-2"</code><code class="nt">&gt;</code>Validade Cart\
+<code class="linenos">24 </code>ão<code class="nt">&lt;/label&gt;</code>
+<code class="linenos">25 </code>                        <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"card_date"</code> <code class="na">id=</code><code class="s">"card_date"</code> <code class="err">placehold\</code>
+<code class="linenos">26 </code><code class="na">er=</code><code class="s">"Validade Cartão..."</code> <code class="err">required</code>
+<code class="linenos">27 </code>                            <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray-900 bg-whit\</code>
+<code class="linenos">28 </code><code class="s">e"</code><code class="nt">&gt;</code>
+<code class="linenos">29 </code>                    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">30 </code>
+<code class="linenos">31 </code>                    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-1/2"</code><code class="nt">&gt;</code>
+<code class="linenos">32 </code>                        <code class="nt">&lt;label</code> <code class="na">for=</code><code class="s">"card_cvv"</code> <code class="na">class=</code><code class="s">"text-white mb-2"</code><code class="nt">&gt;</code>CVV Cartão<code class="err">&lt;</code>/la\
+<code class="linenos">33 </code>bel&gt;
+<code class="linenos">34 </code>                        <code class="nt">&lt;input</code> <code class="na">type=</code><code class="s">"text"</code> <code class="na">name=</code><code class="s">"card_cvv"</code> <code class="na">id=</code><code class="s">"card_cvv"</code> <code class="err">placeholder\</code>
+<code class="linenos">35 </code><code class="err">="CVV</code> <code class="err">Cartão..."</code> <code class="err">required</code>
+<code class="linenos">36 </code>                            <code class="na">class=</code><code class="s">"w-full p-2 rounded border border-gray-900 bg-whit\</code>
+<code class="linenos">37 </code><code class="s">e"</code><code class="nt">&gt;</code>
+<code class="linenos">38 </code>                    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">39 </code>                <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">40 </code>
+<code class="linenos">41 </code>                <code class="nt">&lt;button</code> <code class="na">class=</code><code class="s">"px-5 py-2 rounded text-white text-5xl font-bold bg-gr\</code>
+<code class="linenos">42 </code><code class="s">een-600"</code><code class="nt">&gt;</code>
+<code class="linenos">43 </code>                    PAGAR
+<code class="linenos">44 </code>                <code class="nt">&lt;/button&gt;</code>
+<code class="linenos">45 </code>            <code class="nt">&lt;/form&gt;</code>
+<code class="linenos">46 </code>        <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">47 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">48 </code><code class="nt">&lt;/x-layouts.site&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Apesar de não termos um processo de cartão e pagamento, criei uma tela com alguns campos para informar cartão de crédito, como comentei algo mais de perfumaria neste momento uma vez que mocamos o pagamento.</p>
+
+<p><b>thanks.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">&lt;x-layouts.site&gt;</code>
+<code class="linenos"> 2 </code>    <code class="nt">&lt;div</code> <code class="na">class=</code><code class="s">"w-full mt-20 text-white"</code><code class="nt">&gt;</code>
+<code class="linenos"> 3 </code>        <code class="nt">&lt;h3</code> <code class="na">class=</code><code class="s">"text-2xl font-extrabold mb-4"</code><code class="nt">&gt;</code>Obrigado, compra concluída!<code class="nt">&lt;/h3&gt;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code>        <code class="nt">&lt;p</code> <code class="na">class=</code><code class="s">"text-xl"</code><code class="nt">&gt;</code>
+<code class="linenos"> 6 </code>            Código compra: <code class="nt">&lt;strong&gt;</code> <code class="cp">{{</code><code class="err">$</code><code class="nv">order-</code><code class="o">&gt;</code><code class="nv">code</code><code class="cp">}}</code><code class="nt">&lt;/strong&gt;</code> <code class="nt">&lt;br&gt;</code>
+<code class="linenos"> 7 </code>            Sua compra foi registrada e está aguardando a confirmação do pagamento, \
+<code class="linenos"> 8 </code>assim que o status for modificado te notificaremos via e-mail.
+<code class="linenos"> 9 </code>        <code class="nt">&lt;/p&gt;</code>
+<code class="linenos">10 </code>
+<code class="linenos">11 </code>    <code class="nt">&lt;/div&gt;</code>
+<code class="linenos">12 </code><code class="nt">&lt;/x-layouts.site&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Abaixo segue no grupo de rotas pro checkout:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">prefix</code><code class="o">(</code><code class="s1">'checkout'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'site.checkout.'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">middleware</code><code class="o">(</code><code class="s1">'auth'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">functio</code><code class="err">\</code>
+<code class="linenos">2 </code><code class="nt">n</code><code class="o">()</code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">CheckoutController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'index'</code><code class="cp">]</code><code class="p">)</code><code class="err">\</code>
+<code class="linenos">4 </code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'index'</code><code class="p">);</code>
+<code class="linenos">5 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">post</code><code class="p">(</code><code class="s1">'/process'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">CheckoutController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'</code><code class="se">\</code><code class="s1"></code>
+<code class="linenos">6 </code><code class="s1">process'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'process'</code><code class="p">);</code>
+<code class="linenos">7 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/thanks/{order}'</code><code class="p">,</code>  <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Site</code><code class="o">\</code><code class="nx">CheckoutController</code><code class="nl">::c</code><code class="o">\</code>
+<code class="linenos">8 </code><code class="nx">lass</code><code class="p">,</code> <code class="s1">'thanks'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'thanks'</code><code class="p">);</code>
+<code class="linenos">9 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>Caso tenha dúvidas quanto ao código recorra ao github que deixei nos capítulos introdutórios ou nosso grupo no telegram.</p>
+</blockquote>
+
+<p>O checkout é algo que é bem pessoal do usuário e inclusive no momento de finalização precisamos da referência deste usuário(cliente) para associar ao pedido. Por esta razão precisamos colocar este grupo de rotas sob autenticação como mostro no código acima ao utilizar o middleware auth.</p>
+
+<p>Para concluirmos nosso processo de checkout precisamos linkar o checkout no carrinho e também criar a tela de registro pro cliente que não possui cadastro.</p>
+
+<h2 id="leanpub-auto-cadastro-cliente--concluindo-processo-de-checkout" class="section">Cadastro cliente &amp; Concluindo Processo de Checkout</h2>
+
+<p>Como criaremos a tela de cadastro e estamos pedindo que nosso cliente esteja autenticado durante o checkout, eu coloquei um link abaixo do btn de login pra tela de registro.</p>
+
+<p>Claro, vamos antes gerar o que é preciso pra tela de registro/cadastro e posteriormente vamos colocar este link que comentei. Vamos gerar nosso <code>RegisterController</code> e seu form request:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:controller Auth/RegisterController
+<code class="linenos">2 </code>
+<code class="linenos">3 </code>php artisan make:request Auth/RegisterRequest
+</pre></div>
+
+</figure>
+
+
+<p>Segue na íntegra o conteúdo do controller e do Form Request:</p>
+
+<p><b>RegisterController</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Auth</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Requests</code>\<code class="n">Auth</code>\<code class="n">RegisterRequest</code><code class="p">;</code>
+<code class="linenos"> 7 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Models</code>\<code class="n">User</code><code class="p">;</code>
+<code class="linenos"> 8 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Services</code>\<code class="n">CartService</code><code class="p">;</code>
+<code class="linenos"> 9 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Auth</code>\<code class="n">Events</code>\<code class="n">Registered</code><code class="p">;</code>
+<code class="linenos">10 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code><code class="k">class</code> <code class="n">RegisterController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos">13 </code><code class="p">{</code>
+<code class="linenos">14 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">__construct</code><code class="p">(</code><code class="n">private</code> <code class="n">User</code> <code class="o">$</code><code class="n">userModel</code><code class="p">)</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>
+<code class="linenos">17 </code>    <code class="p">}</code>
+<code class="linenos">18 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">19 </code>    <code class="p">{</code>
+<code class="linenos">20 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'auth.register'</code><code class="p">);</code>
+<code class="linenos">21 </code>    <code class="p">}</code>
+<code class="linenos">22 </code>
+<code class="linenos">23 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">store</code><code class="p">(</code><code class="n">RegisterRequest</code> <code class="o">$</code><code class="n">request</code><code class="p">,</code> <code class="n">CartService</code> <code class="o">$</code><code class="n">cart</code><code class="p">)</code>
+<code class="linenos">24 </code>    <code class="p">{</code>
+<code class="linenos">25 </code>        <code class="o">$</code><code class="n">data</code> <code class="o">=</code> <code class="o">$</code><code class="n">request</code><code class="o">-&gt;</code><code class="n">validated</code><code class="p">();</code>
+<code class="linenos">26 </code>        <code class="o">$</code><code class="n">data</code><code class="p">[</code><code class="s1">'password'</code><code class="p">]</code> <code class="o">=</code> <code class="n">bcrypt</code><code class="p">(</code><code class="o">$</code><code class="n">data</code><code class="p">[</code><code class="s1">'password'</code><code class="p">]);</code>
+<code class="linenos">27 </code>
+<code class="linenos">28 </code>        <code class="o">$</code><code class="n">user</code> <code class="o">=</code> <code class="o">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">userModel</code><code class="o">-&gt;</code><code class="n">create</code><code class="p">(</code><code class="o">$</code><code class="n">data</code><code class="p">);</code>
+<code class="linenos">29 </code>
+<code class="linenos">30 </code>        <code class="n">event</code><code class="p">(</code><code class="n">new</code> <code class="n">Registered</code><code class="p">(</code><code class="o">$</code><code class="n">user</code><code class="p">));</code>
+<code class="linenos">31 </code>
+<code class="linenos">32 </code>        <code class="n">auth</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">login</code><code class="p">(</code><code class="o">$</code><code class="n">user</code><code class="p">);</code>
+<code class="linenos">33 </code>
+<code class="linenos">34 </code>        <code class="k">if</code><code class="p">(</code><code class="o">$</code><code class="n">cart</code><code class="o">-&gt;</code><code class="n">count</code><code class="p">())</code> <code class="p">{</code>
+<code class="linenos">35 </code>            <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'site.checkout.index'</code><code class="p">);</code>
+<code class="linenos">36 </code>        <code class="p">}</code>
+<code class="linenos">37 </code>
+<code class="linenos">38 </code>        <code class="k">return</code> <code class="n">redirect</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">route</code><code class="p">(</code><code class="s1">'site.home'</code><code class="p">);</code>
+<code class="linenos">39 </code>    <code class="p">}</code>
+<code class="linenos">40 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>No controller acima perceba que realizamos o cadastro do cliente e usamos o helper auth para logar o usuário informando o model gerado pós criação. Adicionei a este controller a verificação da existência do carrinho com itens na sessão e existindo já mandamos o cliente para a tela do checkout.</p>
+
+<p>Neste caso você também pode encaminhar o usuário pra tela do carrinho e deixar ele decidir se quer prosseguir no checkout ou fazer outras operações, daí, basta modiciar a rota do redirecionamento.</p>
+
+<blockquote>
+  <p>PS.: Um ponto importante também, é a parte em que no cadastro do usuário utilizamos o helper bcrypt para realizar o hash da senha do nosso usuário. Atente a isso e nunca salve senhas em plain text em qualquer lugar e aplicação que seja!</p>
+
+  <p>PS2.: Respeitando o funcionamento do Laravel emiti aqui o evento de usuário registrado, isso permite ter listeners que podem escutar este evento e agir conforme lógica esperada. Fiz isso inclusive pra se manter bem próximo de como é feito em um Starter Kit, no último capítulo falarei sobre eventos e você terá mais clareza sobre este ponto.</p>
+</blockquote>
+
+<p>Adicione o conteúdo das regras de validação ao RegisterRequest gerado:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">return</code> <code class="cp">[</code>
+<code class="linenos">2 </code>    <code class="s1">'name'</code> <code class="o">=&gt;</code> <code class="s1">'required|string|max:255'</code><code class="p">,</code>
+<code class="linenos">3 </code>    <code class="s1">'email'</code> <code class="o">=&gt;</code> <code class="s1">'required|string|lowercase|email|max:255|unique:'</code><code class="bp">.</code><code class="nb">User</code><code class="nl">::class</code><code class="p">,</code>
+<code class="linenos">4 </code>    <code class="s1">'password'</code> <code class="o">=&gt;</code> <code class="err">[</code><code class="s1">'required'</code><code class="p">,</code> <code class="s1">'confirmed'</code><code class="p">,</code> <code class="nx">Rules</code><code class="o">\</code><code class="nx">Password</code><code class="nl">::defaults</code><code class="p">()</code><code class="cp">]</code><code class="o">,</code>
+<code class="linenos">5 </code><code class="o">];</code>
+</pre></div>
+
+</figure>
+
+
+<p>Pontos importantes das validações acima, o Laravel possui uma classe utilitária para as regras de validação de senha e basicamente usamos o método defaults que pede senha minima de 8 caracteres, valida string e etc. Esta classe possui diversos métodos extras que você pode utilizar e recomendo fortemente que você dê uma espiada no conteúdo desta classe.</p>
+
+<p>Não esqueça de adicionar o namespace base da classe Password:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>use Illuminate\Validation\Rules;
+</pre></div>
+
+</figure>
+
+
+<p>Outra validação importante de frisar aqui, é o validador <code>confirmed</code> para a senha, este validador permite que coloquemos no form um input de confirmação de senha e que deve seguir a seguinte regra: </p>
+
+<ul>
+  <li>Se o input a ser confirmado for chamado de <b>senha</b> o input de confirmação deve receber o nome do campo mais o sufixo <b>_confirmation</b>, ou seja, input da senha com nome <b>senha</b> e o input de confirmação com o nome <b>senha_confirmation</b>. Você verá este detalhe no html da view abaixo.</li>
+  <li>Com esta configuração o validador vai interceptar automaticamente os campos e validar se a confirmação bate com o valor principal.</li>
+</ul>
+
+<blockquote>
+  <p>PS.: Um lembrete simples, não esqueça de retornar true no método authorize do RegisterRequest.</p>
+</blockquote>
+
+<p>Gerado o controller e a request, vamos adicionar a rota para o cadastro e criar a view com o form de cadastro. Segue abaixo ambos:</p>
+
+<p><b>resources/views/auth/register.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"flex justify-center items-center"</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>
+<code class="linenos"> 4 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-[690px] p-5 rounded bg-black shadow shadow-purple-600"</code><code class="o">&gt;</code>
+<code class="linenos"> 5 </code>            <code class="o">&lt;</code><code class="n">h2</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full text-center mb-4 text-2xl font-extrabold text-white"</code><code class="o">&gt;</code><code class="n">E</code>\
+<code class="linenos"> 6 </code><code class="n">xperts</code> <code class="n">Store</code><code class="o">&lt;/</code><code class="n">h2</code><code class="o">&gt;</code>
+<code class="linenos"> 7 </code>            <code class="o">&lt;</code><code class="n">form</code> <code class="n">action</code><code class="o">=</code><code class="s">"{{ route('register.store') }}"</code> <code class="n">method</code><code class="o">=</code><code class="s">"post"</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>                <code class="p">@</code><code class="n">csrf</code>
+<code class="linenos"> 9 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>                    <code class="o">&lt;</code><code class="n">label</code> <code class="k">for</code><code class="o">=</code><code class="s">"name"</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white mb-2"</code><code class="o">&gt;</code><code class="n">Nome</code> <code class="n">Completo</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">11 </code>                    <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"text"</code> <code class="n">name</code><code class="o">=</code><code class="s">"name"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"name"</code> <code class="n">placeholder</code><code class="o">=</code><code class="s">"Nome Compl\</code>
+<code class="linenos">12 </code><code class="s">eto..."</code> <code class="n">required</code>
+<code class="linenos">13 </code>                        <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-gray-900 text-white"</code><code class="o">&gt;</code>
+<code class="linenos">14 </code>                    <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">name</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">15 </code>                        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg\</code>
+<code class="linenos">16 </code><code class="s">-red-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">17 </code>                    <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">18 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">19 </code>
+<code class="linenos">20 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">21 </code>                    <code class="o">&lt;</code><code class="n">label</code> <code class="k">for</code><code class="o">=</code><code class="s">"email"</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white mb-2"</code><code class="o">&gt;</code><code class="n">E</code><code class="o">-</code><code class="n">mail</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">22 </code>                    <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"email"</code> <code class="n">name</code><code class="o">=</code><code class="s">"email"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"email"</code> <code class="n">placeholder</code><code class="o">=</code><code class="s">"Seu e-m\</code>
+<code class="linenos">23 </code><code class="s">ail..."</code> <code class="n">required</code>
+<code class="linenos">24 </code>                        <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-gray-900 text-white"</code><code class="o">&gt;</code>
+<code class="linenos">25 </code>                    <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">email</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">26 </code>                        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg\</code>
+<code class="linenos">27 </code><code class="s">-red-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">28 </code>                    <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">29 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">30 </code>
+<code class="linenos">31 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">32 </code>                    <code class="o">&lt;</code><code class="n">label</code> <code class="k">for</code><code class="o">=</code><code class="s">"password"</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white mb-2"</code><code class="o">&gt;</code><code class="n">Senha</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">33 </code>                    <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"password"</code> <code class="n">name</code><code class="o">=</code><code class="s">"password"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"password"</code> <code class="n">placeholder</code>\
+<code class="linenos">34 </code><code class="o">=</code><code class="s">"Sua senha..."</code>
+<code class="linenos">35 </code>                        <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-gray-900 text-white"</code><code class="o">&gt;</code>
+<code class="linenos">36 </code>
+<code class="linenos">37 </code>                    <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">password</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">38 </code>                        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg\</code>
+<code class="linenos">39 </code><code class="s">-red-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">40 </code>                    <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">41 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">42 </code>
+<code class="linenos">43 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-6"</code><code class="o">&gt;</code>
+<code class="linenos">44 </code>                    <code class="o">&lt;</code><code class="n">label</code> <code class="k">for</code><code class="o">=</code><code class="s">"password_confirmation"</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-white mb-2"</code><code class="o">&gt;</code><code class="n">Confi</code>\
+<code class="linenos">45 </code><code class="n">rmar</code> <code class="n">Senha</code><code class="o">&lt;/</code><code class="n">label</code><code class="o">&gt;</code>
+<code class="linenos">46 </code>                    <code class="o">&lt;</code><code class="n">input</code> <code class="n">type</code><code class="o">=</code><code class="s">"password"</code> <code class="n">name</code><code class="o">=</code><code class="s">"password_confirmation"</code> <code class="kt">id</code><code class="o">=</code><code class="s">"password\</code>
+<code class="linenos">47 </code><code class="s">_confirmation"</code> <code class="n">placeholder</code><code class="o">=</code><code class="s">"Confirme Sua senha..."</code>
+<code class="linenos">48 </code>                        <code class="k">class</code><code class="o">=</code><code class="s">"w-full p-2 rounded border border-gray-900 text-white"</code><code class="o">&gt;</code>
+<code class="linenos">49 </code>
+<code class="linenos">50 </code>                    <code class="p">@</code><code class="n">error</code><code class="p">(</code><code class="err">'</code><code class="n">password_confirmation</code><code class="err">'</code><code class="p">)</code>
+<code class="linenos">51 </code>                        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mt-2 p-2 rounded border border-red-900 bg\</code>
+<code class="linenos">52 </code><code class="s">-red-400 text-red-900"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$message</code><code class="p">}}</code><code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">53 </code>                    <code class="p">@</code><code class="n">enderror</code>
+<code class="linenos">54 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">55 </code>
+<code class="linenos">56 </code>                <code class="o">&lt;</code><code class="n">button</code>
+<code class="linenos">57 </code>                    <code class="k">class</code><code class="o">=</code><code class="s">"py-2 px-4 text-thin text-xl cursor-pointer rounded border\</code>
+<code class="linenos">58 </code><code class="s"> border-purple-900 bg-black text-purple-900 hover:bg-purple-900 hover:text-white tra\</code>
+<code class="linenos">59 </code><code class="s">nsition ease-in-out duration-300"</code><code class="o">&gt;</code>
+<code class="linenos">60 </code>                <code class="n">Cadastrar</code>
+<code class="linenos">61 </code>                <code class="o">&lt;/</code><code class="n">button</code><code class="o">&gt;</code>
+<code class="linenos">62 </code>            <code class="o">&lt;/</code><code class="n">form</code><code class="o">&gt;</code>
+<code class="linenos">63 </code>
+<code class="linenos">64 </code>            <code class="o">&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{route('login')}}"</code> <code class="k">class</code><code class="o">=</code><code class="s">"block mt-4 text-white hover:underlin\</code>
+<code class="linenos">65 </code><code class="s">e hover:font-bold"</code><code class="o">&gt;</code><code class="n">Já</code> <code class="n">possui</code> <code class="n">cadastro</code><code class="o">?</code> <code class="n">Clique</code> <code class="n">aqui</code><code class="o">!&lt;/</code><code class="n">a</code><code class="o">&gt;</code>
+<code class="linenos">66 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">67 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">68 </code><code class="o">&lt;/</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Adicione a rota pra tela de cadastro no <b>web.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">Route</code><code class="o">::</code><code class="n">get</code><code class="p">('</code><code class="n">register</code><code class="p">',</code> <code class="p">[</code><code class="n">\App\Http\Controllers\Auth\RegisterController::class,</code> <code class="p">'</code><code class="n">index</code>\
+<code class="linenos">2 </code><code class="p">'])</code><code class="o">-&gt;</code><code class="n">name</code><code class="p">('</code><code class="n">register</code><code class="p">.</code><code class="n">index</code><code class="p">');</code>
+<code class="linenos">3 </code>
+<code class="linenos">4 </code><code class="n">Route</code><code class="o">::</code><code class="n">post</code><code class="p">('</code><code class="n">register</code><code class="p">',</code> <code class="p">[</code><code class="n">\App\Http\Controllers\Auth\RegisterController::class,</code> <code class="p">'</code><code class="n">stor</code>\
+<code class="linenos">5 </code><code class="n">e</code><code class="p">'])</code><code class="o">-&gt;</code><code class="n">name</code><code class="p">('</code><code class="n">register</code><code class="p">.</code><code class="n">store</code><code class="p">');</code>
+</pre></div>
+
+</figure>
+
+
+<p>Coloquei as rotas do cadastro próximo das rotas do login pra deixar o arquivo de rotas organizado. Acima temos a rota de exibição do form e a rota que recebe os dados pra processar a criação.</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Cadastro cliente &amp; Concluindo Processo de Checkout (captura de tela: register)" src="resources/.----images----register.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Vamos adicionar, agora, o link pra tela de registro na tela do login. Logo abaixo do <b>button</b> de logar coloque o link do trecho abaixo:</p>
+
+<p>Alteração na view <b>login.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'register.index'</code><code class="o">)</code><code class="cp">}}</code><code class="s">"</code> <code class="na">class=</code><code class="s">"block mt-4 text-white hover:underline h\</code>
+<code class="linenos">2 </code><code class="s">over:font-bold"</code><code class="nt">&gt;</code>Não possui cadastro? Clique aqui!<code class="nt">&lt;/a&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Cadastro cliente &amp; Concluindo Processo de Checkout (captura de tela: login link cadastro)" src="resources/.----images----login-link-cadastro.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<h2 id="leanpub-auto-prosseguindo-pra-finalizao-do-checkout" class="section">Prosseguindo pra Finalização do Checkout</h2>
+
+<p>Com todos os insumos anteriores, vamos adicionar na view do carrinho a rota do botão pro checkout. Adicione a rota por apelido a nossa tag <b>a</b> que levaria pro checkout:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'site.checkout.index'</code><code class="o">)</code><code class="cp">}}</code><code class="x"></code>
+</pre></div>
+
+</figure>
+
+
+<p>A tag completa:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'site.checkout.index'</code><code class="o">)</code><code class="cp">}}</code><code class="s">"</code> <code class="na">class=</code><code class="s">"px-5 py-2 rounded text-white text-\</code>
+<code class="linenos">2 </code><code class="s">2xl font-bold bg-green-600"</code><code class="nt">&gt;</code>Continuar<code class="nt">&lt;/a&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>A tag está ao lado da tag de cancelar o carrinho.</p>
+
+<p>Um ponto legal no trecho acima é que mandamos o link pra tela do checkout e não havendo sessão, nosso usuário é enviado pra tela de login podendo escolher clicar no link de criar conta também. Ele escolhendo logar, como o link referência era nosso checkout, após o login ele volta pra tela de checkout por conta do <code>redirect()-&gt;intended()</code> lá no <b>LoginController</b>. Ponto simples mas facilita muito a experiência do usuário.</p>
+
+<p>Feito isso podemos realizar todo o processo de compra do usuário, adicionando itens no carrinho, clicando em continuar e prosseguir pra a finalização do pagamento.</p>
+
+<p>1. Escolhemos o produto:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Prosseguindo pra Finalização do Checkout (captura de tela: compra 1)" src="resources/.----images----compra-1.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>2. Vamos ao carrinho:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Prosseguindo pra Finalização do Checkout (captura de tela: compra 2)" src="resources/.----images----compra-2.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>3. Podemos simular o pagamento:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Prosseguindo pra Finalização do Checkout (captura de tela: compra 3)" src="resources/.----images----compra-3.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>4. Temos nossa tela de obrigado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Prosseguindo pra Finalização do Checkout (captura de tela: compra 4)" src="resources/.----images----compra-4.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<h2 id="leanpub-auto-pedidos-orders-do-cliente" class="section">Pedidos (Orders) do Cliente</h2>
+
+<p>Pra gente completar nosso ciclo, vamos criar uma tela, mesmo que simples, para nosso cliente visualizar seus pedidos. Comecemos gerando o controller para tal:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:controller Customer/MyOrdersController
+</pre></div>
+
+</figure>
+
+
+<p>Segue o conteúdo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Customer</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code>\<code class="n">Controller</code><code class="p">;</code>
+<code class="linenos"> 6 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos"> 7 </code>
+<code class="linenos"> 8 </code><code class="k">class</code> <code class="n">MyOrdersController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos"> 9 </code><code class="p">{</code>
+<code class="linenos">10 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">11 </code>    <code class="p">{</code>
+<code class="linenos">12 </code>        <code class="o">$</code><code class="n">orders</code> <code class="o">=</code> <code class="n">auth</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">user</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">orders</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">orderBy</code><code class="p">(</code><code class="s1">'id'</code><code class="p">,</code> <code class="s1">'DESC'</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">paginate</code><code class="p">(</code><code class="mi">5</code><code class="p">);</code>
+<code class="linenos">13 </code>
+<code class="linenos">14 </code>        <code class="k">return</code> <code class="n">view</code><code class="p">(</code><code class="s1">'customer.my-orders'</code><code class="p">,</code> <code class="n">compact</code><code class="p">(</code><code class="s1">'orders'</code><code class="p">));</code>
+<code class="linenos">15 </code>    <code class="p">}</code>
+<code class="linenos">16 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba aqui, que através do usuário autenticado pego os pedidos dele de forma paginada, ordenada pelas mais recente e limitando 5 pedidos por página. Lembrando que o método <code>user()</code> do auth retorna um model <code>User</code> com os dados do usuário autenticado.</p>
+
+<p>Outro ponto, ainda não temos o método de ligação em User. Então vamos adicionar o método <code>orders</code> no model <b>User</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">public</code> <code class="nt">function</code> <code class="nt">orders</code><code class="o">():</code> <code class="nt">HasMany</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">return</code> <code class="err">$this-&gt;hasMany(</code><code class="n">Order</code><code class="p">:</code><code class="o">:</code><code class="n">class</code><code class="p">);</code>
+<code class="linenos">4 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Método acima que indica que o usuário tem N pedidos e o pedido pertence a 1 usuário.</p>
+
+<p>Pontos que já conhecemos bem, vamos a tela dos pedidos e posteriormente as rotas:</p>
+
+<p><b>resources/views/customer/my-orders.blade.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+<code class="linenos"> 2 </code>    <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"max-w-7xl mx-auto"</code><code class="o">&gt;</code>
+<code class="linenos"> 3 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-8 text-white py-4 border-b border-purple-500"</code><code class="o">&gt;</code>
+<code class="linenos"> 4 </code>            <code class="n">Olá</code><code class="p">,</code> <code class="p">{{</code><code class="n">request</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">user</code><code class="p">()</code><code class="o">-&gt;</code><code class="n">name</code><code class="p">}}</code>
+<code class="linenos"> 5 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code>        <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full mb-8 text-white py-4"</code><code class="o">&gt;</code>
+<code class="linenos"> 8 </code>            <code class="o">&lt;</code><code class="n">h2</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-2xl font-extrabold block mb-8 text-white"</code><code class="o">&gt;</code><code class="n">Meus</code> <code class="n">Pedidos</code><code class="o">&lt;/</code>\
+<code class="linenos"> 9 </code><code class="n">h2</code><code class="o">&gt;</code>
+<code class="linenos">10 </code>            <code class="p">@</code><code class="n">forelse</code><code class="p">(</code><code class="n">$orders</code> <code class="n">as</code> <code class="n">$order</code><code class="p">)</code>
+<code class="linenos">11 </code>                <code class="o">&lt;</code><code class="n">div</code> <code class="k">class</code><code class="o">=</code><code class="s">"w-full rounded bg-white shadow p-4 my-8"</code><code class="o">&gt;</code>
+<code class="linenos">12 </code>                    <code class="o">&lt;</code><code class="n">h2</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-xl font-bold text-purple-900 mb-4 block"</code><code class="o">&gt;</code>
+<code class="linenos">13 </code>                        <code class="nl">Pedido</code><code class="p">:</code> <code class="p">{{</code><code class="n">$order</code><code class="o">-&gt;</code><code class="n">code</code><code class="p">}}</code>
+<code class="linenos">14 </code>                    <code class="o">&lt;/</code><code class="n">h2</code><code class="o">&gt;</code>
+<code class="linenos">15 </code>
+<code class="linenos">16 </code>                    <code class="o">&lt;</code><code class="n">p</code> <code class="k">class</code><code class="o">=</code><code class="s">"font-thin p-2 text-xl text-purple-900"</code><code class="o">&gt;</code>
+<code class="linenos">17 </code>                        <code class="nl">Produtos</code><code class="p">:</code> <code class="o">&lt;</code><code class="n">br</code><code class="o">&gt;</code>
+<code class="linenos">18 </code>                        <code class="o">&lt;</code><code class="n">ul</code> <code class="k">class</code><code class="o">=</code><code class="s">"p-8"</code><code class="o">&gt;</code>
+<code class="linenos">19 </code>                        <code class="p">@</code><code class="n">foreach</code><code class="p">(</code><code class="n">$order</code><code class="o">-&gt;</code><code class="n">items</code> <code class="n">as</code> <code class="n">$item</code><code class="p">)</code>
+<code class="linenos">20 </code>                            <code class="o">&lt;</code><code class="n">li</code> <code class="k">class</code><code class="o">=</code><code class="s">"text-purple-900 list-decimal"</code><code class="o">&gt;</code><code class="p">{{</code><code class="n">$item</code><code class="o">-&gt;</code><code class="n">produc</code>\
+<code class="linenos">21 </code><code class="n">t</code><code class="o">-&gt;</code><code class="n">name</code><code class="p">}}</code> <code class="o">-</code> <code class="p">{{</code><code class="n">number_format</code><code class="p">(</code><code class="n">$item</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code><code class="p">,</code> <code class="mi">2</code><code class="p">,</code> <code class="sc">','</code><code class="p">,</code> <code class="sc">'.'</code><code class="p">)}}</code> <code class="p">({{</code><code class="n">$item</code><code class="o">-&gt;</code><code class="n">quantity</code>\
+<code class="linenos">22 </code><code class="p">}})</code><code class="n">x</code><code class="o">&lt;/</code><code class="n">li</code><code class="o">&gt;</code>
+<code class="linenos">23 </code>                        <code class="p">@</code><code class="n">endforeach</code>
+<code class="linenos">24 </code>                        <code class="o">&lt;/</code><code class="n">ul</code><code class="o">&gt;</code>
+<code class="linenos">25 </code>                    <code class="o">&lt;/</code><code class="n">p</code><code class="o">&gt;</code>
+<code class="linenos">26 </code>
+<code class="linenos">27 </code>                    <code class="o">&lt;</code><code class="n">p</code> <code class="k">class</code><code class="o">=</code><code class="s">"font-thin p-2 text-xl text-purple-900"</code><code class="o">&gt;</code>
+<code class="linenos">28 </code>                        <code class="n">Total</code> <code class="nl">Pedido</code><code class="p">:</code> <code class="n">R$</code> <code class="p">{{</code><code class="n">number_format</code><code class="p">(</code><code class="n">$order</code><code class="o">-&gt;</code><code class="n">totalOrder</code><code class="p">(),</code> <code class="mi">2</code><code class="p">,</code> <code class="err">'</code><code class="p">,</code>\
+<code class="linenos">29 </code><code class="err">'</code><code class="p">,</code> <code class="sc">'.'</code><code class="p">)}}</code>
+<code class="linenos">30 </code>                    <code class="o">&lt;/</code><code class="n">p</code><code class="o">&gt;</code>
+<code class="linenos">31 </code>                <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">32 </code>            <code class="p">@</code><code class="n">empty</code>
+<code class="linenos">33 </code>            <code class="p">@</code><code class="n">endforelse</code>
+<code class="linenos">34 </code>        <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">35 </code>
+<code class="linenos">36 </code>    <code class="o">&lt;/</code><code class="n">div</code><code class="o">&gt;</code>
+<code class="linenos">37 </code><code class="o">&lt;/</code><code class="n">x</code><code class="o">-</code><code class="n">layouts</code><code class="p">.</code><code class="n">site</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima deixo pra você explorar a tela e desvendar os detalhes existentes nela. Faço isso, pois não temos muito diferente do que já vimos na jornada e do que você têm de bagagem com PHP.</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Pedidos (Orders) do Cliente (captura de tela: orders)" src="resources/.----images----orders.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Um ponto importante nesta tela, é o total do pedido que adicionei. Utilizei a ligação de Order com Items e via collection retornada, dos itens do pedido, fiz um reduce para somar e gerar o total. </p>
+
+<p>O método foi adicionado no model Order:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="n">public</code> <code class="kr">function</code> <code class="n">totalOrder</code><code class="p">()</code>
+<code class="linenos">2 </code><code class="p">{</code>
+<code class="linenos">3 </code>    <code class="err">$</code><code class="n">total</code> <code class="o">=</code> <code class="err">$</code><code class="n">this</code><code class="o">-&gt;</code><code class="n">items</code><code class="o">-&gt;</code><code class="n">reduce</code><code class="p">(</code><code class="kr">function</code><code class="p">(</code><code class="o">?</code><code class="n">int</code> <code class="err">$</code><code class="n">total</code><code class="p">,</code> <code class="err">$</code><code class="n">item</code><code class="p">)</code> <code class="p">{</code>
+<code class="linenos">4 </code>        <code class="kr">return</code> <code class="err">$</code><code class="n">total</code> <code class="o">+=</code> <code class="p">(</code><code class="err">$</code><code class="n">item</code><code class="o">-&gt;</code><code class="n">quantity</code> <code class="o">*</code> <code class="err">$</code><code class="n">item</code><code class="o">-&gt;</code><code class="n">product</code><code class="o">-&gt;</code><code class="n">price</code><code class="p">);</code>
+<code class="linenos">5 </code>    <code class="p">});</code>
+<code class="linenos">6 </code>
+<code class="linenos">7 </code>    <code class="kr">return</code> <code class="err">$</code><code class="n">total</code><code class="p">;</code>
+<code class="linenos">8 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Adicione a rota pro painel dos pedidos no arquivo <b>web.php</b>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">middleware</code><code class="o">(</code><code class="s1">'auth'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">prefix</code><code class="o">(</code><code class="s1">'customers'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'customers.'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">function</code><code class="o">()</code><code class="p">{</code>
+<code class="linenos">2 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'my-orders'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">Customer</code><code class="o">\</code><code class="nx">MyOrdersController</code><code class="nl">::clas</code><code class="o">\</code>
+<code class="linenos">3 </code><code class="nx">s</code><code class="p">,</code> <code class="s1">'index'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'my-orders'</code><code class="p">);</code>
+<code class="linenos">4 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Adicione a tag do link no componente layout do site, ao lado do link da home:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="o">&lt;</code><code class="n">li</code><code class="o">&gt;&lt;</code><code class="n">a</code> <code class="n">href</code><code class="o">=</code><code class="s">"{{route('customers.my-orders')}}"</code>
+<code class="linenos">2 </code>    <code class="k">class</code><code class="o">=</code><code class="s">"text-white  hover:underline hover:font-bold transition duration-300 ease-\</code>
+<code class="linenos">3 </code><code class="s">in-out @if(request()-&gt;routeIs('customers.my-orders')) font-bold @else font-thin @end\</code>
+<code class="linenos">4 </code><code class="s">if"</code><code class="o">&gt;</code><code class="n">Pedidos</code><code class="o">&lt;/</code><code class="n">a</code><code class="o">&gt;&lt;/</code><code class="n">li</code><code class="o">&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>Lembre sempre de consultar o repositório conforme comentei no ínicio, para se encontrar melhor nestas telas que têm muito html.</p>
+</blockquote>
+
+<h2 id="leanpub-auto-concluses-12" class="section">Conclusões</h2>
+
+<p>Concluímos aqui nossa jornada de compra pro nosso cliente e junto tivemos a oportunidade de conhecer diversos conceitos do framework desde os pontos de Sessão nos capítulos anteriores, a parte de Container neste capítulo.</p>
+
+<p>Nossa jornada está quase chegando ao fim mas quero falar um pouco sobre Eventos &amp; ACL no framework e pra isso vamos continuando no próximo capítulo.</p>
+
+<p>Até lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="front-end-loja-blade-components.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">12. Criando Front da Experts Store</span>
+  </a>
+  <a href="acl-e-eventos.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">14. ACL &amp; Eventos</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>

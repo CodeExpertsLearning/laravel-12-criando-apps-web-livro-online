@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotas e Controllers no Laravel 12 | Livro Laravel 12</title>
+  <meta name="description" content="Domine rotas e controllers no Laravel 12: definição de rotas, métodos HTTP, parâmetros dinâmicos e organização da lógica em controllers.">
+  <meta name="author" content="Nanderson Castro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FF2D20">
+  <link rel="canonical" href="https://laravel.codeexperts.com.br/rotas-e-controllers.html">
+  <link rel="prev" href="https://laravel.codeexperts.com.br/hello-world-com-laravel.html">
+  <link rel="next" href="https://laravel.codeexperts.com.br/formularios-request-e-response.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Experts, Livro Laravel 12">
+  <meta property="og:title" content="Rotas e Controllers no Laravel 12 | Livro Laravel 12">
+  <meta property="og:description" content="Domine rotas e controllers no Laravel 12: definição de rotas, métodos HTTP, parâmetros dinâmicos e organização da lógica em controllers.">
+  <meta property="og:url" content="https://laravel.codeexperts.com.br/rotas-e-controllers.html">
+  <meta property="og:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Code_Experts">
+  <meta name="twitter:title" content="Rotas e Controllers no Laravel 12 | Livro Laravel 12">
+  <meta name="twitter:description" content="Domine rotas e controllers no Laravel 12: definição de rotas, métodos HTTP, parâmetros dinâmicos e organização da lógica em controllers.">
+  <meta name="twitter:image" content="https://laravel.codeexperts.com.br/resources/social.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/app.css?v=4.0" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Rotas e Controllers no Laravel 12","name":"Rotas & Controllers","description":"Domine rotas e controllers no Laravel 12: definição de rotas, métodos HTTP, parâmetros dinâmicos e organização da lógica em controllers.","url":"https://laravel.codeexperts.com.br/rotas-e-controllers.html","mainEntityOfPage":"https://laravel.codeexperts.com.br/rotas-e-controllers.html","inLanguage":"pt-BR","image":"https://laravel.codeexperts.com.br/resources/social.png","position":3,"author":{"@type":"Person","name":"Nanderson Castro"},"publisher":{"@type":"Organization","name":"Code Experts","url":"https://codeexperts.com.br"},"isPartOf":{"@type":"Book","@id":"https://laravel.codeexperts.com.br/#book","name":"Laravel 12: Criando Aplicações Web","url":"https://laravel.codeexperts.com.br/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Livro Laravel 12","item":"https://laravel.codeexperts.com.br/"},{"@type":"ListItem","position":2,"name":"Capítulo 3: Rotas & Controllers","item":"https://laravel.codeexperts.com.br/rotas-e-controllers.html"}]}</script>
+</head>
+
+<body class="markua010 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased" id="top">
+
+<header class="fixed top-0 inset-x-0 z-50 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toc-toggle" type="button" class="lg:hidden flex-shrink-0 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir índice">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="./" class="font-semibold text-sm sm:text-base truncate">
+        <span class="text-laravel">Laravel 12</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400"> · Criando Apps Web</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar tema">
+        <svg data-icon="sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg data-icon="moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+      <a href="https://book.codeexperts.com.br" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white bg-laravel hover:bg-laravel-dark rounded-lg transition-colors shadow-sm">
+        Adquirir Minha Cópia (R$ 9,90)
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="toc-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<div class="pt-14 max-w-[1600px] mx-auto flex min-h-screen">
+
+<aside id="leanpub-toc" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto shrink-0 p-4 lg:p-5 shadow-xl lg:shadow-none">
+  <div class="flex items-center justify-between mb-4 lg:mb-5">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 m-0">Índice</h2>
+    <button id="toc-close" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fechar índice">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+<nav aria-label="Índice do livro">
+<p class="toc-group">Início</p>
+<ul class="toc">
+  <li>
+    <a href="./">Apresentação</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-quem-somos">Quem Somos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-para-quem--este-livro">Para quem é este livro?</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-repositrio-com-os-cdigos">Repositório com os códigos</a>
+  </li>
+  <li>
+    <a href="./#leanpub-auto-caso-queira-contribuir">Caso queira contribuir</a>
+  </li>
+</ul>
+<p class="toc-group">Capítulos</p>
+<ol class="toc">
+  <li>
+    <a href="laravel-12-introducao-e-instalacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">1.</span>Laravel</a>
+  </li>
+  <li>
+    <a href="hello-world-com-laravel.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">2.</span>Hello World com Laravel</a>
+  </li>
+  <li>
+    <a href="rotas-e-controllers.html" class="current" aria-current="page"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">3.</span>Rotas &amp; Controllers</a>
+    <ul>
+      <li>
+        <a href='#leanpub-auto-rotas'>Rotas</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-controllers'>Controllers</a>
+      </li>
+      <li>
+        <a href='#leanpub-auto-concluses-2'>Conclusões</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="formularios-request-e-response.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">4.</span>Formulários, Request &amp; Response</a>
+  </li>
+  <li>
+    <a href="migrations-seeds-e-factories.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">5.</span>Database: Migrations, Seeds &amp; Factories</a>
+  </li>
+  <li>
+    <a href="eloquent-models.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">6.</span>Eloquent, trabalhando com Models</a>
+  </li>
+  <li>
+    <a href="blade-template-engine.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">7.</span>Blade, Template Engine do Laravel</a>
+  </li>
+  <li>
+    <a href="relacionamentos-eloquent.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">8.</span>Relacionamentos com Eloquent</a>
+  </li>
+  <li>
+    <a href="autenticacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">9.</span>Autenticação</a>
+  </li>
+  <li>
+    <a href="validacao.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">10.</span>Validação</a>
+  </li>
+  <li>
+    <a href="upload-de-arquivos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">11.</span>Upload de Arquivos</a>
+  </li>
+  <li>
+    <a href="front-end-loja-blade-components.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">12.</span>Criando Front da Experts Store</a>
+  </li>
+  <li>
+    <a href="service-container-e-checkout.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">13.</span>Container de Serviços Laravel</a>
+  </li>
+  <li>
+    <a href="acl-e-eventos.html"><span class="text-slate-400 dark:text-slate-500 tabular-nums mr-1.5">14.</span>ACL &amp; Eventos</a>
+  </li>
+</ol>
+<p class="toc-group">Extras</p>
+<ul class="toc">
+  <li>
+    <a href="./#leanpub-auto-continue-em-contato-conosco">Continue em contato conosco</a>
+  </li>
+</ul>
+</nav>
+</aside>
+
+<main id="leanpub-main" class="markua010 flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12">
+<nav aria-label="Trilha de navegação" class="text-sm text-slate-500 dark:text-slate-400">
+  <ol class="not-prose list-none !p-0 !m-0 flex flex-wrap gap-1.5">
+    <li><a href="./" class="!no-underline hover:!underline">Início</a> <span aria-hidden="true">›</span></li>
+    <li aria-current="page">Capítulo 3</li>
+  </ol>
+</nav>
+<article>
+<h1 id="leanpub-auto-rotas--controllers" class="chapter !mt-2">Rotas &amp; Controllers</h1>
+
+<p>Rotas e Controllers são integrantes bem importantes em nossas aplicações Laravel. Neste capítulo vamos conhecer mais opções proporcionadas pelas rotas e como podemos trabalhar com controllers conhecendo um pouco além do que vimos no capítulo passado.</p>
+
+<p>Vamos as rotas então!</p>
+
+<h2 id="leanpub-auto-rotas" class="section">Rotas</h2>
+
+<p>As rotas no Laravel nos ajudam a termos um maior controle no mapeamento dos acessos a nossa aplicação, claro que nós definimos nossas urls e expomos pro nosso usuário. Como temos que mapear nossas URLs dentro dos arquivos de rota, fica mais fácil termos controle do que será exposto e também fica mais fácil de customizar como queremos.</p>
+
+<p>Dentro do Laravel temos os arquivos de rotas bem separados, que nos ajudam a organizar melhor tais rotas que dependendo da aplicação podem se tornar bem grande no quesito de definições escritas dentro do arquivo de rotas em questão.</p>
+
+<p>O Laravel possui os seguintes arquivos de rotas: <code>web.php</code>, <code>api.php</code>( vem mediante habilitar via comando), <code>channels.php</code>(mesmo detalhe sobre o api.php, precisamos habilitar dentro do fw) e <code>console.php</code>.</p>
+
+<h5 id="leanpub-auto-webphp" class="subsubsubsection">web.php</h5>
+
+<p>O arquivo web.php conterá as rotas de sua aplicação com as interfaces para o usuário. Todas as rotas que têm esse fim deverão ser definidas neste arquivo.</p>
+
+<h5 id="leanpub-auto-apiphp" class="subsubsubsection">api.php</h5>
+
+<p>Se você for trabalhar com APIs, expondo endpoints para que outras aplicações possam consumir seus recursos, você deverá definir suas rotas com este fim no arquivo <b>api.php</b>.</p>
+
+<p>Esse arquivo não existe em um projeto novo, para habilitá-lo precisamos executar o comando <code>php artisan install:api</code> com o fim de ambientar toda a parte para APIs REST do framework.</p>
+
+<h5 id="leanpub-auto-channelsphp" class="subsubsubsection">channels.php</h5>
+
+<p>Se você for trabalhar com eventos de Broadcasting suas rotas deverão ser definidas neste arquivo, as rotas aqui dispostas são utilizadas para controle de acesso aos canais usados no Broadcast.</p>
+
+<p>Esse arquivo também não existe em um projeto novo, para habilitá-lo precisamos executar o comando <code>php artisan install:broadcast</code> com o fim de ambientar toda a parte para mensagens broadcast do framework.</p>
+
+<h5 id="leanpub-auto-consolephp" class="subsubsubsection">console.php</h5>
+
+<p>Arquivo para registro de comandos para o console e execução a partir do artisan.</p>
+
+<h3 id="leanpub-auto-definio-de-rotas" class="subsection">Definição de Rotas</h3>
+
+<p>Como vimos no último capítulo, abordei duas formas de definição de rotas em nosso Hello World. Uma era a rota que já existia no arquivo <b>web.php</b> e a outra foi nossa definição de rota para nosso Hello World. </p>
+
+<p>Vamos da uma revisada, uma relembrada:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'/'</code><code class="o">,</code> <code class="nt">function</code> <code class="o">()</code> <code class="p">{</code>
+<code class="linenos">2 </code>    <code class="err">return</code> <code class="err">view('welcome')</code><code class="p">;</code>
+<code class="linenos">3 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>e </p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'hello-world'</code><code class="o">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">HelloWorldController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'index</code><code class="se">\</code><code class="s1"></code>
+<code class="linenos">2 </code><code class="s1">'</code><code class="cp">]</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Acima temos duas formas de definição para rotas, com respeito ao que será executado. Lembrando que o primeiro parâmetro do método get é a rota em questão e o segundo parâmetro será um callable: uma função anônima ou um método de um Controller que será executado ao acessarmos a rota.</p>
+
+<p>Na rota inicial, que já tinhamos no arquivo web.php, vemos a utilização da função anônima e em nossa rota usamos a definição de chamada do controller e seu método diretamente.</p>
+
+<p>Um primeiro ponto que podemos abordar sobre os métodos do <code>Route</code>, como vimos o <code>get</code> até o momento, é que teremos métodos respeitando os verbos http, como: </p>
+
+<ul>
+  <li>GET: Acesso diretos a URL;</li>
+  <li>POST: Envio de dados via body da Request com intuito de criar;</li>
+  <li>PUT: Verbo que indica a intenção de atualizar um recurso;</li>
+  <li>PATCH: Verbo que indica a intenção de atualizar pedaços de um recurso;</li>
+  <li>DELETE: Verbo que indica a intenção de remover um recurso;</li>
+  <li>OPTIONS: Quando enviado espera-se saber quais VERBOS HTTP determinada rota suporta;</li>
+</ul>
+
+<p>Podemos utilizá-los da seguinte maneira:</p>
+
+<ul>
+  <li>Route::get($route, $callback);</li>
+  <li>Route::post($route, $callback);</li>
+  <li>Route::put($route, $callback);</li>
+  <li>Route::patch($route, $callback);</li>
+  <li>Route::delete($route, $callback);</li>
+  <li>Route::options($route, $callback);</li>
+</ul>
+
+<p>Podemos usar os métodos conforme os verbos http mostrados, tendo sempre como primeiro parâmetro, a rota em si, e o segundo parâmetro o callable ou executável para esta rota quando acessada.</p>
+
+<h3 id="leanpub-auto-route-match-e-route-any" class="subsection">Route match e Route any</h3>
+
+<p>Se precisarmos usar uma rota que responda a determinados tipos de verbos http, podemos usar o método <code>match</code> do <code>Route</code>. Como abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">match</code><code class="o">(</code><code class="cp">[</code><code class="s1">'get'</code><code class="p">,</code> <code class="s1">'post'</code><code class="cp">]</code><code class="o">,</code> <code class="s1">'products/create'</code><code class="o">,</code> <code class="nt">function</code><code class="o">()</code><code class="p">{</code>
+<code class="linenos">2 </code>	<code class="err">return</code> <code class="err">'Esta</code> <code class="err">rota</code> <code class="err">bate</code> <code class="err">com</code> <code class="err">o</code> <code class="err">verbo</code> <code class="err">GET</code> <code class="err">e</code> <code class="err">POST'</code><code class="p">;</code>
+<code class="linenos">3 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>No exemplo acima a rota <code>products/create</code> suporte acessos tanto via GET quanto via POST.</p>
+
+<p>Caso queira que uma rota responda para todos os verbos ao mesmo tempo, você pode usar o método <code>any</code> do <code>Route</code>:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">any</code><code class="o">(</code><code class="s1">'products'</code><code class="o">,</code> <code class="nt">function</code><code class="o">()</code><code class="p">{</code>
+<code class="linenos">2 </code>	<code class="err">return</code> <code class="err">'Esta</code> <code class="err">rota</code> <code class="err">bate</code> <code class="err">com</code> <code class="err">todos</code> <code class="err">os</code> <code class="err">verbos</code> <code class="err">HTTP</code> <code class="err">mencionados</code> <code class="err">anteriormente'</code><code class="p">;</code>
+<code class="linenos">3 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<h3 id="leanpub-auto-view-routes" class="subsection">View Routes</h3>
+
+<p>Em determinados momentos você vai precisar apenas renderizar determinadas views como resultado do acesso a sua rota. Para isso temos o método <code>view</code> do <code>Route</code>, que nos permite setar uma rota, primeiro parâmetro, definir uma view, segundo parâmetro. Se precisarmos passar algum valor para esta view passamos o array associativo com os dados para nossa view, este sendo o terceiro parâmetro do método.</p>
+
+<p>Veja como é simples:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="c1">//Exibindo somente a view: 127.0.0.1:8000/bem-vindo -&gt; view resources/views/bemvindo\</code>
+<code class="linenos">2 </code><code class="na">.blade.php</code> 
+<code class="linenos">3 </code>
+<code class="linenos">4 </code><code class="no">Route</code><code class="p">::</code><code class="no">view</code><code class="p">(</code><code class="err">'/</code><code class="no">bem-vindo</code><code class="err">'</code><code class="p">,</code> <code class="err">'</code><code class="no">bemvindo</code><code class="err">'</code><code class="p">)</code><code class="c1">;</code>
+<code class="linenos">5 </code>
+<code class="linenos">6 </code><code class="c1">//Exibindo a view e mandando parâmetros para ela</code>
+<code class="linenos">7 </code>
+<code class="linenos">8 </code><code class="nl">Route:</code><code class="err">:</code><code class="nf">view</code><code class="p">(</code><code class="err">'/</code><code class="no">bem-vindo</code><code class="err">'</code><code class="p">,</code> <code class="err">'</code><code class="no">bemvindo</code><code class="err">'</code><code class="p">,</code> <code class="p">[</code><code class="err">'</code><code class="no">name</code><code class="err">'</code> <code class="err">=&gt;</code> <code class="err">'</code><code class="no">Nanderson</code> <code class="no">Castro</code><code class="err">'</code><code class="p">])</code><code class="c1">;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Bem simples, ao acessarmos a rota <code>bem-vindo</code> em nosso browser, carregaremos a view <code>bemvindo.blade.php</code> diretamente como resultado.</p>
+
+<h3 id="leanpub-auto-parmetros-dinmicos" class="subsection">Parâmetros dinâmicos</h3>
+
+<p>Continuando, vamos conhecer um ponto bem importante sobre rotas que é a possibilidade de informamos parâmetros dinâmicos. Parâmetros estes que podem servir para identificar determinado recurso, como uma postagem em um blog por exemplo.</p>
+
+<p>Veja a rota definida abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'/products/{slug}'</code><code class="o">,</code> <code class="nt">function</code><code class="o">($</code><code class="nt">slug</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">2 </code>    <code class="err">return</code> <code class="err">$slug</code><code class="p">;</code>
+<code class="linenos">3 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Temos a rota <code>/products/</code> após isso definimos um parâmetro dinâmico chamado <code>slug</code>, dentro de chaves como é solicitado pelo componente de rotas. Em nossa função anônima passamos o parâmetro <code>$slug</code> que receberá o valor dinâmico e assim, poderemos utilizar ele dentro da nossa função. </p>
+
+<p>Se eu estiver usando um controller e seu método, basta informarmos no método o parâmetro correspondente como informamos na função anônima e assim utilizamos tranquilamente o valor do parâmetro dinâmico.</p>
+
+<p>Com esta rota defininda em nosso arquivo <code>web.php</code> e nosso server levantado, podemos acessar em nosso browser a seguinte url: <code>http://127.0.0.1:8000/products/teste-parametro-dinamico</code>.</p>
+
+<p>Resultado:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Parâmetros dinâmicos (captura de tela: parametro dinamico rota laravel)" src="resources/.----images----parametro-dinamico-rota-laravel.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Como retornamos o parâmetro informado, teremos o valor dinâmico exibido em nosa tela como mostra a imagem acima.</p>
+
+<h3 id="leanpub-auto-parmetros-opcionais" class="subsection">Parâmetros Opcionais</h3>
+
+<p>Se você precisar definir parâmetros opcionais para sua rota em questão, basta adicionar a <code>?</code> antes do fechamento da chave do parâmetro, na definição da rota. Veja abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'/products/{slug?}'</code><code class="o">,</code> <code class="nt">function</code><code class="o">($</code><code class="nt">slug</code> <code class="o">=</code> <code class="nt">null</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">2 </code>
+<code class="linenos">3 </code>    <code class="err">return</code> <code class="err">!is_null($slug)</code> <code class="err">?</code> <code class="err">$</code><code class="n">slug</code> <code class="p">:</code> <code class="s1">'Comportamento sem a existência do param slug'</code><code class="p">;</code>
+<code class="linenos">4 </code>    
+<code class="linenos">5 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora nosso parâmetro <code>slug</code> é opcional, ou seja, não será necessário informá-lo na rota e isso nos abre precedente para validarmos ou exibirmos os resultados com base na não existência do parâmetro.</p>
+
+<p>Mais um ponto bem útil nas rotas no Laravel.</p>
+
+<h3 id="leanpub-auto-regex-em-parmetros" class="subsection">Regex em parâmetros</h3>
+
+<p>Podemos validar o formato dos parâmetros aceitos em nossas rotas por meio de expressões regulares para um melhor controle. Para isso podemos utilizar o método <code>where</code> com este fim:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'/user/{id}'</code><code class="o">,</code> <code class="nt">function</code><code class="o">($</code><code class="nt">slug</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">2 </code>    <code class="err">return</code> <code class="err">$slug</code><code class="p">;</code>
+<code class="linenos">3 </code><code class="p">}</code><code class="o">)</code>
+<code class="linenos">4 </code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">where</code><code class="o">(</code><code class="cp">[</code><code class="s1">'id'</code> <code class="o">=&gt;</code> <code class="s1">'[0-9]+'</code><code class="cp">]</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>O método <code>where</code> espera um array associativo, sendo a chave o nome do parâmetro e o valor a expressão regular (Regex) a ser validada no parâmetro informado. </p>
+
+<p>Se você tiver mais de um parâmetro dinâmico e quiser informar uma regex para tal, basta ir adicionando no array associativo, respeitando o pensamento chave sendo o parâmetro e valor sendo a experessão regular que irá validar o parâmetro informado, verificando se ele respeita a regra da Regex escrita.</p>
+
+<h3 id="leanpub-auto-apelido-para-rotas" class="subsection">Apelido para rotas</h3>
+
+<p>Outro ponto bem importante em nossas rotas são apelidos. Mas para que servem? Até agora conhecemos o valor real ou nome real da rota mas podemos chamá-las por meio de seus apelidos também, isso nos ajuda quando precisamos, em um futuro, alterar o nome real das rotas(se isso for necessário de alguma forma).</p>
+
+<p>Quando fazemos referência aos apelidos, podemos alterar tranquilamente o nome real da rota que o peso desta modificação não será tão impactante assim. E como utilizar este apelido?</p>
+
+<p>Vamos pegar nossa última rota do parâmetro dinâmico:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">get</code><code class="o">(</code><code class="s1">'/products/{slug}'</code><code class="o">,</code> <code class="nt">function</code><code class="o">($</code><code class="nt">slug</code><code class="o">)</code> <code class="p">{</code>
+<code class="linenos">2 </code>    <code class="err">return</code> <code class="err">$slug</code><code class="p">;</code>
+<code class="linenos">3 </code><code class="p">}</code><code class="o">)</code>
+<code class="linenos">4 </code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'products.single'</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba a adição simples que fiz após o método <code>get</code> antes de fechar com o <code>;</code>. Chamei o método <code>name</code> que me permite adicionar um apelido para a rota em questão, neste caso agora posso chamar o apelido <code>products.single</code> toda vez que eu precisar usar a rota <code>products/{slug}</code>. </p>
+
+<p>Em um link em nossa view ao invés de usarmos o link da rota desta maneira:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"/products/primeiro-produto"</code><code class="nt">&gt;</code>Primeiro Produto<code class="nt">&lt;/a&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Vamos utilizar desta maneira:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">&lt;a</code> <code class="na">href=</code><code class="s">"</code><code class="cp">{{</code><code class="nv">route</code><code class="o">(</code><code class="s1">'products.single'</code><code class="o">,</code> <code class="o">[</code><code class="s1">'slug'</code> <code class="o">=&gt;</code> <code class="s1">'primeiro-produto'</code><code class="o">])</code><code class="cp">}}</code><code class="s">"</code><code class="nt">&gt;</code>Primeiro Prod\
+<code class="linenos">2 </code>uto<code class="nt">&lt;/a&gt;</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba acima que estamos em uma suposta view e utilizamos um método helper do Blade que é o <code>route</code> em nosso atributo href da âncora. O primeiro parâmetro do <code>route</code> é o apelido da rota e se a rota tiver parâmetros dinâmicos, que é o nosso caso, podemos informar o valor do parâmetro, dentro de um array, no segundo parâmetro do helper <code>route</code>, informando o nome do parâmetro dinâmico e o seu valor.</p>
+
+<p>O método route irá gerar a url correta, informando o parâmetro dinâmico no local correto. Com isso fica mais simples, se precisarmos futuramente modificar o nome real da rota, uma vez que chamamos a rota pelo apelido ao invés de seu nome real.</p>
+
+<h3 id="leanpub-auto-grupo-de-rotas--prefixo" class="subsection">Grupo de Rotas &amp; Prefixo</h3>
+
+<p>Podemos definir determinadas configurações para um grupo específico de rotas e para conhecermos o poder do método group, decidi mostrar ele aqui com a definição de um prefixo, método existente no Route também.</p>
+
+<p>Vamos ao código abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">prefix</code><code class="o">(</code><code class="s1">'products'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">function</code><code class="o">()</code><code class="p">{</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">ProductController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'index'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">name</code><code class="err">\</code>
+<code class="linenos"> 4 </code><code class="p">(</code><code class="s1">'products.index'</code><code class="p">);</code>
+<code class="linenos"> 5 </code>    
+<code class="linenos"> 6 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/create'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">ProductController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'create'</code><code class="cp">]</code><code class="err">\</code>
+<code class="linenos"> 7 </code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'products.create'</code><code class="p">);</code>
+<code class="linenos"> 8 </code>    
+<code class="linenos"> 9 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">post</code><code class="p">(</code><code class="s1">'/save'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">ProductController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'save'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="err">\</code>
+<code class="linenos">10 </code><code class="nf">name</code><code class="p">(</code><code class="s1">'products.save'</code><code class="p">);</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba no trecho de rotas acima, que utilizei incialmente o método <code>prefix</code> para definir esse prefixo para o grupo de rotas dentro do método group.</p>
+
+<p>Agora, as rotas dentro do group serão prefixadas com o <code>products</code>, ficando desta maneira:</p>
+
+<ul>
+  <li>
+<b>/products/</b>;</li>
+  <li>
+<b>/products/create</b>;</li>
+  <li>
+<b>/products/save</b>.</li>
+</ul>
+
+<p>Duas rotas acessíveis via GET e uma acessível via POST. </p>
+
+<p>O grupo nos permite esse tipo de configuração, quando precisamos organizar melhor determinadas configurações que se repetirão para mais de um set de rota. Isso melhora até a escrita dos nossos arquivos de rotas e definições.</p>
+
+<h3 id="leanpub-auto-grupo-de-rotas--apelidos" class="subsection">Grupo de Rotas &amp; Apelidos</h3>
+
+<p>Vamos melhorar ainda mais nosso set de rotas do momento passado. Podemos, também, definir um apelido base para um grupo de rotas, então vamos melhorar nosso grupo anterior.</p>
+
+<p>Veja como ficou:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">prefix</code><code class="o">(</code><code class="s1">'products'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">name</code><code class="o">(</code><code class="s1">'products.'</code><code class="o">)</code><code class="nt">-</code><code class="o">&gt;</code><code class="nt">group</code><code class="o">(</code><code class="nt">function</code><code class="o">()</code><code class="p">{</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">ProductController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'index'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="n">name</code><code class="err">\</code>
+<code class="linenos"> 4 </code><code class="p">(</code><code class="s1">'index'</code><code class="p">);</code>
+<code class="linenos"> 5 </code>    
+<code class="linenos"> 6 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">get</code><code class="p">(</code><code class="s1">'/create'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">ProductController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'create'</code><code class="cp">]</code><code class="err">\</code>
+<code class="linenos"> 7 </code><code class="p">)</code><code class="o">-&gt;</code><code class="nf">name</code><code class="p">(</code><code class="s1">'create'</code><code class="p">);</code>
+<code class="linenos"> 8 </code>    
+<code class="linenos"> 9 </code>    <code class="n">Route</code><code class="p">:</code><code class="o">:</code><code class="nf">post</code><code class="p">(</code><code class="s1">'/save'</code><code class="p">,</code> <code class="cp">[</code><code class="o">\</code><code class="nx">App</code><code class="o">\</code><code class="nx">Http</code><code class="o">\</code><code class="nx">Controllers</code><code class="o">\</code><code class="nx">ProductController</code><code class="nl">::class</code><code class="p">,</code> <code class="s1">'save'</code><code class="cp">]</code><code class="p">)</code><code class="o">-&gt;</code><code class="err">\</code>
+<code class="linenos">10 </code><code class="nf">name</code><code class="p">(</code><code class="s1">'save'</code><code class="p">);</code>
+<code class="linenos">11 </code>
+<code class="linenos">12 </code><code class="p">}</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Perceba que agora isolei a parte <code>products.</code>, referente ao apelido das rotas, após a definição do prefixo. Agora as rotas deste grupo além de receberem um prefixo, irão receber um apelido base que será concatenado com os apelidos de cada rota do grupo.</p>
+
+<p>Os apelidos ficarão desta forma:</p>
+
+<ul>
+  <li>
+<b>products.index</b>;</li>
+  <li>
+<b>products.create</b>;</li>
+  <li>
+<b>products.save</b>.</li>
+</ul>
+
+<p>Esses serão os apelidos das rotas, o mesmo que seria anteriormente mas agora com o detalhe de termos organizado e isolado, centralizando o que era repetido, ou seja, o <code>products.</code>.</p>
+
+<p>Assim como o prefixo e o apelido podemos centralizar outras configurações nestes arquivos, como middlewares, controllers e muitas outras opções que veremos mais a frente aqui nesta jornada.</p>
+
+<h2 id="leanpub-auto-controllers" class="section">Controllers</h2>
+
+<p>Já tivemos nosso primeiro contato com controllers anteriormente. Os controllers são parte importantíssima nesta organização, utilizando o Laravel. </p>
+
+<p>Relembrando, de forma simples, os controllers são o ponto de delegação entre Model e View, recebendo a requisição e entregando para quem é de direito.</p>
+
+<p>Utilizando o <b>artisan</b> podemos gerar, como já fizemos, os nossos controllers. Como fizemos, no capítulo passado, ao executarmos o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:controller HelloWorldController
+</pre></div>
+
+</figure>
+
+
+<p>Agora vamos explorar mais opções dentro deste comando e buscar mais produtividade na execução de nossos projetos.</p>
+
+<h3 id="leanpub-auto-controllers-como-recurso" class="subsection">Controllers como Recurso</h3>
+
+<p>Podemos gerar controllers com métodos para cada operação de CRUD e por meio de uma configuração de rota termos também, as rotas automáticas para cada um destes métodos.</p>
+
+<p>Este tipo de controller chamamos de controller como recurso ou em muitos casos chamamos também de RESTFull Controllers. Vamos gerar e entender como são. </p>
+
+<p>Em seu terminal na raiz do seu projeto execute o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan make:controller UserController --resource
+</pre></div>
+
+</figure>
+
+
+<blockquote>
+  <p>A opção <code>--resource</code> pode ser chamada também como <code>-r</code></p>
+</blockquote>
+
+<p>Perceba agora que usei o mesmo comando para gerar um novo controller mas, caso acima, adicionei a opção <code>--resource</code> que criará um controller com os seguintes métodos abaixo:</p>
+
+<ul>
+  <li>index;</li>
+  <li>create;</li>
+  <li>store;</li>
+  <li>show;</li>
+  <li>edit;</li>
+  <li>update;</li>
+  <li>destroy;</li>
+</ul>
+
+<p>Perceba que quando iniciamos o controller como recurso, já temos um controller com os métodos acima definidos só no ponto para colocarmos nossas lógicas de inserção, leitura e etc.</p>
+
+<p>Veja o controller gerado abaixo na íntegra:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos"> 1 </code><code class="o">&lt;</code><code class="err">?</code><code class="n">php</code>
+<code class="linenos"> 2 </code>
+<code class="linenos"> 3 </code><code class="n">namespace</code> <code class="n">App</code>\<code class="n">Http</code>\<code class="n">Controllers</code><code class="p">;</code>
+<code class="linenos"> 4 </code>
+<code class="linenos"> 5 </code><code class="n">use</code> <code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code><code class="p">;</code>
+<code class="linenos"> 6 </code>
+<code class="linenos"> 7 </code><code class="k">class</code> <code class="n">UserController</code> <code class="k">extends</code> <code class="n">Controller</code>
+<code class="linenos"> 8 </code><code class="p">{</code>
+<code class="linenos"> 9 </code>    <code class="o">/**</code>
+<code class="linenos">10 </code>     <code class="o">*</code> <code class="n">Display</code> <code class="n">a</code> <code class="n">listing</code> <code class="n">of</code> <code class="n">the</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">11 </code>     <code class="o">*</code>
+<code class="linenos">12 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Response</code>
+<code class="linenos">13 </code>     <code class="o">*/</code>
+<code class="linenos">14 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">index</code><code class="p">()</code>
+<code class="linenos">15 </code>    <code class="p">{</code>
+<code class="linenos">16 </code>        <code class="o">//</code>
+<code class="linenos">17 </code>    <code class="p">}</code>
+<code class="linenos">18 </code>
+<code class="linenos">19 </code>    <code class="o">/**</code>
+<code class="linenos">20 </code>     <code class="o">*</code> <code class="n">Show</code> <code class="n">the</code> <code class="n">form</code> <code class="k">for</code> <code class="n">creating</code> <code class="n">a</code> <code class="n">new</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">21 </code>     <code class="o">*</code>
+<code class="linenos">22 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Response</code>
+<code class="linenos">23 </code>     <code class="o">*/</code>
+<code class="linenos">24 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">create</code><code class="p">()</code>
+<code class="linenos">25 </code>    <code class="p">{</code>
+<code class="linenos">26 </code>        <code class="o">//</code>
+<code class="linenos">27 </code>    <code class="p">}</code>
+<code class="linenos">28 </code>
+<code class="linenos">29 </code>    <code class="o">/**</code>
+<code class="linenos">30 </code>     <code class="o">*</code> <code class="n">Store</code> <code class="n">a</code> <code class="n">newly</code> <code class="n">created</code> <code class="n">resource</code> <code class="ow">in</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">31 </code>     <code class="o">*</code>
+<code class="linenos">32 </code>     <code class="o">*</code> <code class="err">@</code><code class="n">param</code>  \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code>  <code class="o">$</code><code class="n">request</code>
+<code class="linenos">33 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Response</code>
+<code class="linenos">34 </code>     <code class="o">*/</code>
+<code class="linenos">35 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">store</code><code class="p">(</code><code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">)</code>
+<code class="linenos">36 </code>    <code class="p">{</code>
+<code class="linenos">37 </code>        <code class="o">//</code>
+<code class="linenos">38 </code>    <code class="p">}</code>
+<code class="linenos">39 </code>
+<code class="linenos">40 </code>    <code class="o">/**</code>
+<code class="linenos">41 </code>     <code class="o">*</code> <code class="n">Display</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">42 </code>     <code class="o">*</code>
+<code class="linenos">43 </code>     <code class="o">*</code> <code class="err">@</code><code class="n">param</code>  <code class="nb nb-Type">int</code>  <code class="o">$</code><code class="n">id</code>
+<code class="linenos">44 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Response</code>
+<code class="linenos">45 </code>     <code class="o">*/</code>
+<code class="linenos">46 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">show</code><code class="p">(</code><code class="o">$</code><code class="n">id</code><code class="p">)</code>
+<code class="linenos">47 </code>    <code class="p">{</code>
+<code class="linenos">48 </code>        <code class="o">//</code>
+<code class="linenos">49 </code>    <code class="p">}</code>
+<code class="linenos">50 </code>
+<code class="linenos">51 </code>    <code class="o">/**</code>
+<code class="linenos">52 </code>     <code class="o">*</code> <code class="n">Show</code> <code class="n">the</code> <code class="n">form</code> <code class="k">for</code> <code class="n">editing</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code><code class="o">.</code>
+<code class="linenos">53 </code>     <code class="o">*</code>
+<code class="linenos">54 </code>     <code class="o">*</code> <code class="err">@</code><code class="n">param</code>  <code class="nb nb-Type">int</code>  <code class="o">$</code><code class="n">id</code>
+<code class="linenos">55 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Response</code>
+<code class="linenos">56 </code>     <code class="o">*/</code>
+<code class="linenos">57 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">edit</code><code class="p">(</code><code class="o">$</code><code class="n">id</code><code class="p">)</code>
+<code class="linenos">58 </code>    <code class="p">{</code>
+<code class="linenos">59 </code>        <code class="o">//</code>
+<code class="linenos">60 </code>    <code class="p">}</code>
+<code class="linenos">61 </code>
+<code class="linenos">62 </code>    <code class="o">/**</code>
+<code class="linenos">63 </code>     <code class="o">*</code> <code class="n">Update</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code> <code class="ow">in</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">64 </code>     <code class="o">*</code>
+<code class="linenos">65 </code>     <code class="o">*</code> <code class="err">@</code><code class="n">param</code>  \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Request</code>  <code class="o">$</code><code class="n">request</code>
+<code class="linenos">66 </code>     <code class="o">*</code> <code class="err">@</code><code class="n">param</code>  <code class="nb nb-Type">int</code>  <code class="o">$</code><code class="n">id</code>
+<code class="linenos">67 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Response</code>
+<code class="linenos">68 </code>     <code class="o">*/</code>
+<code class="linenos">69 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">update</code><code class="p">(</code><code class="n">Request</code> <code class="o">$</code><code class="n">request</code><code class="p">,</code> <code class="o">$</code><code class="n">id</code><code class="p">)</code>
+<code class="linenos">70 </code>    <code class="p">{</code>
+<code class="linenos">71 </code>        <code class="o">//</code>
+<code class="linenos">72 </code>    <code class="p">}</code>
+<code class="linenos">73 </code>
+<code class="linenos">74 </code>    <code class="o">/**</code>
+<code class="linenos">75 </code>     <code class="o">*</code> <code class="n">Remove</code> <code class="n">the</code> <code class="n">specified</code> <code class="n">resource</code> <code class="n">from</code> <code class="n">storage</code><code class="o">.</code>
+<code class="linenos">76 </code>     <code class="o">*</code>
+<code class="linenos">77 </code>     <code class="o">*</code> <code class="err">@</code><code class="n">param</code>  <code class="nb nb-Type">int</code>  <code class="o">$</code><code class="n">id</code>
+<code class="linenos">78 </code>     <code class="o">*</code> <code class="err">@</code><code class="k">return</code> \<code class="n">Illuminate</code>\<code class="n">Http</code>\<code class="n">Response</code>
+<code class="linenos">79 </code>     <code class="o">*/</code>
+<code class="linenos">80 </code>    <code class="n">public</code> <code class="n">function</code> <code class="n">destroy</code><code class="p">(</code><code class="o">$</code><code class="n">id</code><code class="p">)</code>
+<code class="linenos">81 </code>    <code class="p">{</code>
+<code class="linenos">82 </code>        <code class="o">//</code>
+<code class="linenos">83 </code>    <code class="p">}</code>
+<code class="linenos">84 </code><code class="p">}</code>
+</pre></div>
+
+</figure>
+
+
+<p>Agora com o controller como recurso gerado, podemos expor rotas para cada um dos métodos acima. Neste caso, para facilitar mais ainda nossas vidas, temos um método dentro do <code>Route</code> chamado de <code>resource</code> que já expõe para nós as rotas apontando para cada um dos métodos vistos acima, simplificando ainda mais as coisas.</p>
+
+<p>Em seu arquivo de rotas web adicione a rota abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code><code class="nt">Route</code><code class="p">::</code><code class="nd">resource</code><code class="o">(</code><code class="s1">'/users'</code><code class="o">,</code> <code class="err">\</code><code class="nt">App</code><code class="err">\</code><code class="nt">Http</code><code class="err">\</code><code class="nt">Controllers</code><code class="err">\</code><code class="nt">UserController</code><code class="p">::</code><code class="nd">class</code><code class="o">);</code>
+</pre></div>
+
+</figure>
+
+
+<p>Se nós debugarmos as rotas existentes em nosso projeto até o momento, podemos encontrar, focando no controller como recurso e em suas rotas, o resultado destacado abaixo na imagem. </p>
+
+<p>Para debugarmos as rotas existentes no Laravel, definidas dentro de sua aplicação, basta executar na raiz do seu projeto o comando abaixo:</p>
+
+
+<figure class="code " dir="ltr">
+  <figcaption></figcaption>
+  <div class="highlight"><pre><code></code><code class="linenos">1 </code>php artisan route:list
+</pre></div>
+
+</figure>
+
+
+<p>Obtendo a lista de rotas de sua aplicação. Veja o destaque nas rotas criadas pelo método <code>resource</code> do <code>Route</code>:</p>
+
+<div class="figure-wrapper center">
+  <figure class="image block">
+    <img alt="Controllers como Recurso (captura de tela: route list)" src="resources/.----images----route-list.png" loading="lazy" decoding="async">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+
+<p>Além de termos gerado o controller com os métodos para serem utilizados dentro de um CRUD completo, temos também a criação das rotas para cada um dos métodos deste controller, por meio da chamada de apenas um método, o método <code>resource</code> do <code>Route</code>. </p>
+
+<p>O método <code>resource</code> recebe o nome da rota, tal qual um prefixo, como primeiro parâmetro e o nome do controller, gerado como recurso, no segundo parâmetro, simples como vimos.</p>
+
+<p>Perceba que na imagem acima: temos as rotas, temos também apelidos para estas rotas e ainda temos rotas para cada um dos verbos HTTP.</p>
+
+<p>Entenda abaixo:</p>
+
+<ul>
+  <li>Temos uma rota principal, que serve para listagem de todos os dados, neste caso usuários. Esta rota é <code>/users</code> que aponta para o método <code>index</code> do <code>UserController</code>;</li>
+  <li>Temos a rotas <code>users/create</code> que aponta para o método create do <code>Usercontroller</code> que se refere a tela de exibição do form de criação. A rota <code>users/store</code> aponta para o método store de <code>UserController</code> e se refere ao salvar de fato os dados vindos do form de criação;</li>
+  <li>Temos ainda a rota para visualização de um dado específico, neste caso, podemos usar tanto a <code>users/{user}</code> (aponta para <code>UserController@show</code>) ou <code>users/{user}/edit</code> (aponta para <code>UserController@edit</code>) via GET, o edit aqui seria exatamente para uma tela com form de edição;</li>
+  <li>Para atualização temos a rota <code>users/{user}</code> que aponta para o método update de <code>UserController</code>.</li>
+  <li>Temos também a rota <code>users/{user}</code> e aponta para o método <code>destroy</code> do <code>UserController</code>, indicando a remoção de um dado.</li>
+</ul>
+
+<p>Perceba acima ou pela imagem que temos rotas com nomes parecidos, em outros cenários a rota mais recente em ordem cima pra baixo seria a primeira a ser executada mas o que difere cada acesso é o verbo HTTP que também vemos na listagem do <code>route:list</code> ou na lista abaixo eu mostro.</p>
+
+<p>Melhorando a visualização e simplificando:</p>
+
+<ul>
+  <li>rota: <code>/users/</code>, verbo: <code>GET</code>, controller@método: <code>UserController@index</code>;</li>
+  <li>rota: <code>/users/</code>, verbo: <code>POST</code>, controller@método: <code>UserController@store</code>;</li>
+  <li>rota: <code>/users/create</code>, verbo: <code>GET</code>, controller@método: <code>UserController@create</code>;</li>
+  <li>rota: <code>/users/{user}</code>, verbo: <code>GET</code>, controller@método: <code>UserController@show</code>;</li>
+  <li>rota: <code>/users/{user}</code>, verbo: <code>PUT ou PATCH</code>, controller@método: <code>UserController@update</code>;</li>
+  <li>rota: <code>/users/{user}</code>, verbo: <code>DELETE</code>, controller@método: <code>UserController@destroy</code>;</li>
+  <li>rota: <code>/users/{user}/edit</code>, verbo: <code>GET</code>, controller@método: <code>UserController@edit</code>;</li>
+</ul>
+
+<p>Lembrando que você precisa adicionar sua lógica para cada um dos métodos, entretanto, todas as rotas já estão definidas como vimos acima e quando geramos o controller temos as definições dos métodos também.</p>
+
+<h2 id="leanpub-auto-concluses-2" class="section">Conclusões</h2>
+
+<p>Vimos aqui neste capítulo diversas possibilidades sobre as rotas de nossa aplicação e mais opções referentes aos nossos controllers. É claro, que temos mais opções, tanto dentro das rotas quanto na exploração dos controllers.</p>
+
+<p>A cada capítulo vamos conhecendo mais opções para rotas, por exemplo a opção dos middlewares, quando conhecermos os conceitos envolvendo esta parte!</p>
+
+<p>No próximo capítulo iremos falar sobre o envio de dados de um formulário para nosso backend e a manipulação das <code>requests</code> e do nosso <code>response</code>.</p>
+
+<p>Até lá!</p>
+</article>
+
+<nav aria-label="Navegação entre capítulos" class="not-prose mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 grid gap-4 sm:grid-cols-2">
+  <a href="hello-world-com-laravel.html" rel="prev" class="text-left block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">← Anterior</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">2. Hello World com Laravel</span>
+  </a>
+  <a href="formularios-request-e-response.html" rel="next" class="text-right sm:col-start-2 block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 !no-underline transition-colors">
+    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Próximo →</span>
+    <span class="block mt-1 font-semibold text-slate-800 dark:text-slate-100">4. Formulários, Request &amp; Response</span>
+  </a>
+</nav>
+</main>
+
+</div>
+
+<button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 opacity-0 pointer-events-none" aria-label="Voltar ao topo">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="js/app.js?v=3.0"></script>
+</body>
+</html>
