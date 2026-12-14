@@ -19,7 +19,7 @@ const BOOK_NAME = 'Laravel 12: Criando Aplicações Web';
 const AUTHOR = 'Nanderson Castro';
 const PUBLISHER = 'Code Experts';
 const OG_IMAGE = `${SITE}/resources/social.png`;
-const CSS_VERSION = '4.0';
+const CSS_VERSION = '4.1';
 const JS_VERSION = '3.0';
 const TODAY = new Date().toISOString().slice(0, 10);
 
